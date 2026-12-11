@@ -79,6 +79,18 @@ main{padding:32px 48px 60px;max-width:1520px;width:100%;margin:0 auto}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;color:var(--sub)}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .sel{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;font-size:13px;color:var(--sub);max-width:100%}
+/* 버튼 줄: 위치 고정 (단지·보기·옵션 / 동) */
+.ctl{padding:10px 18px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.crow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.crow .cl{width:30px;flex:none;font-size:12px;font-weight:700;color:var(--faint)}
+.cg{display:inline-flex;align-items:center;gap:8px;margin-right:14px}
+.ctl .seg{width:auto!important;flex:none}
+.crow .sel{margin-left:auto;min-width:220px}
+.seg{display:inline-flex;flex-wrap:wrap;background:#f1f3f5;border-radius:9px;padding:3px;gap:2px}
+.seg .chip{border:0;background:transparent;border-radius:7px;padding:5px 12px;font-size:12.5px;color:var(--sub);cursor:pointer}
+.seg .chip.on{background:#fff;color:var(--text);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg .chip:disabled{opacity:.35;cursor:default}
+@media (max-width:640px){.crow .sel{margin-left:0;min-width:0;width:100%}.ctl{padding:10px 12px}}
 .muted{color:var(--sub);font-size:13px}
 .empty{padding:40px 16px;text-align:center;color:var(--faint);line-height:1.7}
 
@@ -409,7 +421,11 @@ tr.flash td{animation:flash 1.2s}
       <div class="box">
         <div class="box-h">
           <div><h2 id="bTitle"></h2><span class="meta" id="bMeta"></span></div>
-          <div class="tools"><div class="chips" id="uCx"></div><div class="chips" id="uDong"></div><div class="chips" id="uView"><button class="chip on" type="button" data-v="0">표</button><button class="chip" type="button" data-v="1">3D 건물</button></div><select class="sel" id="optFind" aria-label="옵션으로 찾기"></select><button class="btn" type="button" id="stkAll">스티커 뽑기</button></div>
+          <button class="btn" type="button" id="stkAll">스티커 뽑기</button>
+        </div>
+        <div class="ctl">
+          <div class="crow"><span class="cg"><span class="cl">단지</span><div class="seg" id="uCx"></div></span><span class="cg"><span class="cl">보기</span><div class="seg" id="uView"><button class="chip on" type="button" data-v="0">표</button><button class="chip" type="button" data-v="1">3D 건물</button></div></span><select class="sel" id="optFind" aria-label="옵션으로 찾기"></select></div>
+          <div class="crow"><span class="cl">동</span><div class="seg" id="uDong"></div></div>
         </div>
         <div class="keyrow" id="keyrow"></div>
         <div class="bld" id="bld"></div>
@@ -649,7 +665,7 @@ function renderUnitCtl(){
   $('uCx').innerHTML=[0,1,2].map(function(c){return '<button class="chip'+(uS.cx===c?' on':'')+'" data-cx="'+c+'">'+(c?c+'단지':'전체')+'</button>';}).join('');
   var ds=dongs(uS.cx); if(uS.dong!==0&&ds.indexOf(uS.dong)<0) uS.dong=0;
   if(uS.v3&&!uS.dong) uS.dong=ds[0];   /* 3D는 한 동씩 → 단지를 바꿔도 첫 동으로 3D 유지 */
-  $('uDong').innerHTML='<button class="chip'+(uS.dong===0?' on':'')+'" data-d="0">모든 동</button>'+ds.map(function(d){return '<button class="chip'+(uS.dong===d?' on':'')+'" data-d="'+d+'">'+d+'동</button>';}).join('');
+  $('uDong').innerHTML='<button class="chip'+(uS.dong===0?' on':'')+'" data-d="0"'+(uS.v3?' disabled title="3D는 한 동씩 보여요"':'')+'>모든 동</button>'+ds.map(function(d){return '<button class="chip'+(uS.dong===d?' on':'')+'" data-d="'+d+'">'+d+'동</button>';}).join('');
   $('uCx').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){uS.cx=+b.dataset.cx;uS.dong=0;renderUnitCtl();renderBld();};});
   $('uDong').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){uS.dong=+b.dataset.d;if(!uS.dong)uS.v3=false;renderUnitCtl();renderBld();};});
   $('uView').querySelectorAll('.chip').forEach(function(b){b.classList.toggle('on',+b.dataset.v===(uS.v3?1:0));
