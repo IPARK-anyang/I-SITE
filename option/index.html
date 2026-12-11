@@ -710,7 +710,8 @@ function renderBld(){
 }
 /* ───────── 3D 건물 (도면의 세대 테두리를 층마다 쌓음) ───────── */
 var B3=null, V3=null;
-function stop3D(){ if(V3){V3.save&&(uS.c3=V3.save());cancelAnimationFrame(V3.raf);V3.ro&&V3.ro.disconnect();V3.r.dispose();V3=null;} }
+function stop3D(){ if(V3){V3.save&&(uS.c3=V3.save());cancelAnimationFrame(V3.raf);V3.ro&&V3.ro.disconnect();V3.r.dispose();V3.r.forceContextLoss();V3=null;} }
+function refreshSel(){ if(V3&&uS.v3&&V3.dn===uS.dong) V3.mark(); else renderBld(); }
 function draw3D(dn,map,opt){
   stop3D();
   var box=$('v3'), my={};
@@ -729,6 +730,12 @@ function draw3D(dn,map,opt){
     sc.add(new T.HemisphereLight(0xffffff,0xc9ced6,1.6)); var dl=new T.DirectionalLight(0xffffff,1.4); dl.position.set(40,80,60); sc.add(dl);
     var COLS={'':0xffffff,k1:0xeef0f3,k2:0xd3d8de,k3:0x6b737d,k4:0x2a2f36}, mats={};
     function mat(c,op){var k=c+'|'+(op||1); if(!mats[k]) mats[k]=new T.MeshLambertMaterial({color:c,transparent:op<1,opacity:op||1}); return mats[k];}
+    function matFor(h){
+      var gen=h.kind==='일반', c=gen?COLS[lvl(h.paid.length)]:0xf3f4f6, op=1;
+      if(opt){ if(h.has(opt)) c=0xe5484d; else op=.14; }
+      if(uS.sel===h){c=0xf5c518;op=1;}
+      return mat(c,op);
+    }
     var edgeM=new T.LineBasicMaterial({color:0x9aa1ab,transparent:true,opacity:.55}), pick=[], top=0;
     function geo(h,ht){var s=new T.Shape(h.map(function(p){return new T.Vector2(p[0],p[1]);})); var g=new T.ExtrudeGeometry(s,{depth:ht,bevelEnabled:false}); g.rotateX(-Math.PI/2); return g;}
     D.u.forEach(function(u){
@@ -736,12 +743,7 @@ function draw3D(dn,map,opt){
       for(var f=1;f<=fr[1];f++){
         var h=map[dn+'-'+f+'-'+u.ln], m;
         if(!h){ if(f>=fr[0]&&my[f]) continue; m=new T.Mesh(g,mat(0xe6e8ec,.35)); }   /* 아래층(필로티 등)·세대 없는 층(피난안전층 등) */
-        else{
-          var gen=h.kind==='일반', c=gen?COLS[lvl(h.paid.length)]:0xf3f4f6, op=1;
-          if(opt){ if(h.has(opt)) c=0xe5484d; else op=.14; }
-          if(uS.sel===h) c=0xf5c518;
-          m=new T.Mesh(g,mat(c,op)); m.userData.h=h; pick.push(m);
-        }
+        else{ m=new T.Mesh(g,matFor(h)); m.userData.h=h; pick.push(m); }
         m.position.y=(f-1)*FH; sc.add(m);
         var e=new T.LineSegments(eg,edgeM); e.position.y=m.position.y; sc.add(e);
       }
@@ -751,7 +753,12 @@ function draw3D(dn,map,opt){
       var sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),depthTest:false})); var cx=0,cy=0; u.h.forEach(function(p){cx+=p[0];cy+=p[1];});
       sp.position.set(cx/u.h.length,fr[1]*FH+2.4,-cy/u.h.length); sp.scale.set(5,2.5,1); sc.add(sp);
     });
-    D.c.forEach(function(h){ var m=new T.Mesh(geo(h,top),mat(0xcfd4da,.55)); sc.add(m); });
+    /* 코어(계단·엘리베이터)는 붙어 있는 라인 높이까지만 (낮은 라인 위로 기둥만 솟지 않게) */
+    function bb(h){var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; h.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}); return [x0,x1,y0,y1];}
+    D.c.forEach(function(h){
+      var c=bb(h), ht=0, G=1.5;
+      D.u.forEach(function(u){var fr=D.fl[u.ln], b=bb(u.h); if(fr&&b[0]<=c[1]+G&&b[1]>=c[0]-G&&b[2]<=c[3]+G&&b[3]>=c[2]-G) ht=Math.max(ht,fr[1]*FH);});
+      var m=new T.Mesh(geo(h,ht||top),mat(0xcfd4da,.55)); sc.add(m); });
     var gnd=new T.Mesh(new T.CircleGeometry(60,48),new T.MeshBasicMaterial({color:0xe3e6ea})); gnd.rotation.x=-Math.PI/2; gnd.position.y=-.05; sc.add(gnd);
     var ctl=new OC(cam,r.domElement); ctl.enableDamping=true; ctl.maxPolarAngle=Math.PI*.49; ctl.minDistance=15; ctl.maxDistance=400;
     function home(){ var asp=Math.min(1,cam.aspect), d=Math.max(top*1.75/asp,80); ctl.target.set(0,top*.5,0); cam.position.set(d*.5,top*.75,d*.85); ctl.update(); }
@@ -764,7 +771,8 @@ function draw3D(dn,map,opt){
     r.domElement.addEventListener('pointermove',function(ev){ if(ev.pointerType!=='mouse'||ev.buttons) {tip.style.display='none';return;} var h=hit(ev);
       if(h){tip.textContent=h.dong+'동 '+parseInt(h.ho,10)+'호 · '+(h.kind==='일반'?h.type+' · 옵션 '+h.paid.length+'개':h.kind); tip.style.display='block'; r.domElement.style.cursor='pointer';}
       else{tip.style.display='none'; r.domElement.style.cursor='grab';} });
-    V3={r:r,raf:0,save:function(){return {dn:dn,p:cam.position.clone(),t:ctl.target.clone()};}};
+    V3={r:r,raf:0,dn:dn,save:function(){return {dn:dn,p:cam.position.clone(),t:ctl.target.clone()};},
+      mark:function(){pick.forEach(function(m){m.material=matFor(m.userData.h);});}};   /* 세대 누름: 다시 그리지 않고 색만 바꿈 */
     V3.ro=new ResizeObserver(function(){var w=box.clientWidth,h=box.clientHeight; if(!w||!h) return; r.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix();}); V3.ro.observe(box);
     (function loop(){ if(!V3||V3.r!==r) return; V3.raf=requestAnimationFrame(loop); ctl.update(); r.render(sc,cam); })();
   }).catch(function(e){ var m=box.querySelector('.msg'); if(m) m.textContent='3D를 불러오지 못했어요 (인터넷 연결 확인)'; console.error(e); });
@@ -816,7 +824,7 @@ window.addEventListener('popstate',function(e){
   if(st.z||n===stack.length) return;
   stack.length=Math.min(stack.length,n);
   if(stack.length) show(stack[stack.length-1],false);
-  else {document.body.classList.remove('open'); if(uS.sel){uS.sel=null;renderBld();}}
+  else {document.body.classList.remove('open'); if(uS.sel){uS.sel=null;refreshSel();}}
 });
 /* 휴대폰: 시트 윗부분을 아래로 끌면 닫힘 */
 (function(){var hd=drawer.querySelector('header'), y0=null, dy=0;
@@ -831,7 +839,7 @@ $('zX').onclick=function(){history.back();};
 $('zBig').onclick=function(){var b=$('zoomv').classList.toggle('big');this.textContent=b?'화면에 맞춤':'확대';};
 
 function openHH(h){
-  uS.sel=h; renderBld();
+  uS.sel=h; refreshSel();
   var gen=h.kind==='일반', f=F[h.fam], html='';
   /* 맨 위: 이 세대 평면도. 계약한 옵션이 있는 공간이 반짝여요 */
   if(PLAN[h.fam]) html+='<div class="box" style="margin-bottom:14px;overflow:hidden">'+planHTML(h.fam,gen?h.sel:[],'h')+'</div>';
