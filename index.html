@@ -174,7 +174,8 @@ var ICON = {
 var GROUPS = [
   {name:'보건', desc:'근로자 건강과 유해물질 관리', ids:['health','rest','msds','ledger']},
   {name:'안전', desc:'장비 운전 자격 관리', ids:['license']},
-  {name:'건축', desc:'시공 도면과 자재 확인', ids:['progress','rebar','steel','option','drawing']},
+  {name:'건축', desc:'시공 현황과 도면 확인', ids:['progress','rebar','option']},
+  {name:'관리', desc:'자재 반입 관리', ids:['steel']},
   {name:'협력회사', desc:'서류 제출', ids:['docs']}
 ];
 var APPS = {
@@ -193,9 +194,6 @@ var APPS = {
   progress:{embed:1,nm:'3D 공정 현황', short:'공정', c:'#334155', t:'#E9EDF3', tag:'바로 사용',
     desc:'동 · 층 · 세대별 공종 체크를 3D로',
     url:'progress/index.html'},
-  drawing:{embed:1,nm:'도면 분석', short:'도면', c:'#B45309', t:'#FDF1E3', tag:'바로 사용',
-    desc:'계단 · 엘리베이터 · 개구부 개수 세기',
-    url:'drawing/index.html'},
   license:{embed:1,nm:'고소작업대 면허증 발급', short:'면허증', c:'#2563EB', t:'#E8EFFD', tag:'로그인',
     desc:'운전 면허증 발급과 발급 기록 관리',
     url:'https://script.google.com/macros/s/AKfycbxhH1kbCuOremPtLAnphFABLobqyKe-36t1gWt0VSgSgcUkj6nlDJFipPv2oHlTJA90/exec?page=admin'},
