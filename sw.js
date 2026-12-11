@@ -1,5 +1,5 @@
 /* 홈 화면 앱용 — 화면 틀만 기억해 두고, 자료는 항상 새로 받아요 (오래된 화면이 남지 않게 '먼저 새로 받기') */
-const CACHE = 'hub-v5';
+const CACHE = 'hub-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
