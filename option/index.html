@@ -847,7 +847,7 @@ function openHH(h){
   }
   if(f) html+='<div class="actions" style="margin-top:16px"><button class="btn" type="button" id="hType">'+h.fam+' 타입 전체 보기</button></div>';
   $('dStk').onclick=function(){printStickers([h]);};
-  show({t:h.dong+'동 '+parseInt(h.ho,10)+'호', s:h.cx+'단지 · '+h.type+' · '+h.kind+'분양', html:html, stk:gen, bind:function(b){
+  show({t:h.dong+'동 '+parseInt(h.ho,10)+'호', s:h.cx+'단지 · '+h.type+' · '+h.kind+'분양', html:html, stk:false, bind:function(b){
     b.querySelectorAll('tr[data-c]').forEach(function(r){r.onclick=function(){var c=+r.dataset.c;openGroup(COL[c][0],{fam:h.fam,h:h,c:c,label:COL[c][1]});};});
     var a=b.querySelector('#hType'); if(a) a.onclick=function(){curFam=h.fam;renderType();closeAll();go('type');};
     bindPlan(b,h.fam,gen?h.sel:[],'h');
@@ -866,19 +866,60 @@ function stickerHTML(h){
     '<div class="ls" style="grid-template-rows:repeat('+rows+',1fr);grid-template-columns:'+(two?'1fr 1fr':'1fr')+'">'+ls+'</div>'+
     '<div class="ft">안양역 센트럴 아이파크 수자인 · 세대별 옵션 · '+new Date().toLocaleDateString('ko-KR')+' 출력</div></section>';
 }
+/* 스티커는 새 창에 따로 열어 인쇄 (휴대폰·통합 사이트 안에서는 이 화면에서 바로 인쇄가 안 됨) */
+function skCss(){var out=[];
+  [].forEach.call(document.styleSheets,function(s){try{[].forEach.call(s.cssRules,function(r){if(r.selectorText&&/^\.sk\b/.test(r.selectorText))out.push(r.cssText);});}catch(e){}});
+  return out.join('\n');}
 function printStickers(list){
-  if(!list.length){alert('뽑을 세대가 없어요. (일반분양 세대만 뽑아요)');return;}
-  if(list.length>30&&!confirm(list.length+'세대 스티커를 뽑을까요? A4 '+list.length+'장이에요.')) return;
-  $('stk').innerHTML=list.map(stickerHTML).join('');
-  document.body.classList.add('stk');
-  setTimeout(function(){window.print();},50);
+  if(!list.length){alert('뽑을 세대가 없어요. (옵션 계약한 일반분양 세대만 뽑아요)');return;}
+  var doc='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<title>옵션 스티커 '+list.length+'장</title>'+
+    '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">'+
+    '<style>@page{size:A4 landscape;margin:10mm}html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+    '@media screen{body{background:#e9ebee;font-family:Pretendard,sans-serif}.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#111418;color:#fff;font-size:14px;font-weight:600}'+
+    '.bar button{margin-left:auto;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:700;background:#fff;color:#111418}.bar small{opacity:.7;font-weight:500}'+
+    '.pg{padding:12px}.sk{background:#fff;margin:0 auto 12px;zoom:var(--z,1)}}'+
+    '@media print{.bar{display:none}.pg{padding:0}}'+skCss()+'</style></head><body>'+
+    '<div class="bar">옵션 스티커 '+list.length+'장 <small>A4 가로 · 한 장에 한 세대</small><button type="button" onclick="print()">인쇄 · PDF 저장</button></div>'+
+    '<div class="pg">'+list.map(stickerHTML).join('')+'</div>'+
+    '<script>function z(){document.documentElement.style.setProperty("--z",Math.min(1,(innerWidth-24)/1047))}z();addEventListener("resize",z);'+
+    '(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){print()},400)});<\/script></body></html>';
+  var url=URL.createObjectURL(new Blob([doc],{type:'text/html'})), w=window.open(url,'_blank');
+  if(!w){ /* 새 창이 막혔을 때: 이 화면에서 인쇄 */
+    $('stk').innerHTML=list.map(stickerHTML).join(''); document.body.classList.add('stk'); setTimeout(function(){window.print();},50); }
+  setTimeout(function(){URL.revokeObjectURL(url);},60000);
 }
 window.addEventListener('afterprint',function(){document.body.classList.remove('stk');$('stk').innerHTML='';});
+
+/* 한 번에 뽑기: 동(여러 개)·층 범위를 골라서 */
 $('stkAll').onclick=function(){
-  var ds=uS.dong?[uS.dong]:dongs(uS.cx), opt=+uS.opt||0;
-  var list=GEN.filter(function(h){return ds.indexOf(h.dong)>=0&&h.sel.length&&(!opt||h.has(opt));})
-    .sort(function(a,b){return a.dong-b.dong||a.ln-b.ln||a.fl-b.fl;});
-  printStickers(list);
+  var all=dongs(0), pick={}; pick[uS.dong||dongs(uS.cx)[0]]=1;
+  var opt=+uS.opt||0;
+  var html='<div class="rinfo">옵션을 계약한 <b>일반분양 세대</b>만 뽑아요. 한 장에 한 세대, A4 가로예요.</div>'+
+    '<div class="sec">동</div><div class="seg" id="kD" style="margin-bottom:14px">'+
+    all.map(function(d){return '<button type="button" class="chip" data-d="'+d+'">'+d+'동</button>';}).join('')+'</div>'+
+    '<div class="sec">층</div><div class="actions" style="margin-bottom:14px"><select class="sel" id="kF1"></select><span>층부터</span><select class="sel" id="kF2"></select><span>층까지</span></div>'+
+    (opt?'<label style="display:flex;gap:8px;align-items:center;margin-bottom:14px;font-size:14px"><input type="checkbox" id="kO" checked> 「'+esc(GD[COL[opt][0]].n+' · '+COL[opt][1])+'」 계약 세대만</label>':'')+
+    '<div class="tiles"><div class="tile"><div class="l">뽑을 세대</div><div class="v" id="kN">-</div></div><div class="tile"><div class="l">종이</div><div class="v" id="kP">-</div></div></div>'+
+    '<div class="actions" style="margin-top:14px"><button class="btn primary" type="button" id="kGo">스티커 뽑기</button></div>';
+  show({t:'동별 스티커 뽑기', s:'동을 고르면 그 동 세대를 한 번에 A4 가로로 출력', html:html, bind:function(b){
+    var f1=b.querySelector('#kF1'), f2=b.querySelector('#kF2'), ko=b.querySelector('#kO');
+    function list(){var lo=+f1.value, hi=+f2.value, o=ko&&ko.checked?opt:0;
+      return GEN.filter(function(h){return pick[h.dong]&&h.paid.length&&h.fl>=Math.min(lo,hi)&&h.fl<=Math.max(lo,hi)&&(!o||h.has(o));})
+        .sort(function(a,b){return a.dong-b.dong||b.fl-a.fl||a.ln-b.ln;});}
+    function floors(){var fs={}; GEN.forEach(function(h){if(pick[h.dong])fs[h.fl]=1;}); fs=Object.keys(fs).map(Number).sort(function(a,b){return a-b;});
+      if(!fs.length) fs=[1];
+      var o=fs.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join('');
+      f1.innerHTML=o; f2.innerHTML=o; f1.value=fs[0]; f2.value=fs[fs.length-1];}
+    function cnt(){var n=list().length; b.querySelector('#kN').textContent=n+'세대'; b.querySelector('#kP').textContent='A4 '+n+'장';
+      b.querySelector('#kGo').textContent=n?n+'장 뽑기':'뽑을 세대 없음'; b.querySelector('#kGo').disabled=!n;}
+    b.querySelectorAll('#kD .chip').forEach(function(c){c.classList.toggle('on',!!pick[c.dataset.d]);
+      c.onclick=function(){pick={}; pick[c.dataset.d]=1;   /* 동별로 한 동씩 */
+        b.querySelectorAll('#kD .chip').forEach(function(x){x.classList.toggle('on',x===c);}); floors(); cnt();};});
+    f1.onchange=f2.onchange=cnt; if(ko) ko.onchange=cnt;
+    floors(); cnt();
+    b.querySelector('#kGo').onclick=function(){printStickers(list());};
+  }},true);
 };
 
 /* ───────── 평면도 위 공간 (그림 크기 대비 %) ───────── */
