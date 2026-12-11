@@ -1,0 +1,351 @@
+<!doctype html>
+<!-- © 2026 정희선 · 안양역 센트럴 아이파크 수자인 · 무단 복제·배포 금지 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도면 분석</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--bg:#F5F6F8;--card:#fff;--text:#111418;--sub:#5B6472;--faint:#8A929E;--line:#E6E8EC;--line2:#D5D9E0;--hover:#F1F3F6;--acc:#0F766E;--acc-soft:#E6F4F1;--warn:#B54708;--warn-soft:#FEF0C7}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:340px minmax(0,1fr);height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);overflow:auto;padding:18px 18px 28px}
+h1{font-size:19px;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
+.lead{margin:0 0 16px;font-size:13.5px;color:var(--sub);line-height:1.55}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.box h3{margin:0 0 10px;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box h3 .no{width:22px;height:22px;border-radius:7px;background:var(--text);color:#fff;font-size:12px;display:grid;place-items:center}
+.drop{border:2px dashed var(--line2);border-radius:12px;padding:18px 10px;text-align:center;font-size:13px;color:var(--sub);cursor:pointer;line-height:1.6}
+.drop b{display:block;color:var(--text);font-size:14px}
+.drop.on{border-color:var(--acc);background:var(--acc-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line2);background:#fff;font-size:13.5px;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.p{background:var(--text);border-color:var(--text);color:#fff}
+.btn.a{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.help{font-size:12.5px;color:var(--faint);line-height:1.55;margin-top:8px}
+.st{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.5;min-height:18px}
+.st.err{color:#B42318}
+.cats{display:flex;flex-direction:column;gap:6px}
+.cat{display:grid;grid-template-columns:16px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:600}
+.cat.on{border-color:var(--text);box-shadow:0 0 0 1px var(--text) inset}
+.cat .dot{width:14px;height:14px;border-radius:50%}
+.cat .n{font-weight:800;font-size:15px;min-width:26px;text-align:center}
+.cat .x{border:0;background:none;color:var(--faint);font-size:15px;padding:0 2px}
+.addcat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:8px}
+input[type=text],input[type=number]{width:100%;height:36px;border:1px solid var(--line2);border-radius:9px;padding:0 10px;font-size:13.5px;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 label,.calc label{font-size:12.5px;color:var(--sub);font-weight:600;display:flex;flex-direction:column;gap:4px}
+.res{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res div{background:var(--bg);border-radius:10px;padding:10px 6px;text-align:center}
+.res b{display:block;font-size:20px;font-weight:800;line-height:1.25}
+.res span{font-size:12px;color:var(--sub)}
+.chk{margin-top:8px;font-size:12.5px;line-height:1.6;text-align:center}
+.chk .ok{color:var(--acc);font-weight:700}.chk .ng{color:#B42318;font-weight:700}
+/* 도면 보기 */
+.view{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{height:52px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+.bar .sp{flex:1}
+.bar .pg{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
+.mode{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+.mode button{border:0;background:#fff;height:34px;padding:0 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.mode button.on{background:var(--text);color:#fff}
+.stage-wrap{flex:1;position:relative;overflow:hidden;background:#E9ECF0;touch-action:none;cursor:crosshair}
+.stage-wrap.pan{cursor:grab}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.stage canvas{display:block;background:#fff;box-shadow:0 2px 16px rgba(0,0,0,.12)}
+.pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transform:scale(var(--iz,1));cursor:pointer;user-select:none}
+.pin.auto{border-style:dashed}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--sub);font-size:14px;line-height:1.7;padding:20px}
+.empty b{display:block;font-size:17px;color:var(--text);margin-bottom:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px;table-layout:fixed}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 4px;text-align:center}
+.tbl th{background:var(--bg);font-weight:700}
+.found{max-height:160px;overflow:auto;font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:8px;text-align:center}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}
+  .view{height:78vh;order:-1}
+  aside{border-right:0;border-top:1px solid var(--line);padding:16px}
+}
+</style>
+</head>
+<body>
+<script src="../common/build-login.js"></script>
+<script>BuildLogin.start({app:'도면 분석'});</script>
+<div class="app">
+<aside>
+  <h1>도면 분석</h1>
+  <p class="lead">도면 PDF나 사진을 넣으면 계단 · 엘리베이터 · 개구부 같은 표시를 찾아 개수를 세어 줍니다. 놓친 곳은 눌러서 직접 더할 수 있어요.</p>
+
+  <div class="box"><h3><span class="no">1</span>도면 넣기</h3>
+    <div class="drop" id="drop"><b>PDF · 사진을 끌어다 놓거나 눌러서 선택</b>CAD에서 PDF로 뽑은 도면은 글자를 읽어 자동으로 찾아요</div>
+    <input type="file" id="file" accept=".pdf,image/*" hidden>
+    <div class="st" id="st"></div>
+  </div>
+
+  <div class="box"><h3><span class="no">2</span>세는 항목</h3>
+    <div class="cats" id="cats"></div>
+    <div class="addcat"><input type="text" id="newCat" placeholder="찾을 글자 추가 (예: 방화문, SD1)"><button class="btn" id="addCat">추가</button></div>
+    <div class="help">항목을 고른 뒤 도면을 누르면 그 자리에 번호가 붙어요. 번호를 다시 누르면 지워집니다. 점선 번호는 자동으로 찾은 것이에요.</div>
+    <div class="row" style="margin-top:10px"><button class="btn a" id="autoBtn" disabled>이 쪽 자동 찾기</button><button class="btn" id="clearBtn" disabled>이 쪽 표시 지우기</button></div>
+    <div class="found" id="found"></div>
+  </div>
+
+  <div class="box"><h3><span class="no">3</span>집계</h3>
+    <div id="sumTbl"><div class="help" style="text-align:center;margin:0">아직 센 항목이 없습니다.</div></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="pngBtn" disabled>표시한 도면 이미지</button><button class="btn" id="csvBtn" disabled>집계표 엑셀</button></div>
+  </div>
+
+  <div class="box calc"><h3><span class="no">4</span>계단 단수 계산</h3>
+    <div class="grid2">
+      <label>층고 (mm)<input type="number" id="cH" value="2900" min="0"></label>
+      <label>최대 단높이 (mm)<input type="number" id="cR" value="180" min="1"></label>
+      <label>단너비 (mm)<input type="number" id="cT" value="260" min="1"></label>
+      <label>꺾임 수 (계단참)<input type="number" id="cF" value="2" min="1"></label>
+      <label>계단 있는 층 수<input type="number" id="cN" value="1" min="1"></label>
+      <label>계단실 수<input type="number" id="cS" value="1" min="1"></label>
+    </div>
+    <div class="res" id="cRes"></div>
+    <div class="chk" id="cChk"></div>
+    <div class="help">「계단실 수」는 2번에서 센 계단 개수로 자동으로 채워집니다. 기준은 공동주택 단높이 18cm 이하 · 단너비 26cm 이상, 높이 3m마다 계단참 (건축물의 피난 · 방화구조 등의 기준에 관한 규칙) — 건물 용도별 기준은 꼭 다시 확인하세요.</div>
+  </div>
+</aside>
+
+<section class="view">
+  <div class="bar">
+    <div class="mode" id="modeSel"><button class="on" data-m="mark">표시하기</button><button data-m="pan">움직이기</button></div>
+    <span class="sp"></span>
+    <button class="btn" id="prev" disabled>◀</button><span class="pg" id="pg">-</span><button class="btn" id="next" disabled>▶</button>
+    <button class="btn" id="zOut">－</button><button class="btn" id="zFit">맞춤</button><button class="btn" id="zIn">＋</button>
+  </div>
+  <div class="stage-wrap" id="wrap">
+    <div class="stage" id="stage"></div>
+    <div class="empty" id="empty"><div><b>도면을 넣어 주세요</b>왼쪽 1번에 PDF나 사진을 넣으면 여기에 보여요.<br>휠(두 손가락)로 확대하고, 「움직이기」로 끌어서 옮길 수 있어요.</div></div>
+  </div>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+/* 항목: re 가 있으면 자동 찾기 대상 */
+const COLORS=['#E5484D','#2563EB','#D97706','#7C3AED','#0E9384','#DB2777','#475467','#65A30D','#0284C7','#9333EA'];
+let cats=[
+  {id:'stair',name:'계단',re:/계단|STAIR/i},
+  {id:'updn',name:'UP · DN 표시',re:/^(UP|DN|DOWN)$/i},
+  {id:'ev',name:'엘리베이터',re:/엘리베이터|승강기|E\s*\/\s*V|ELEV|^EV\d*$/i},
+  {id:'open',name:'개구부 · 샤프트',re:/개구부|OPENING|^PIT$|덕트|DUCT|^(EPS|TPS|PS|PD|AD)\s*-?\d*$/i},
+  {id:'fire',name:'방화문 · 셔터',re:/방화문|방화\s*셔터|^FD\s*-?\d*$|^SD\s*-?\d*$/i},
+  {id:'wc',name:'화장실',re:/화장실|욕실|TOILET|^WC$/i}
+];
+cats.forEach((c,i)=>c.color=COLORS[i%COLORS.length]);
+let curCat='stair';
+let doc=null,img=null,fileName='',page=1,pages=1,canvas=null,W=0,H=0;
+let marks=[];               // {cat,page,x,y,auto,text}
+let z=1,tx=0,ty=0,mode='mark';
+const textCache={};
+
+function st(t,err){$('st').textContent=t||'';$('st').className='st'+(err?' err':'')}
+
+/* ---------- 파일 열기 ---------- */
+const drop=$('drop');
+drop.onclick=()=>$('file').click();
+$('file').onchange=e=>{if(e.target.files[0])openFile(e.target.files[0]);e.target.value=''};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};
+drop.ondragleave=()=>drop.classList.remove('on');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');if(e.dataTransfer.files[0])openFile(e.dataTransfer.files[0])};
+$('wrap').ondragover=e=>e.preventDefault();
+$('wrap').ondrop=e=>{e.preventDefault();if(e.dataTransfer.files[0])openFile(e.dataTransfer.files[0])};
+
+async function openFile(f){
+  fileName=f.name;marks=[];doc=null;img=null;for(const k in textCache)delete textCache[k];
+  try{
+    st(f.name+' 여는 중…');
+    if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){
+      if(!window.pdfjsLib)throw new Error('PDF 모듈을 불러오지 못했습니다(인터넷 연결 확인)');
+      doc=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;pages=doc.numPages;
+    }else{
+      img=await new Promise((ok,no)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('이미지를 열 수 없습니다'));im.src=u});pages=1;
+    }
+    page=1;await showPage();
+    if(doc){const n=await autoFind(true);st(n?`${f.name} · ${pages}쪽 — 1쪽에서 ${n}곳을 자동으로 찾았어요. 틀린 표시는 눌러서 지우세요.`:`${f.name} · ${pages}쪽 — 도면 글자를 읽지 못했거나 찾는 글자가 없어요. 항목을 고르고 도면을 눌러 직접 세어 주세요.`)}
+    else st(`${f.name} — 사진 도면은 글자를 자동으로 읽지 않아요. 항목을 고르고 도면을 눌러 직접 세어 주세요.`);
+  }catch(e){st('열기 실패: '+(e.message||e),true)}
+  paintAll();
+}
+
+async function showPage(){
+  const stage=$('stage');stage.innerHTML='';$('empty').style.display='none';
+  canvas=document.createElement('canvas');const ctx=canvas.getContext('2d');
+  const MAXW=3200;
+  if(doc){
+    const p=await doc.getPage(page);const v1=p.getViewport({scale:1});
+    const sc=Math.min(MAXW/v1.width,4);
+    const vp=p.getViewport({scale:sc});W=canvas.width=Math.round(vp.width);H=canvas.height=Math.round(vp.height);
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+    await p.render({canvasContext:ctx,viewport:vp}).promise;
+    canvas._vp=vp;canvas._page=p;
+  }else{
+    const sc=Math.min(1,MAXW/img.naturalWidth);W=canvas.width=Math.round(img.naturalWidth*sc);H=canvas.height=Math.round(img.naturalHeight*sc);
+    ctx.drawImage(img,0,0,W,H);
+  }
+  stage.appendChild(canvas);
+  const pl=document.createElement('div');pl.id='pins';pl.style.cssText='position:absolute;inset:0';stage.appendChild(pl);
+  fit();paintAll();
+}
+
+/* ---------- 확대 · 이동 ---------- */
+function apply(){const s=$('stage');s.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;s.style.setProperty('--iz',(1/z).toFixed(4))}
+function fit(){if(!W)return;const r=$('wrap').getBoundingClientRect();z=Math.min((r.width-24)/W,(r.height-24)/H);tx=(r.width-W*z)/2;ty=(r.height-H*z)/2;apply()}
+function zoomAt(f,cx,cy){const nz=Math.max(0.03,Math.min(8,z*f));tx=cx-(cx-tx)*nz/z;ty=cy-(cy-ty)*nz/z;z=nz;apply()}
+$('zIn').onclick=()=>{const r=$('wrap').getBoundingClientRect();zoomAt(1.3,r.width/2,r.height/2)};
+$('zOut').onclick=()=>{const r=$('wrap').getBoundingClientRect();zoomAt(1/1.3,r.width/2,r.height/2)};
+$('zFit').onclick=fit;
+window.addEventListener('resize',()=>{if(W)fit()});
+$('wrap').addEventListener('wheel',e=>{if(!W)return;e.preventDefault();const r=$('wrap').getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('modeSel').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#modeSel button').forEach(x=>x.classList.toggle('on',x===b));$('wrap').classList.toggle('pan',mode==='pan')};
+
+/* 누르기: 조금이라도 끌면 이동, 그냥 누르면 표시 (두 손가락은 확대) */
+const ptrs=new Map();let drag=null,pinch=null;
+$('wrap').addEventListener('pointerdown',e=>{
+  if(!W)return;$('wrap').setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z};drag=null;return}
+  drag={x:e.clientX,y:e.clientY,tx,ty,moved:false,pin:e.target.closest('.pin')};
+});
+$('wrap').addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const r=$('wrap').getBoundingClientRect();const d=Math.hypot(a.x-b.x,a.y-b.y);zoomAt(pinch.z*d/pinch.d/z,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);return}
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)>5)drag.moved=true;
+  if(drag.moved){tx=drag.tx+dx;ty=drag.ty+dy;apply()}
+});
+function up(e){
+  ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
+  if(!drag)return;const d=drag;drag=null;if(d.moved)return;
+  if(d.pin){const i=+d.pin.dataset.i;marks.splice(i,1);paintAll();return}
+  if(mode!=='mark')return;
+  const r=$('wrap').getBoundingClientRect();const x=(e.clientX-r.left-tx)/z,y=(e.clientY-r.top-ty)/z;
+  if(x<0||y<0||x>W||y>H)return;
+  marks.push({cat:curCat,page,x:x/W,y:y/H,auto:false});paintAll();
+}
+$('wrap').addEventListener('pointerup',up);
+$('wrap').addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);drag=null;pinch=null});
+
+/* ---------- 자동 찾기 (PDF 글자) ---------- */
+async function pageWords(){
+  if(textCache[page])return textCache[page];
+  const p=canvas._page,vp=canvas._vp;const tc=await p.getTextContent();
+  const it=[];
+  for(const t of tc.items){const s=(t.str||'').trim();if(!s)continue;const m=pdfjsLib.Util.transform(vp.transform,t.transform);const h=Math.hypot(m[2],m[3])||10;
+    const w=(t.width||0)*vp.scale;it.push({s,x:m[4],y:m[5],h,w})}
+  /* CAD 도면은 한 단어가 글자별로 쪼개져 있는 경우가 많아 같은 줄의 가까운 글자를 이어 붙임 */
+  const words=it.map(o=>({s:o.s,x:o.x+o.w/2,y:o.y-o.h/2}));
+  const used=new Set();const sorted=it.map((o,i)=>i).sort((a,b)=>it[a].y-it[b].y||it[a].x-it[b].x);
+  for(const i of sorted){if(used.has(i))continue;let cur=it[i],s=cur.s,x0=cur.x,xe=cur.x+cur.w,grp=[i];
+    for(;;){let best=-1;for(const j of sorted){if(used.has(j)||grp.includes(j))continue;const o=it[j];if(Math.abs(o.y-cur.y)<cur.h*0.5&&o.x>=xe-cur.h*0.3&&o.x-xe<cur.h*0.9){if(best<0||o.x<it[best].x)best=j}}
+      if(best<0)break;grp.push(best);s+=it[best].s;xe=it[best].x+it[best].w;}
+    if(grp.length>1){grp.forEach(g=>used.add(g));words.push({s,x:(x0+xe)/2,y:cur.y-cur.h/2})}}
+  return textCache[page]=words;
+}
+async function autoFind(quiet){
+  if(!doc){st('자동 찾기는 PDF 도면에서만 됩니다. 사진은 직접 눌러서 세어 주세요.',true);return 0}
+  let words;try{words=await pageWords()}catch(e){st('글자 읽기 실패: '+(e.message||e),true);return 0}
+  marks=marks.filter(m=>!(m.page===page&&m.auto));
+  const hits={};let n=0;
+  for(const c of cats){if(!c.re)continue;const got=[];
+    for(const w of words){if(!c.re.test(w.s))continue;
+      if(got.some(g=>Math.hypot(g.x-w.x,g.y-w.y)<30))continue;   // 같은 자리 중복 제거
+      if(marks.some(m=>m.page===page&&m.cat===c.id&&Math.hypot(m.x*W-w.x,m.y*H-w.y)<30))continue;
+      got.push(w)}
+    got.forEach(w=>marks.push({cat:c.id,page,x:w.x/W,y:w.y/H,auto:true,text:w.s}));
+    if(got.length)hits[c.name]=[...new Set(got.map(w=>w.s))];n+=got.length}
+  $('found').innerHTML=n?Object.entries(hits).map(([k,v])=>`<div><b>${esc(k)}</b> · ${esc(v.slice(0,8).join(', '))}${v.length>8?' 외':''}</div>`).join(''):(words.length?'찾는 글자가 이 쪽에 없어요.':'이 쪽에서 읽을 수 있는 글자가 없어요(글자가 선으로 그려진 도면). 직접 눌러서 세어 주세요.');
+  if(!quiet)st(n?`${page}쪽에서 ${n}곳을 찾았어요. 틀린 표시는 눌러서 지우세요.`:`${page}쪽에서 찾은 표시가 없어요.`);
+  paintAll();return n;
+}
+$('autoBtn').onclick=()=>autoFind(false);
+$('clearBtn').onclick=()=>{marks=marks.filter(m=>m.page!==page);$('found').innerHTML='';paintAll()};
+
+/* ---------- 쪽 넘기기 ---------- */
+$('prev').onclick=async()=>{if(page>1){page--;await showPage();if(doc&&!marks.some(m=>m.page===page&&m.auto))await autoFind(true)}};
+$('next').onclick=async()=>{if(page<pages){page++;await showPage();if(doc&&!marks.some(m=>m.page===page&&m.auto))await autoFind(true)}};
+
+/* ---------- 항목 ---------- */
+$('addCat').onclick=()=>{const v=$('newCat').value.trim();if(!v)return;
+  const id='c'+Date.now();const re=new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s*'),'i');
+  cats.push({id,name:v,re,color:COLORS[cats.length%COLORS.length]});curCat=id;$('newCat').value='';paintAll();if(doc)autoFind(false)};
+$('newCat').onkeydown=e=>{if(e.key==='Enter')$('addCat').click()};
+$('cats').onclick=e=>{const x=e.target.closest('[data-del]');if(x){const id=x.dataset.del;cats=cats.filter(c=>c.id!==id);marks=marks.filter(m=>m.cat!==id);if(curCat===id)curCat=(cats[0]||{}).id;paintAll();return}
+  const c=e.target.closest('.cat');if(c){curCat=c.dataset.id;paintAll()}};
+
+/* ---------- 그리기 ---------- */
+function counts(pg){const o={};for(const c of cats)o[c.id]=0;for(const m of marks)if((pg==null||m.page===pg)&&o[m.cat]!=null)o[m.cat]++;return o}
+function paintAll(){
+  const cAll=counts(),cPg=counts(page);
+  $('cats').innerHTML=cats.map(c=>`<div class="cat ${c.id===curCat?'on':''}" data-id="${c.id}"><span class="dot" style="background:${c.color}"></span><span>${esc(c.name)}</span><span class="n">${cPg[c.id]}</span><button class="x" data-del="${c.id}" title="항목 삭제">✕</button></div>`).join('');
+  const pl=$('pins');
+  if(pl){const no={};pl.innerHTML=marks.map((m,i)=>{if(m.page!==page)return'';const c=cats.find(k=>k.id===m.cat);if(!c)return'';no[m.cat]=(no[m.cat]||0)+1;
+    return `<div class="pin ${m.auto?'auto':''}" data-i="${i}" title="${esc(c.name)}${m.text?' · '+esc(m.text):''}" style="left:${m.x*W}px;top:${m.y*H}px;background:${c.color}">${no[m.cat]}</div>`}).join('')}
+  const has=marks.length>0;
+  $('sumTbl').innerHTML=has?`<table class="tbl"><thead><tr><th>항목</th><th>이 쪽</th><th>전체 ${pages}쪽</th></tr></thead><tbody>${cats.filter(c=>cAll[c.id]).map(c=>`<tr><td><span style="color:${c.color}">●</span> ${esc(c.name)}</td><td>${cPg[c.id]}</td><td><b>${cAll[c.id]}</b></td></tr>`).join('')}</tbody></table>`:'<div class="help" style="text-align:center;margin:0">아직 센 항목이 없습니다.</div>';
+  $('pg').textContent=W?`${page} / ${pages}쪽`:'-';
+  $('prev').disabled=!W||page<=1;$('next').disabled=!W||page>=pages;
+  $('autoBtn').disabled=!doc;$('clearBtn').disabled=!W;$('pngBtn').disabled=!W;$('csvBtn').disabled=!has;
+  if(cAll.stair&&cAll.stair!==lastStair){$('cS').value=cAll.stair}lastStair=cAll.stair;
+  calc();
+}
+
+/* ---------- 내보내기 ---------- */
+function dl(name,blob){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+const base=()=>(fileName||'도면').replace(/\.[^.]+$/,'');
+$('pngBtn').onclick=()=>{
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(canvas,0,0);
+  const r=Math.max(14,Math.round(W/150));const no={};
+  for(const m of marks){if(m.page!==page)continue;const k=cats.find(q=>q.id===m.cat);if(!k)continue;no[m.cat]=(no[m.cat]||0)+1;
+    x.beginPath();x.arc(m.x*W,m.y*H,r,0,7);x.fillStyle=k.color;x.fill();x.lineWidth=r/5;x.strokeStyle='#fff';x.stroke();
+    x.fillStyle='#fff';x.font=`bold ${Math.round(r*0.95)}px "Malgun Gothic",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(no[m.cat],m.x*W,m.y*H+1)}
+  /* 범례 */
+  const cP=counts(page),L=cats.filter(k=>cP[k.id]);const fs=Math.round(r*1.1),lh=fs*1.6,bw=fs*14,bh=lh*(L.length+1)+fs;
+  if(L.length){x.fillStyle='rgba(255,255,255,.94)';x.fillRect(fs,fs,bw,bh);x.strokeStyle='#333';x.lineWidth=2;x.strokeRect(fs,fs,bw,bh);
+    x.textAlign='left';x.textBaseline='middle';x.fillStyle='#111';x.font=`bold ${fs}px "Malgun Gothic",sans-serif`;x.fillText(`${base()} · ${page}쪽`,fs*1.6,fs+lh*0.8);
+    L.forEach((k,i)=>{const yy=fs+lh*(i+1.8);x.fillStyle=k.color;x.beginPath();x.arc(fs*2.1,yy,fs*0.45,0,7);x.fill();x.fillStyle='#111';x.font=`${fs}px "Malgun Gothic",sans-serif`;x.fillText(`${k.name}  ${cP[k.id]}개`,fs*3,yy)})}
+  c.toBlob(b=>dl(`${base()}_${page}쪽_표시.png`,b),'image/png');
+};
+$('csvBtn').onclick=()=>{
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=[['도면',fileName],[],['항목',...Array.from({length:pages},(_,i)=>`${i+1}쪽`),'합계']];
+  for(const c of cats){const per=Array.from({length:pages},(_,i)=>counts(i+1)[c.id]);const t=per.reduce((a,b)=>a+b,0);if(t)rows.push([c.name,...per,t])}
+  rows.push([],['계단 단수 계산'],...calcRows());
+  dl(`${base()}_집계.csv`,new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+};
+
+/* ---------- 계단 단수 계산 ---------- */
+let lastCalc=null,lastStair=0;
+function calc(){
+  const v=id=>+$(id).value||0;const Hh=v('cH'),R=v('cR'),T=v('cT'),F=Math.max(1,v('cF')),N=Math.max(1,v('cN')),S=Math.max(1,v('cS'));
+  if(!Hh||!R){$('cRes').innerHTML='';$('cChk').innerHTML='';lastCalc=null;return}
+  const n=Math.ceil(Hh/R-1e-9),r=Hh/n,per=Math.ceil(n/F),total=n*N*S,step2=2*r+T;
+  lastCalc={Hh,R,T,F,N,S,n,r,per,total,step2};
+  $('cRes').innerHTML=`<div><b>${n}단</b><span>한 층 단수</span></div><div><b>${r.toFixed(1)}</b><span>실제 단높이 (mm)</span></div><div><b>${per}단</b><span>꺾임 한 번에 최대</span></div><div><b>${total.toLocaleString()}단</b><span>전체 단수 (논슬립 수량)</span></div>`;
+  const ok=(b,t,f)=>b?`<span class="ok">✓ ${t}</span>`:`<span class="ng">✕ ${f}</span>`;
+  const land=Hh/F;
+  $('cChk').innerHTML=[ok(r<=180,'단높이 18cm 이하','단높이 18cm 초과'),ok(T>=260,'단너비 26cm 이상','단너비 26cm 미만'),
+    Hh>3000?ok(land<=3000,'계단참 높이 3m 이내','꺾임을 늘려 3m 이내마다 계단참'):'<span class="ok">✓ 층고 3m 이하</span>',
+    `<span>2R+T = ${Math.round(step2)}mm ${step2>=600&&step2<=650?'(오르기 편함)':'(편한 범위 600~650mm)'}</span>`].join('<br>');
+}
+function calcRows(){const c=lastCalc;if(!c)return[];return[['층고(mm)',c.Hh],['최대 단높이(mm)',c.R],['단너비(mm)',c.T],['꺾임 수',c.F],['계단 있는 층 수',c.N],['계단실 수',c.S],['한 층 단수',c.n],['실제 단높이(mm)',c.r.toFixed(1)],['전체 단수',c.total]]}
+['cH','cR','cT','cF','cN','cS'].forEach(id=>$(id).addEventListener('input',calc));
+paintAll();
+</script>
+</body>
+</html>
