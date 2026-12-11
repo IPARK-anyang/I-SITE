@@ -648,6 +648,7 @@ function dongs(cx){var s={};H.forEach(function(h){if(!cx||h.cx===cx)s[h.dong]=1;
 function renderUnitCtl(){
   $('uCx').innerHTML=[0,1,2].map(function(c){return '<button class="chip'+(uS.cx===c?' on':'')+'" data-cx="'+c+'">'+(c?c+'단지':'전체')+'</button>';}).join('');
   var ds=dongs(uS.cx); if(uS.dong!==0&&ds.indexOf(uS.dong)<0) uS.dong=0;
+  if(uS.v3&&!uS.dong) uS.dong=ds[0];   /* 3D는 한 동씩 → 단지를 바꿔도 첫 동으로 3D 유지 */
   $('uDong').innerHTML='<button class="chip'+(uS.dong===0?' on':'')+'" data-d="0">모든 동</button>'+ds.map(function(d){return '<button class="chip'+(uS.dong===d?' on':'')+'" data-d="'+d+'">'+d+'동</button>';}).join('');
   $('uCx').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){uS.cx=+b.dataset.cx;uS.dong=0;renderUnitCtl();renderBld();};});
   $('uDong').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){uS.dong=+b.dataset.d;if(!uS.dong)uS.v3=false;renderUnitCtl();renderBld();};});
