@@ -276,6 +276,8 @@ function nowHM(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':
 function todayL(){return addD(S.today||new Date().toISOString().slice(0,10),0);}
 var TIMES=[];for(var m=H0*60;m<=H1*60;m+=30)TIMES.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
 function mine(x){return S.me&&x.by===S.me.name;}
+function canBook(){return !!(S.me&&S.me.canBook);}
+var NO_BOOK='호이스트 예약은 현장소장 · 건축 · 협력회사만 할 수 있어요. 예약표는 누구나 볼 수 있어요.';
 function isNow(x){return x.date===todayL()&&x.s<=nowHM()&&nowHM()<x.e;}
 function ofDay(d){return S.items.filter(function(x){return x.date===d;}).sort(function(a,b){return a.s<b.s?-1:1;});}
 
@@ -291,6 +293,7 @@ function paint(){
     '<div class="card"><div class="lab">오늘 예약</div><div class="num">'+td.length+'<small>건</small></div><div class="hint">'+dTxt(todayL())+'</div></div>'+
     '<div class="card"><div class="lab">지금 양중 중</div><div class="num">'+nb+'<small>대</small></div><div class="hint">'+(nb?Object.keys(busyH).map(function(h){return esc(h)+' '+esc(busyH[h].trade);}).join(' · '):'예약 중인 호이스트 없음')+'</div></div>'+
     '<div class="card"><div class="lab">지금 비어 있음</div><div class="num">'+(S.hoists.length-nb)+'<small>대</small></div><div class="hint">'+(S.hoists.length-nb?S.hoists.filter(function(h){return !busyH[h];}).map(esc).join(' · '):'모두 사용 중')+'</div></div>';
+  $('addBtn').style.display=canBook()?'':'none';
   paintTl();paintHl();paintList();
   $('hSet').value=S.hoists.join('\n');
   $('hSave').disabled=!(S.me&&S.me.role==='최고관리자');
@@ -318,7 +321,7 @@ function paintHl(){
     var a=its.filter(function(x){return x.h===hn;}),cur=isT&&a.filter(isNow)[0];
     return '<div class="hcard"><div class="hh"><b>'+esc(hn)+'</b>'+(isT?(cur?'<span class="pill busy">지금 '+esc(cur.trade)+' 양중 중</span>':'<span class="pill free">지금 비어 있음</span>'):'<span class="pill gray">'+a.length+'건</span>')+'</div>'+
       a.map(function(x){return '<button type="button" class="slot'+(isNow(x)?' now':'')+(mine(x)?' mine':'')+'" data-id="'+esc(x.id)+'"><span class="t">'+esc(x.s)+'~'+esc(x.e)+'</span><span class="w"><b style="color:var(--text)">'+esc(x.trade)+'</b>'+(x.memo?' · '+esc(x.memo):'')+' · '+esc(x.by)+'</span></button>';}).join('')+
-      '<button type="button" class="addslot" data-add="'+esc(hn)+'">＋ '+esc(hn)+' 예약</button></div>';
+      (canBook()?'<button type="button" class="addslot" data-add="'+esc(hn)+'">＋ '+esc(hn)+' 예약</button>':'')+'</div>';
   }).join('')||'<div class="empty">호이스트가 없어요.</div>';
 }
 function paintList(){
@@ -340,6 +343,7 @@ $('dwX').onclick=closeDw;$('scrim').onclick=closeDw;
 function opts(list,v){return list.map(function(x){return '<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>';}).join('');}
 function shareTxt(x){return '[호이스트 양중예약]\n'+dTxt(x.date)+' '+x.h+'\n'+x.s+' ~ '+x.e+'  '+x.trade+' 양중'+(x.memo?' ('+x.memo+')':'')+'\n예약: '+x.by+'\n이 시간에는 다른 분들은 다른 호이스트에서 양중해 주세요.';}
 function openAdd(h,s){
+  if(!canBook()){openDw('양중 예약','',' <div class="rinfo">'+NO_BOOK+'</div>');return;}
   var d=day<todayL()?todayL():day;s=s||'07:00';
   var e=TIMES[Math.min(TIMES.indexOf(s)+4,TIMES.length-1)]||'09:00';
   openDw('양중 예약','같은 호이스트에 시간이 겹치면 예약이 안 돼요.',
