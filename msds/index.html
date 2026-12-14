@@ -4065,5 +4065,33 @@ tr{page-break-inside:avoid}img{width:18px;height:18px;margin:0 1px}small{color:#
 /* 홈에서 「MSDS 관리대장」으로 열면 바로 대장 화면 */
 if(/[?&]view=ledger/.test(location.search)){document.title='MSDS 관리대장';openLedger()}
 </script>
-</body>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* I-SITE 공통 톤 (다른 프로그램과 같은 글꼴·색). 인쇄물(.sheet)은 그대로 */
+:root{--navy:#111418;--navy-2:#2A3038;--navy-soft:#F1F3F6;--orange:#111418;--orange-soft:#F1F3F6;--desk:#F5F6F8;--bg:#F5F6F8;--line:#E6E8EC;--line-2:#D5D9E0;--text:#111418;--muted:#5B6472;--ink:#111418}
+body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.01em}
+.btn{border-radius:9px;font-weight:600;padding:8px 14px}
+.btn:hover{background:#F1F3F6;border-color:#C4C9D0}
+.btn.p{background:#111418;border-color:#111418;color:#fff}.btn.p:hover{background:#2A3038;border-color:#2A3038}
+.btn.o{background:#fff;border-color:var(--line-2);color:var(--text)}.btn.o:hover{background:#F1F3F6;border-color:#C4C9D0}
+.brand h1,.lg-top h2,.empty b,.drop b,.lg-drop b,table.lg td .nm,.lg-sum b{color:var(--text)}
+.lg-top h2{font-weight:700}
+.lg-top{padding:14px 22px}
+.lg-sum div{border-radius:14px;padding:16px 8px}
+.lg-sum b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.lg-drop,.drop{background:#fff;border:1.5px dashed var(--line-2);border-radius:14px}
+.lg-drop:hover,.drop:hover{border-color:#9AA1AA;background:#FAFBFC}
+.lg-empty{border-radius:14px}
+table.lg{border-radius:12px;overflow:hidden}
+table.lg th{background:#F5F6F8;color:#3A414C;border:1px solid var(--line);font-weight:700}
+.toolbar{background:rgba(245,246,248,.92)}
+.step>.no{background:#111418}
+.seg{background:#F1F3F6}.seg button.p{color:var(--text);box-shadow:0 1px 2px rgba(17,20,24,.10),0 0 0 1px rgba(17,20,24,.05)}
+.chips button.on,.mergeList label.on,.item.act{background:#F1F3F6;border-color:#111418;color:var(--text)}
+.chips button.on::before{border-color:#111418}
+.paper label:has(input:checked){background:#F7F8FA;border-color:#111418;box-shadow:0 0 0 1px #111418 inset}
+.szInfo,#specNote{background:#F5F6F8;border-color:var(--line);color:#3A414C}
+:focus-visible{outline-color:#111418}
+.sheet [contenteditable]:focus{outline-color:#F97316}
+</style></body>
 </html>
