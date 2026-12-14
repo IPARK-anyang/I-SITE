@@ -406,7 +406,7 @@ function hitAt(e){const r=renderer.domElement.getBoundingClientRect();mv.set((e.
 function unitTitle(o){const d=DMAP[o.id];return o.ln?`${o.id}동 ${lvName(o.f)} ${o.ln}호`:`${o.id}동 ${lvName(o.f)}`}
 renderer.domElement.addEventListener('pointermove',e=>{const o=hitAt(e),tip=$('tip');if(!o||e.buttons){tip.style.display='none';return}
   const ts=tradesFor(o.f),dn=ts.filter(t=>isDone(o.k,t.id));const u=o.ln?DMAP[o.id].lines[o.ln-1].t:'';
-  tip.innerHTML=`<b>${unitTitle(o)}</b>${u?` <small>${esc(u)}</small>`:''}<br><small>${dn.length}/${ts.length} 공종 완료${dn.length?' · 마지막 '+esc(dn[dn.length-1].nm):''}</small>`;
+  tip.innerHTML=`<b>${unitTitle(o)}</b>${u?` <small>${esc(u)}</small>`:''}<br><small>${dn.length?dn.map(t=>esc(t.nm)+' '+md(state.cells[o.k][t.id])).join(' · ')+' 완료':'아직 시작 전'}</small>`;
   const r=$('stage').getBoundingClientRect();tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.display='block'});
 renderer.domElement.addEventListener('pointerleave',()=>$('tip').style.display='none');
 let down=null;
@@ -426,10 +426,15 @@ function stats(ids,tid){let tot=0,dn=0,units=0,unitsDone=0;
     const n=ts.filter(t=>isDone(c.k,t.id)).length;tot+=ts.length;dn+=n;units++;if(n===ts.length)unitsDone++}
   return {p:tot?dn/tot:0,units,unitsDone}}
 const ALL=DONGS.map(d=>d.id);
+/* 수치(%) 대신 날짜만: 고른 동들에서 가장 최근 완료일 (공종별 보기면 그 공종만) */
+function lastDate(ids,tid){const set={};ids.forEach(i=>set[i]=1);let m='';
+  for(const k in state.cells){if(!set[k.split('|')[0]])continue;const c=state.cells[k];
+    for(const t in c){if(tid&&t!==tid)continue;const v=String(c[t]||'');if(v>m)m=v}}
+  return m}
 function paintKpi(){
-  const t=state.trades.find(x=>x.id===selTrade);
-  if(mode==='prog'){const s=stats(ALL);$('kpi').innerHTML=`<div class="big">${Math.round(s.p*100)}<small>%</small></div><div class="big">${s.unitsDone.toLocaleString()}<small>칸</small></div><div class="cap">전체 공정률</div><div class="cap">모든 공종 끝난 칸</div>`}
-  else{const s=stats(ALL,selTrade);$('kpi').innerHTML=`<div class="big" style="color:${t.c}">${Math.round(s.p*100)}<small>%</small></div><div class="big">${s.unitsDone.toLocaleString()}<small>/${s.units.toLocaleString()}</small></div><div class="cap">${esc(t.nm)} 진행률</div><div class="cap">${esc(t.nm)} 끝난 칸</div>`}
+  const t=state.trades.find(x=>x.id===selTrade);const m=lastDate(ALL,mode==='trade'?selTrade:null);
+  $('kpi').innerHTML=`<div class="big"${mode==='trade'?` style="color:${t.c}"`:''}>${m?md(m):'-'}</div><div class="cap">${mode==='trade'?esc(t.nm)+' ':''}최근 완료일</div>`;
+  $('kpi').style.gridTemplateColumns='auto';
 }
 function paintDock(){
   document.querySelectorAll('#modeSel button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
@@ -437,13 +442,13 @@ function paintDock(){
   $('chips').innerHTML=state.trades.map(t=>`<button class="chip ${t.id===selTrade?'on':''}" data-t="${t.id}"><i style="background:${t.c}"></i>${esc(t.nm)}</button>`).join('');
   const t=state.trades.find(x=>x.id===selTrade);
   $('legend').innerHTML=mode==='prog'
-    ?`<span><i style="background:${CLAY}"></i>시작 전</span><span>0%</span><span class="ramp"></span><span>100%</span><span style="color:var(--faint)">세대마다 끝난 공종 비율</span>`
+    ?`<span><i style="background:${CLAY}"></i>시작 전</span><span class="ramp"></span><span style="color:var(--faint)">진할수록 많이 끝난 세대 · 칸의 숫자는 최근 완료일</span>`
     :`<span><i style="background:${t.c}"></i>${esc(t.nm)} 완료</span><span><i style="background:${mix(CLAY,t.c,.28)}"></i>다음 작업 가능 (앞 공종 완료)</span><span><i style="background:${CLAY}"></i>아직</span>`;
 }
 function paintDongs(){
-  $('dongs').innerHTML=DONGS.map(d=>{const s=stats([d.id],mode==='trade'?selTrade:null);return `<button class="${d.id===selDong?'on':''}" data-d="${d.id}">${d.id}동<span class="mini"><i style="width:${(s.p*100).toFixed(1)}%"></i></span><small>${Math.round(s.p*100)}%</small></button>`}).join('');
-  const d=DMAP[selDong],s=stats([d.id],mode==='trade'?selTrade:null);
-  $('psum').innerHTML=`<div><b>${Math.round(s.p*100)}%</b><span>${mode==='trade'?esc(state.trades.find(x=>x.id===selTrade).nm)+' 진행률':'공정률'}</span></div><div><b>${d.lines.length}세대</b><span>한 층 세대 수</span></div><div><b>B${d.base} ~ ${d.top}F</b><span>층수</span></div>`;
+  $('dongs').innerHTML=DONGS.map(d=>{const s=stats([d.id],mode==='trade'?selTrade:null);return `<button class="${d.id===selDong?'on':''}" data-d="${d.id}">${d.id}동<span class="mini"><i style="width:${(s.p*100).toFixed(1)}%"></i></span><small>${md(lastDate([d.id],mode==='trade'?selTrade:null))||'-'}</small></button>`}).join('');
+  const d=DMAP[selDong],ld=lastDate([d.id],mode==='trade'?selTrade:null);
+  $('psum').innerHTML=`<div><b>${ld?md(ld):'-'}</b><span>${mode==='trade'?esc(state.trades.find(x=>x.id===selTrade).nm)+' ':''}최근 완료일</span></div><div><b>${d.lines.length}세대</b><span>한 층 세대 수</span></div><div><b>B${d.base} ~ ${d.top}F</b><span>층수</span></div>`;
 }
 function paintGrid(){
   const d=DMAP[selDong];const t=state.trades.find(x=>x.id===selTrade);
@@ -523,8 +528,8 @@ document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if
 /* ---------- 내보내기 ---------- */
 function dl(name,blob){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
 $('csvOut').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const rows=[['기준일',state.asOf],[],['동','층','호','타입','공정률',...state.trades.map(t=>t.nm)]];
-  for(const d of DONGS)for(const c of cellsOf(d)){const ts=tradesFor(c.f);rows.push([d.id+'동',lvName(c.f),c.ln?c.ln+'호':'전체',c.ln?d.lines[c.ln-1].t:'',Math.round(pctOf(c.k,c.f)*100)+'%',...state.trades.map(t=>ts.includes(t)?(state.cells[c.k]&&state.cells[c.k][t.id])||'':'-')])}
+  const rows=[['기준일',state.asOf],[],['동','층','호','타입',...state.trades.map(t=>t.nm)]];
+  for(const d of DONGS)for(const c of cellsOf(d)){const ts=tradesFor(c.f);rows.push([d.id+'동',lvName(c.f),c.ln?c.ln+'호':'전체',c.ln?d.lines[c.ln-1].t:'',...state.trades.map(t=>ts.includes(t)?(state.cells[c.k]&&state.cells[c.k][t.id])||'':'-')])}
   dl(`3D공정현황_${state.asOf||today()}.csv`,new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))};
 $('png').onclick=()=>{renderer.render(scene,cam);renderer.domElement.toBlob(b=>dl(`3D공정현황_${state.asOf||today()}.png`,b),'image/png')};
 
