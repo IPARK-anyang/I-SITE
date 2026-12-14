@@ -265,7 +265,7 @@ var S={today:'',now:'',hoists:[],trades:[],items:[],me:null}, day='', busy=false
 var H0=5, H1=22;   /* 예약표에 보이는 시간: 05시 ~ 22시 */
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function post(body){body=Object.assign({token:BuildLogin.token()},body);
+function post(body){body=Object.assign({token:BuildLogin.token(),app:'호이스트 양중예약'},body);
   return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();})
     .then(function(j){if(j&&j.needLogin){BuildLogin.expired();throw new Error('다시 로그인해 주세요');} if(!j.ok) throw new Error(j.error||'실패했어요'); return j;});}
 function addD(ymd,n){var p=ymd.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
