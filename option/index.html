@@ -757,7 +757,7 @@ function openHH(h){
   }
   if(f) html+='<div class="actions" style="margin-top:16px"><button class="btn" type="button" id="hType">'+h.fam+' 타입 전체 보기</button></div>';
   $('dStk').onclick=function(){printStickers([h]);};
-  show({t:h.dong+'동 '+parseInt(h.ho,10)+'호', s:h.cx+'단지 · '+h.type+' · '+h.kind+'분양', html:html, stk:false, bind:function(b){
+  show({t:h.dong+'동 '+parseInt(h.ho,10)+'호', s:h.cx+'단지 · '+h.type+' · '+h.kind+'분양', html:html, stk:true, bind:function(b){
     b.querySelectorAll('tr[data-c]').forEach(function(r){r.onclick=function(){var c=+r.dataset.c;openGroup(COL[c][0],{fam:h.fam,h:h,c:c,label:COL[c][1]});};});
     var a=b.querySelector('#hType'); if(a) a.onclick=function(){curFam=h.fam;renderType();closeAll();go('type');};
     bindPlan(b,h.fam,gen?h.sel:[],'h');
@@ -771,7 +771,7 @@ function stickerHTML(h){
   var n=h.sel.filter(function(c){return c!==9&&c!==10;}).length;
   var two=items.length>8, rows=two?Math.ceil(items.length/2):Math.max(items.length,1);
   var fs=Math.max(5,Math.min(13,Math.floor(118/rows*0.42)));   /* 줄 수에 맞춰 글자 크기(mm) */
-  var ls=items.length?items.map(function(it){return '<div style="font-size:'+fs+'mm"><b>'+esc(it.n)+'</b><small style="font-size:'+Math.max(4,fs*0.7)+'mm">'+esc(it.s)+'</small></div>';}).join(''):'<div style="font-size:12mm;justify-content:center">계약 옵션 없음</div>';
+  var ls=items.length?items.map(function(it){return '<div style="font-size:'+fs+'mm"><b>'+esc(it.n)+'</b><small style="font-size:'+Math.max(4,fs*0.7)+'mm">'+esc(it.s)+'</small></div>';}).join(''):'<div style="font-size:16mm;justify-content:center">옵션 선택 없음</div>';
   return '<section class="sk"><div class="r1"><div>'+h.dong+'동</div><div>'+parseInt(h.ho,10)+'호</div></div>'+
     '<div class="r2"><div>옵션 '+n+'건</div><div>'+esc(h.kind==='조합'?'조합원':h.kind==='일반'?'일반분양':h.kind)+' · '+esc(h.type)+'</div></div>'+
     '<div class="ls" style="grid-template-rows:repeat('+rows+',1fr);grid-template-columns:'+(two?'1fr 1fr':'1fr')+'">'+ls+'</div>'+
@@ -782,7 +782,7 @@ function skCss(){var out=[];
   [].forEach.call(document.styleSheets,function(s){try{[].forEach.call(s.cssRules,function(r){if(r.selectorText&&/^\.sk\b/.test(r.selectorText))out.push(r.cssText);});}catch(e){}});
   return out.join('\n');}
 function printStickers(list){
-  if(!list.length){alert('뽑을 세대가 없어요. (옵션 계약한 일반분양 세대만 뽑아요)');return;}
+  if(!list.length){alert('뽑을 세대가 없어요. 동과 층을 다시 골라 주세요');return;}
   var doc='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<title>옵션 스티커 '+list.length+'장</title>'+
     '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">'+
@@ -806,7 +806,7 @@ window.addEventListener('afterprint',function(){document.body.classList.remove('
 $('stkAll').onclick=function(){
   var all=dongs(0), pick={}; pick[uS.dong||dongs(uS.cx)[0]]=1;
   var opt=+uS.opt||0;
-  var html='<div class="rinfo">옵션을 계약한 <b>일반분양 세대</b>만 뽑아요. 한 장에 한 세대, A4 가로예요.</div>'+
+  var html='<div class="rinfo">고른 동·층의 <b>모든 세대</b>를 뽑아요 (옵션을 안 고른 세대는 「옵션 선택 없음」). 한 장에 한 세대, A4 가로예요.</div>'+
     '<div class="sec">동</div><div class="seg" id="kD" style="margin-bottom:14px">'+
     all.map(function(d){return '<button type="button" class="chip" data-d="'+d+'">'+d+'동</button>';}).join('')+'</div>'+
     '<div class="sec">층</div><div class="actions" style="margin-bottom:14px"><select class="sel" id="kF1"></select><span>층부터</span><select class="sel" id="kF2"></select><span>층까지</span></div>'+
@@ -816,9 +816,9 @@ $('stkAll').onclick=function(){
   show({t:'동별 스티커 뽑기', s:'동을 고르면 그 동 세대를 한 번에 A4 가로로 출력', html:html, bind:function(b){
     var f1=b.querySelector('#kF1'), f2=b.querySelector('#kF2'), ko=b.querySelector('#kO');
     function list(){var lo=+f1.value, hi=+f2.value, o=ko&&ko.checked?opt:0;
-      return GEN.filter(function(h){return pick[h.dong]&&h.paid.length&&h.fl>=Math.min(lo,hi)&&h.fl<=Math.max(lo,hi)&&(!o||h.has(o));})
+      return H.filter(function(h){return pick[h.dong]&&h.fl>=Math.min(lo,hi)&&h.fl<=Math.max(lo,hi)&&(!o||h.has(o));})
         .sort(function(a,b){return a.dong-b.dong||b.fl-a.fl||a.ln-b.ln;});}
-    function floors(){var fs={}; GEN.forEach(function(h){if(pick[h.dong])fs[h.fl]=1;}); fs=Object.keys(fs).map(Number).sort(function(a,b){return a-b;});
+    function floors(){var fs={}; H.forEach(function(h){if(pick[h.dong])fs[h.fl]=1;}); fs=Object.keys(fs).map(Number).sort(function(a,b){return a-b;});
       if(!fs.length) fs=[1];
       var o=fs.map(function(x){return '<option value="'+x+'">'+x+'</option>';}).join('');
       f1.innerHTML=o; f2.innerHTML=o; f1.value=fs[0]; f2.value=fs[fs.length-1];}
