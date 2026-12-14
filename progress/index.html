@@ -102,6 +102,9 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 .ck.on{color:#fff;border-color:transparent}
 .ck.on small{color:rgba(255,255,255,.85)}
 .ck:disabled{cursor:default;opacity:.75}
+.ckw{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ckd{width:100%;min-height:32px;border:1px solid var(--line);border-radius:8px;padding:2px 6px;font:inherit;font-size:12.5px;color:var(--text);background:#fff}
+.ckd:focus{outline:2px solid var(--text);outline-offset:-1px}
 /* 모달 */
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.4);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal.on{display:flex}
@@ -318,11 +321,23 @@ async function pull(){
 /* ---------- 체크 ---------- */
 function setCell(k,tid,on){
   if(!canEdit){askEdit();return false}
-  const c=state.cells[k]=state.cells[k]||{};const v=on?(state.asOf||today()):'';
+  const c=state.cells[k]=state.cells[k]||{};const v=on?today():'';   /* 체크한 날 = 완료 날짜 (지난 날짜는 칸을 열어 고쳐요) */
   if(!!c[tid]===on)return false;
   if(on)c[tid]=v;else delete c[tid];if(!Object.keys(c).length)delete state.cells[k];
   (pending[k]=pending[k]||{})[tid]=v;return true;
 }
+
+/* 완료 날짜 고치기 */
+function setDate(k,tid,v){
+  if(!canEdit){askEdit();return false}
+  const c=state.cells[k];if(!c||!c[tid]||!/^\d{4}-\d{2}-\d{2}$/.test(v)||c[tid]===v)return false;
+  c[tid]=v;(pending[k]=pending[k]||{})[tid]=v;return true;
+}
+/* 칸에 보일 날짜: 공종별 보기는 그 공종 완료일, 진행률 보기는 가장 최근 완료일 (12.14) */
+function md(v){return v?String(v).slice(5,10).replace('-','.'):''}
+function dateOf(k,f){const c=state.cells[k];if(!c)return '';
+  if(mode==='trade')return md(c[selTrade]);
+  let m='';tradesFor(f).forEach(t=>{const v=c[t.id];if(v&&String(v)>m)m=String(v)});return md(m)}
 
 /* ---------- 3D ---------- */
 const host=$('c3');
@@ -438,18 +453,18 @@ function paintGrid(){
   let h=`<table class="grid"><thead><tr><th class="fl"></th>${d.lines.map((u,i)=>`<th class="ln" data-ln="${i+1}">${i+1}호<small>${esc(u.t)}</small></th>`).join('')}</tr></thead><tbody>`;
   for(let f=d.top;f>=1;f--){h+=`<tr><th class="fl" data-f="${f}">${f}층</th>`;
     d.lines.forEach((u,i)=>{if(f>u.top){h+='<td class="na"></td>';return}const k=key(d.id,f,i+1);const c=colorOf(k,f);
-      h+=`<td data-k="${k}" data-f="${f}" class="${k===selKey?'sel':''}" style="background:${c}${mode==='prog'&&pctOf(k,f)>.55?';color:#fff':''}">${mode==='prog'&&pctOf(k,f)>0?Math.round(pctOf(k,f)*100):''}</td>`});h+='</tr>'}
+      h+=`<td data-k="${k}" data-f="${f}" class="${k===selKey?'sel':''}" style="background:${c}${(mode==='prog'?pctOf(k,f)>.55:isDone(k,selTrade))?';color:#fff':''}">${dateOf(k,f)}</td>`});h+='</tr>'}
   for(let f=-1;f>=-d.base;f--){const k=key(d.id,f,0);const c=colorOf(k,f);
-    h+=`<tr class="${f===-1?'bsep':''}"><th class="fl" data-f="${f}">B${-f}</th><td colspan="${d.lines.length}" data-k="${k}" data-f="${f}" class="${k===selKey?'sel':''}" style="background:${c}">${mode==='prog'&&pctOf(k,f)>0?Math.round(pctOf(k,f)*100)+'%':'지하 '+(-f)+'층 전체'}</td></tr>`}
+    h+=`<tr class="${f===-1?'bsep':''}"><th class="fl" data-f="${f}">B${-f}</th><td colspan="${d.lines.length}" data-k="${k}" data-f="${f}" class="${k===selKey?'sel':''}" style="background:${c}">${dateOf(k,f)?dateOf(k,f)+' 완료':'지하 '+(-f)+'층 전체'}</td></tr>`}
   $('gridHost').innerHTML=h+'</tbody></table>';
 }
 function openUnit(k){
   selKey=k;if(!k){$('unit').classList.remove('on');return}
   const [id,f,ln]=k.split('|');const fl=+f,d=DMAP[id];const ts=tradesFor(fl);
   const title=+ln?`${id}동 ${lvName(fl)} ${ln}호`:`${id}동 ${lvName(fl)} 전체`;
-  $('unit').innerHTML=`<div class="unit-h"><b>${title}</b><span>${+ln?esc(d.lines[ln-1].t):''}</span><span class="sp"></span><span style="font-weight:800">${Math.round(pctOf(k,fl)*100)}%</span><button class="x" id="uX" title="닫기">✕</button></div>
-    <div class="checks">${ts.map(t=>{const v=state.cells[k]&&state.cells[k][t.id];return `<button class="ck ${v?'on':''}" data-t="${t.id}" style="${v?'background:'+t.c:''}" ${canEdit?'':'disabled'}>${esc(t.nm)}<small>${v?esc(String(v).slice(5).replace('-','.'))+' 완료':'아직'}</small></button>`}).join('')}</div>
-    ${canEdit?'':'<p class="hint" style="margin:10px 0 0">체크하려면 위쪽 「편집 시작」을 눌러 주세요.</p>'}`;
+  $('unit').innerHTML=`<div class="unit-h"><b>${title}</b><span>${+ln?esc(d.lines[ln-1].t):''}</span><span class="sp"></span><button class="x" id="uX" title="닫기">✕</button></div>
+    <div class="checks">${ts.map(t=>{const v=state.cells[k]&&state.cells[k][t.id];return `<div class="ckw"><button class="ck ${v?'on':''}" data-t="${t.id}" style="${v?'background:'+t.c:''}" ${canEdit?'':'disabled'}>${esc(t.nm)}<small>${v?esc(md(v))+' 완료':'아직'}</small></button>${v&&canEdit?`<input type="date" class="ckd" data-t="${t.id}" value="${esc(String(v).slice(0,10))}" max="${today()}" title="${esc(t.nm)} 완료 날짜 고치기" aria-label="${esc(t.nm)} 완료 날짜">`:''}</div>`}).join('')}</div>
+    <p class="hint" style="margin:10px 0 0">${canEdit?'공종을 누르면 오늘 날짜로 완료돼요. 날짜가 다르면 아래 날짜 칸에서 고쳐요.':'체크하려면 위쪽 「편집 시작」을 눌러 주세요.'}</p>`;
   $('unit').classList.add('on');$('uX').onclick=()=>{selKey=null;openUnit(null);paintAll()};
 }
 function paintAll(){paintKpi();paintDock();paintDongs();paintGrid();paint3D();if(selKey)openUnit(selKey)}
@@ -459,6 +474,7 @@ function pickDong(id,fly){selDong=id;if(selKey&&!selKey.startsWith(id+'|'))openU
 $('dongs').onclick=e=>{const b=e.target.closest('[data-d]');if(b)pickDong(b.dataset.d,true)};
 $('modeSel').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;paintAll()};
 $('chips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;selTrade=b.dataset.t;paintAll()};
+$('unit').addEventListener('change',e=>{const i=e.target.closest('.ckd');if(!i||!selKey)return;if(setDate(selKey,i.dataset.t,i.value)){queue();paintAll()}else if(selKey)openUnit(selKey)});
 $('unit').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b||!selKey)return;const on=!b.classList.contains('on');if(setCell(selKey,b.dataset.t,on)){queue();paintAll()}});
 /* 표: 공종별 보기에서 누르고 끌어서 칠하기 */
 let paintOn=null;
