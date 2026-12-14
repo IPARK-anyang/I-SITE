@@ -24,6 +24,7 @@
   function tok() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function setTok(t) { try { t ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY); } catch (e) {} }
   function post(b) {
+    b.app = opt.app || '';   // 서버가 어느 프로그램인지 알게 (협력회사는 호이스트 양중예약만)
     return fetch(AUTH_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b) })
       .then(function (r) { return r.json(); });
   }
