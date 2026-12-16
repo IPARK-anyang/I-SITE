@@ -175,7 +175,7 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 .wkgo{width:100%;height:40px;border-radius:10px;background:var(--text);color:#fff;font-size:13.5px;font-weight:700}
 @keyframes wkDot{0%{box-shadow:0 0 0 0 rgba(249,115,22,.6)}70%{box-shadow:0 0 0 8px rgba(249,115,22,0)}100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}}
 .wkm{pointer-events:auto;transition:opacity .15s}
-.wkm button{display:inline-flex;align-items:center;gap:5px;background:#EA580C;color:#fff;border-radius:999px;padding:4px 10px 4px 8px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(234,88,12,.35);animation:wkBounce 1.1s ease-in-out infinite;cursor:pointer;line-height:1.2}
+.wkm button{display:inline-flex;align-items:center;gap:5px;background:#EA580C;color:#fff;border-radius:999px;padding:4px 10px 4px 8px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(234,88,12,.35);cursor:pointer;line-height:1.2}
 .wkm button small{font-weight:700;opacity:.85;font-size:10.5px}
 .wkm.b button{background:#7C3AED;box-shadow:0 3px 10px rgba(124,58,237,.35)}
 .wkm button i{width:7px;height:7px;border-radius:50%;background:#fff;flex:none}
@@ -375,15 +375,17 @@ const PX=0.1847, FH=2.9, CX=600, CY=440;
 const R=(x1,y1,x2,y2,units,axis)=>({cx:(x1+x2)/2,cy:(y1+y2)/2,w:x2-x1,d:y2-y1,rot:0,units,axis:axis||((x2-x1)>=(y2-y1)?'w':'d')});
 const RR=(cx,cy,len,wid,deg,units)=>({cx,cy,w:len,d:wid,rot:deg,units,axis:'w'});
 const U=(t,top)=>({t,top});
+/* 오른쪽(아래)부터 호수를 매기는 블록 — 단지배치도(확인.jpg) 빨간 번호 기준. 목록은 호수 순서 */
+const RV=(...a)=>Object.assign(R(...a),{rev:true});
 const DONGS=[
-  {id:'101',base:3,blocks:[R(235,505,272,612,[U('43A',28),U('43A',28),U('43A',25)]),R(165,615,272,680,[U('43A',24),U('39형',25),U('39형',25)],'w')]},
+  {id:'101',base:3,blocks:[R(235,505,272,612,[U('43A',28),U('43A',28),U('43A',25)]),RV(165,615,272,680,[U('39형',25),U('39형',25),U('43A',24)],'w')]},
   {id:'102',base:3,blocks:[RR(241,189,94,47,50,[U('59B',27),U('59B',27)]),R(217,246,243,315,[U('59A',27)]),R(200,315,245,480,[U('84A',20),U('84A',20)])]},
   {id:'103',base:3,blocks:[R(390,160,540,210,[U('72A',27),U('72A',27)])]},
-  {id:'104',base:3,blocks:[R(400,637,540,697,[U('43A',29),U('43A',29),U('43A',29),U('43A',25)])]},
-  {id:'201',base:4,blocks:[R(655,522,705,655,[U('43A',27),U('43A',27),U('43A',27)]),R(590,655,660,700,[U('43A',27),U('43B',27)])]},
+  {id:'104',base:3,blocks:[RV(400,637,540,697,[U('43A',29),U('43A',29),U('43A',29),U('43A',29)])]},
+  {id:'201',base:4,blocks:[R(655,522,705,655,[U('43A',27),U('43A',27),U('43A',27),U('43B',27)]),RV(590,655,660,700,[U('43B',27),U('43A',27)],'w')]},
   {id:'202',base:4,blocks:[R(589,174,730,212,[U('59A',35),U('59A',35)]),RR(790,182,105,52,44,[U('59B',35),U('59B',35)]),R(751,240,793,312,[U('59A',35)])]},
   {id:'203',base:4,blocks:[R(945,400,995,565,[U('84A',28),U('84A',28)])]},
-  {id:'204',base:4,blocks:[R(935,625,995,700,[U('72A',28)]),R(852,700,1000,750,[U('72A',26),U('72B',28)],'w')]}
+  {id:'204',base:4,blocks:[R(935,625,995,700,[U('72A',28)]),RV(852,700,1000,750,[U('72B',28),U('72A',26)],'w')]}
 ];
 /* 동마다 세대(라인) 목록 */
 for(const d of DONGS){d.lines=[];d.top=0;for(const b of d.blocks)for(const u of b.units){d.lines.push(u);d.top=Math.max(d.top,u.top)}}
@@ -521,7 +523,7 @@ const inst=[];const GAP=0.35;
 for(const d of DONGS){let ln=0,sx=0,sz=0,n=0;
   for(const b of d.blocks){
     const th=b.rot*Math.PI/180,cs=Math.cos(th),sn=Math.sin(th);const L=b.axis==='w'?b.w:b.d,cnt=b.units.length;
-    b.units.forEach((u,i)=>{ln++;const off=-L/2+L/cnt*(i+.5);const ox=b.axis==='w'?off:0,oy=b.axis==='w'?0:off;
+    b.units.forEach((u,i)=>{ln++;const off=-L/2+L/cnt*((b.rev?cnt-1-i:i)+.5);const ox=b.axis==='w'?off:0,oy=b.axis==='w'?0:off;
       const px=b.cx+ox*cs-oy*sn,py=b.cy+ox*sn+oy*cs;const uw=(b.axis==='w'?L/cnt:b.w)*PX,ud=(b.axis==='w'?b.d:L/cnt)*PX;
       for(let f=1;f<=u.top;f++)inst.push({k:key(d.id,f,ln),id:d.id,f,ln,x:(px-CX)*PX,z:(py-CY)*PX,y:(f-.5)*FH,w:uw-GAP,h:FH-0.22,d:ud-GAP,r:-th});
       sx+=px;sz+=py;n++});
