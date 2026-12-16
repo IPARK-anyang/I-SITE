@@ -155,46 +155,72 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 .field{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--sub);font-weight:600;margin-bottom:10px}
 .mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 .msg{font-size:13px;color:#B42318;min-height:18px;margin-top:6px;text-align:center}
-/* 오늘 작업 (gwface 작업계획) */
-.wk{top:100px;left:16px;padding:10px 12px;max-width:min(360px,calc(100% - 32px));font-size:12.5px;line-height:1.5}
-.wk .wkh{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13.5px}
-.wk .wkh i{width:9px;height:9px;border-radius:50%;background:#F97316;box-shadow:0 0 0 0 rgba(249,115,22,.6);animation:wkDot 1.4s infinite}
-.wk .wkn{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 8px;color:var(--sub);font-weight:600}.wk .wkn b{color:var(--text);font-size:15px}
-.wk .wka{display:flex;gap:6px;flex-wrap:wrap}.wk .btn{height:30px;font-size:12.5px;padding:0 10px}
+/* 오늘 작업 (작업계획 · 출역) */
+.wk{top:100px;left:16px;padding:12px 14px;width:min(340px,calc(100% - 32px));font-size:12.5px;line-height:1.5}
+.wkh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.wkh i{width:9px;height:9px;border-radius:50%;background:#F97316;box-shadow:0 0 0 0 rgba(249,115,22,.6);animation:wkDot 1.4s infinite;flex:none}
+.wkh .d{color:var(--sub);font-weight:700}
+.wkh .sp{flex:1}
+.wkh .tg{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap}
+.wkh .tg input{width:30px;height:18px;appearance:none;-webkit-appearance:none;border-radius:999px;background:#CBD5E1;position:relative;cursor:pointer;margin:0;transition:background .2s}
+.wkh .tg input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}
+.wkh .tg input:checked{background:#EA580C}.wkh .tg input:checked::after{left:14px}
+.wks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.wks div{background:var(--hover);border-radius:10px;padding:7px 4px;text-align:center}
+.wks b{display:block;font-size:18px;font-weight:800;line-height:1.2;color:var(--text)}
+.wks span{font-size:11px;color:var(--sub);font-weight:600}
+.wkgo{width:100%;height:40px;border-radius:10px;background:var(--text);color:#fff;font-size:13.5px;font-weight:700}
 @keyframes wkDot{0%{box-shadow:0 0 0 0 rgba(249,115,22,.6)}70%{box-shadow:0 0 0 8px rgba(249,115,22,0)}100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}}
-.wkm{pointer-events:auto}
-.wkm button{display:inline-flex;align-items:center;gap:5px;background:#EA580C;color:#fff;border-radius:999px;padding:3px 9px 3px 7px;font-size:11.5px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(234,88,12,.35);animation:wkBounce 1.1s ease-in-out infinite;cursor:pointer}
+.wkm{pointer-events:auto;transition:opacity .15s}
+.wkm button{display:inline-flex;align-items:center;gap:5px;background:#EA580C;color:#fff;border-radius:999px;padding:4px 10px 4px 8px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(234,88,12,.35);animation:wkBounce 1.1s ease-in-out infinite;cursor:pointer;line-height:1.2}
+.wkm button small{font-weight:700;opacity:.85;font-size:10.5px}
 .wkm.b button{background:#7C3AED;box-shadow:0 3px 10px rgba(124,58,237,.35)}
-.wkm button i{width:7px;height:7px;border-radius:50%;background:#fff}
-.wkm.hl button{outline:3px solid #0F172A}
-@keyframes wkBounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-9px)}60%{transform:translateY(-6px)}}
+.wkm button i{width:7px;height:7px;border-radius:50%;background:#fff;flex:none}
+@keyframes wkBounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-8px)}60%{transform:translateY(-5px)}}
+.lbl.gone{display:none!important}
+.lbl.hid,.wkm.hid{opacity:0!important;pointer-events:none!important}
+.wsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.wsum div{background:var(--hover);border-radius:12px;padding:10px 6px;text-align:center}
+.wsum b{display:block;font-size:20px;font-weight:800;line-height:1.2}.wsum span{font-size:11.5px;color:var(--sub);font-weight:600}
 .wtabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.wtabs select{height:32px;border:1px solid var(--line2);border-radius:8px;padding:0 8px;font-size:13px;font-weight:700;background:#fff}
-.wg{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.wtabs select{height:36px;border:1px solid var(--line2);border-radius:9px;padding:0 8px;font-size:13.5px;font-weight:700;background:#fff}
+.wg{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .wg.hl{border-color:#EA580C;box-shadow:0 0 0 1px #EA580C inset;background:#FFF7ED}
-.wg>button{display:flex;width:100%;align-items:baseline;gap:8px;text-align:left;font-size:14px;font-weight:800}
-.wg>button span{font-size:12px;color:var(--sub);font-weight:700}.wg>button em{margin-left:auto;font-style:normal;font-size:12px;color:#EA580C;font-weight:700;white-space:nowrap}
-.wr{font-size:12.5px;color:var(--sub);line-height:1.55;padding:3px 0;border-top:1px dashed var(--line)}.wr:first-of-type{border-top:0}.wr b{color:var(--text)}
-.wt{width:100%;border-collapse:collapse;font-size:13px}
-.wt th,.wt td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.wg>button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;font-size:14.5px;font-weight:800;min-height:32px}
+.wg>button span{font-size:12px;color:var(--sub);font-weight:700}.wg>button em{margin-left:auto;font-style:normal;font-size:13px;color:#EA580C;font-weight:800;white-space:nowrap}
+.wr{font-size:13px;color:var(--sub);line-height:1.55;padding:5px 0;border-top:1px dashed var(--line)}.wr:first-of-type{border-top:0}.wr b{color:var(--text)}
+.wt{width:100%;border-collapse:collapse;font-size:13.5px}
+.wt th,.wt td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 .wt th{font-size:12px;color:var(--sub);font-weight:700;background:var(--hover)}
 .wt td:first-child,.wt th:first-child{text-align:left;white-space:normal}
 .wt tr.sum td{font-weight:800;border-top:2px solid var(--line2)}
 .wt td.lack{color:#B42318;font-weight:700}
+.wt tr.off td{color:var(--faint)}
 .wnote{font-size:12px;color:var(--faint);margin:8px 0 0;line-height:1.5}
+.mslot{display:none}.mslot.off{display:none!important}
 @media (max-width:1000px){
-  .wk{top:76px;left:10px;padding:8px 10px}
-  .app{grid-template-columns:1fr;grid-template-rows:auto 58vh auto;height:auto}
-  header{grid-column:1;flex-wrap:wrap;padding:10px 14px;gap:8px}
+  /* 핸드폰: 3D가 주인공 — 3D 위에는 「전체·위에서·지하」만, 나머지 카드는 3D 위·아래로 빼서 안 겹치게 */
+  .app{display:flex;flex-direction:column;height:auto}
+  header{flex-wrap:nowrap;overflow-x:auto;padding:8px 12px;gap:6px;scrollbar-width:none}
+  header::-webkit-scrollbar{display:none}
+  header>*{flex:none}
   header .sp{display:none}
-  .stage{height:58vh}
+  html.embed header h1{display:none}
+  .stage{height:min(64svh,600px);min-height:360px}
+  .kpi{display:none}
+  .views{top:10px;right:10px}
+  .mslot{display:block;background:var(--panel);border-bottom:1px solid var(--line)}
+  .mslot .float{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:0;box-shadow:none;width:auto;max-width:none}
+  .mslot .wk{padding:12px 14px}
+  .mslot .dock{padding:10px 12px}
+  .legend{gap:10px;font-size:11.5px}
   aside{border-left:0;border-top:1px solid var(--line)}
   .p-body{overflow:visible}
-  .kpi{top:10px;left:10px;padding:10px 12px;gap:2px 12px}.kpi .big{font-size:26px}
-  .views{top:10px;right:10px}
-  .dock{left:8px;right:8px;bottom:8px;padding:8px}
-  .legend{gap:10px}
   .unit{position:sticky;bottom:0;z-index:5;box-shadow:0 -8px 24px rgba(15,23,42,.12);max-height:60vh;overflow:auto}
+  /* 창은 아래에서 올라오는 시트로 */
+  .modal{align-items:flex-end;padding:0}
+  .modal .in{width:100%!important;max-width:none;border-radius:18px 18px 0 0;max-height:88svh;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  .modal .in::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#CBD5E1;margin:-6px auto 12px}
 }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -237,6 +263,7 @@ html.embed .ulg-head,html.embed .ulg-box h2,html.embed .ulg-credit{display:none!
   <button class="btn" id="png"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-8 7"/></svg>이미지</button>
 </header>
 
+<div class="mslot" id="mTop"></div>
 <section class="stage" id="stage">
   <div id="c3"><div class="load" id="load">3D 모형 불러오는 중…</div></div>
   <div class="float kpi" id="kpi"></div>
@@ -244,7 +271,7 @@ html.embed .ulg-head,html.embed .ulg-box h2,html.embed .ulg-credit{display:none!
   <div class="float views">
     <button id="vAll">전체</button><button id="vTop">위에서</button><button id="vUnder">지하</button>
   </div>
-  <div class="float dock">
+  <div class="float dock" id="dock">
     <div class="dock-row">
       <div class="seg" id="modeSel"><button data-m="prog" class="on">진행률</button><button data-m="trade">공종별</button><button data-m="group" id="mGroup" style="display:none">그룹별</button></div>
       <div class="hscroll" id="chips" style="flex:1;min-width:0"></div>
@@ -253,6 +280,7 @@ html.embed .ulg-head,html.embed .ulg-box h2,html.embed .ulg-credit{display:none!
   </div>
   <div class="tip" id="tip"></div>
 </section>
+<div class="mslot" id="mBot"></div>
 
 <aside>
   <div class="p-head">
@@ -298,9 +326,10 @@ html.embed .ulg-head,html.embed .ulg-box h2,html.embed .ulg-credit{display:none!
   <div id="dlList"></div>
   <div class="mfoot"><button class="btn" id="dlClose">닫기</button></div>
 </div></div>
-<!-- 오늘 작업 (gwface 작업계획 · 출역) -->
+<!-- 오늘 작업 (작업계획 · 출역) -->
 <div class="modal" id="mWork"><div class="in" style="width:min(640px,100%)">
   <h3 style="margin-bottom:12px">작업계획 · 인원</h3>
+  <div class="wsum" id="wSum"></div>
   <div class="wtabs"><select id="wDate" aria-label="날짜"></select><div class="seg" id="wSeg"><button data-w="loc" class="on">위치별</button><button data-w="org">회사별 인원</button><button data-w="dong">동별 인원</button></div></div>
   <div id="wBody"></div>
   <div class="mfoot"><button class="btn" id="wClose">닫기</button></div>
@@ -506,21 +535,24 @@ function paint3D(){
   if(selKey&&byKey[selKey]){const o=inst[byKey[selKey][0]];selBox.position.set(o.x,o.y,o.z);selBox.rotation.set(0,o.r,0);selBox.scale.set(o.w+.25,o.h+.25,o.d+.25);selBox.visible=true}else selBox.visible=false;
 }
 
-/* ---------- 오늘 작업 (gwface 작업계획) ----------
-   작업 위치(동 · 층)가 3D에서 주황색으로 깜빡이고, 이름표가 통통 튀어요. 이름표를 누르면 그곳 작업 · 인원이 나와요.
-   지하층은 보라색 (땅을 뚫고 보이게). 「202동 B2F」처럼 동 · 층이 없는 위치(지하주차장 등)는 단지 가운데에 표시 */
-const WK={on:true,data:null,date:'',locs:[],tab:'loc',hl:''};
+/* ---------- 오늘 작업 (작업계획 · 출역) ----------
+   작업하는 동 · 층이 3D에서 깜빡여요 (지상 주황 · 지하 보라, 지하는 땅을 뚫고 보이게).
+   이름표는 동마다 하나만 (「202동 B1F·B2F 75명」) — 동 이름표 자리에 바꿔 달아서 안 겹치게.
+   그래도 화면에서 겹치는 이름표는 인원이 적은 쪽을 잠깐 숨겨요. */
+const WK={on:true,data:null,locs:[],tab:'loc',hl:''};
 const wkGrp=new THREE.Group();scene.add(wkGrp);
 const wkMat=new THREE.MeshBasicMaterial({color:0xF97316,transparent:true,opacity:.5,depthWrite:false});
 const wkMatB=new THREE.MeshBasicMaterial({color:0x8B5CF6,transparent:true,opacity:.4,depthWrite:false,depthTest:false});
 function wkPulse(){const s=.5+.5*Math.sin(performance.now()/260);wkMat.opacity=.18+.5*s;wkMatB.opacity=.12+.4*s}
+const mq=matchMedia('(max-width:1000px)');
 const ppl=r=>r.n[0]+r.n[1]+r.n[2];
 const orgKey=s=>String(s||'').replace(/\(주\)|㈜|주식회사|\(유\)|\s/g,'');
+const flTx=f=>f<0?'B'+(-f):f+'F';
 function parseLoc(s){const t=String(s||'').replace(/\s/g,''),m=t.match(/^(\d{3})동(?:(B)?(\d+)F|(PH|RF|옥탑))?/i);
   if(!m||!DMAP[m[1]])return {id:'',f:null};const d=DMAP[m[1]];let f=null;
   if(m[3]){f=m[2]?-Number(m[3]):Number(m[3]);if(f<-d.base||f>d.top||!f)f=null}else if(m[4])f=d.top;
   return {id:m[1],f}}
-/* 위치마다 묶기: 한 작업이 여러 곳이면 곳마다 같이 보여요 */
+/* 위치(동 · 층)마다 묶기: 한 작업이 여러 곳이면 곳마다 보여요 */
 function wkGroup(){const rows=(WK.data&&WK.data.rows)||[],map={},none=[];
   rows.forEach(r=>{if(!r.locs.length){none.push(r);return}
     r.locs.forEach(s=>{const p=parseLoc(s),k=p.id?p.id+'|'+(p.f==null?'x':p.f):'etc|'+s;
@@ -528,34 +560,50 @@ function wkGroup(){const rows=(WK.data&&WK.data.rows)||[],map={},none=[];
   const L=Object.values(map).sort((a,b)=>(a.id||'999').localeCompare(b.id||'999')||(a.f??99)-(b.f??99));
   L.forEach(g=>g.n=g.rows.reduce((s,r)=>s+ppl(r),0));
   return {L,none}}
+/* 동마다 묶기 (같은 작업이 한 동 여러 층이면 인원은 한 번만) */
+function wkDongs(L){const m={};L.forEach(g=>{const k=g.id||g.key;const o=m[k]=m[k]||{key:k,id:g.id,label:g.id?g.id+'동':g.label,locs:[],rows:new Set()};o.locs.push(g);g.rows.forEach(r=>o.rows.add(r))});
+  return Object.values(m).map(o=>{o.n=[...o.rows].reduce((s,r)=>s+ppl(r),0);o.b=o.locs.every(g=>g.f!=null&&g.f<0);return o}).sort((a,b)=>b.n-a.n)}
 function wkBuild(){
-  wkGrp.clear();WK.locs=[];
-  if(!WK.data||!WK.data.rows.length){$('wk').style.display='none';return}
+  wkGrp.clear();WK.locs=[];DONGS.forEach(d=>d.lbl.classList.remove('gone'));
+  const has=!!(WK.data&&WK.data.rows.length);
+  $('wk').style.display=has?'':'none';$('mTop').classList.toggle('off',!has);
+  if(!has)return;
   const {L}=wkGroup();WK.locs=L;paintWk();
   if(!WK.on)return;
-  for(const g of L){
-    const pts=g.id&&g.f!=null?inst.filter(o=>o.id===g.id&&o.f===g.f):[];
-    for(const o of pts){const m=new THREE.Mesh(box,o.f<0?wkMatB:wkMat);m.position.set(o.x,o.y,o.z);m.rotation.y=o.r;m.scale.set(o.w+.6,o.h+.4,o.d+.6);m.renderOrder=3;wkGrp.add(m)}
-    let p;
-    if(pts.length){p=new THREE.Vector3();pts.forEach(o=>p.add(new THREE.Vector3(o.x,0,o.z)));p.divideScalar(pts.length);p.y=pts[0].y+FH*.5+1.2}
-    else if(g.id){const d=DMAP[g.id];p=new THREE.Vector3(d.c.x,d.top*FH+13,d.c.z)}
-    else p=new THREE.Vector3(0,-FH*.5,0);
-    const el=document.createElement('div');el.className='wkm'+(g.f!=null&&g.f<0?' b':'')+(g.key===WK.hl?' hl':'');
-    el.innerHTML=`<button type="button" title="${esc(g.label)} 작업 보기"><i></i>${esc(g.label)} · ${g.n}명</button>`;
-    el.firstChild.onclick=e=>{e.stopPropagation();wkOpen('loc',g.key)};
+  for(const g of L){if(!g.id||g.f==null)continue;
+    for(const o of inst)if(o.id===g.id&&o.f===g.f){const m=new THREE.Mesh(box,o.f<0?wkMatB:wkMat);m.position.set(o.x,o.y,o.z);m.rotation.y=o.r;m.scale.set(o.w+.6,o.h+.4,o.d+.6);m.renderOrder=3;wkGrp.add(m)}}
+  for(const D of wkDongs(L)){
+    let p;if(D.id){const d=DMAP[D.id];d.lbl.classList.add('gone');p=new THREE.Vector3(d.c.x,d.top*FH+6,d.c.z)}else p=new THREE.Vector3(0,0,0);
+    const fl=D.locs.filter(g=>g.f!=null).sort((a,b)=>b.f-a.f).map(g=>flTx(g.f));
+    const el=document.createElement('div');el.className='wkm'+(D.b?' b':'');el.dataset.n=D.n;
+    el.innerHTML=`<button type="button"><i></i>${esc(D.label)}${fl.length?` <small>${esc(fl.slice(0,3).join('·'))}${fl.length>3?' 외':''}</small>`:''} ${D.n}명</button>`;
+    el.firstChild.onclick=e=>{e.stopPropagation();if(D.id)pickDong(D.id,false);wkOpen('loc','d:'+D.key)};
     const o=new CSS2DObject(el);o.position.copy(p);wkGrp.add(o);
   }
 }
+/* 화면에서 겹치는 이름표 숨기기 (작업 이름표 → 동 이름표 순, 인원 많은 것 먼저) */
+let wkDc=0;
+function declutter(){const now=performance.now();if(now-wkDc<200)return;wkDc=now;
+  const els=[...document.querySelectorAll('.wkm')].sort((a,b)=>b.dataset.n-a.dataset.n).concat(DONGS.map(d=>d.lbl).filter(e=>!e.classList.contains('gone')));
+  const kept=[],S=$('stage').getBoundingClientRect();
+  for(const e of els){const b=e.firstElementChild||e,r0=b.getBoundingClientRect();
+    if(!r0.width||e.style.display==='none'){continue}
+    /* 화면 끝에서 잘리면 안쪽으로 밀기 */
+    const cur=+(b.dataset.dx||0),L0=r0.left-cur,R0=r0.right-cur,dx=L0<S.left+6?S.left+6-L0:R0>S.right-6?S.right-6-R0:0;
+    if(dx!==cur){b.dataset.dx=dx;b.style.translate=dx?dx+'px 0':''}
+    const r={left:L0+dx,right:R0+dx,top:r0.top,bottom:r0.bottom};
+    const hit=kept.some(k=>r.left<k.right+3&&r.right>k.left-3&&r.top<k.bottom+3&&r.bottom>k.top-3);
+    e.classList.toggle('hid',hit);if(!hit)kept.push(r)}}
 function wkDay(d){if(!d)return '';const t=new Date(d+'T00:00:00');return md(d)+' ('+'일월화수목금토'[t.getDay()]+')'}
+function wkTag(j){return j.date===j.today?'오늘 작업':j.date>j.today?'내일 작업':'작업계획'}
+function wkNums(j){return {w:j.rows.length,p:j.rows.reduce((s,r)=>s+ppl(r),0),a:j.att?j.att.total:null}}
 function paintWk(){
-  const j=WK.data,rows=j.rows,plan=rows.reduce((s,r)=>s+ppl(r),0);
-  const tag=j.date===j.today?'오늘 작업':j.date>j.today?'내일 작업':'작업계획';
-  $('wk').innerHTML=`<div class="wkh"><i></i>${tag} <span style="color:var(--sub);font-weight:700">${esc(wkDay(j.date))}</span></div>
-    <div class="wkn"><span>작업 <b>${rows.length}</b>건</span><span>계획 인원 <b>${plan}</b>명</span>${j.att?`<span>출역 <b>${j.att.total}</b>명</span>`:''}<span>위치 <b>${WK.locs.length}</b>곳</span></div>
-    <div class="wka"><button class="btn p" id="wkMore">인원 · 작업 보기</button><button class="btn" id="wkTog">${WK.on?'3D 표시 끄기':'3D에 표시'}</button></div>`;
-  $('wk').style.display='';
+  const j=WK.data,N=wkNums(j);
+  $('wk').innerHTML=`<div class="wkh"><i></i>${wkTag(j)} <span class="d">${esc(wkDay(j.date))}</span><span class="sp"></span><label class="tg">3D 표시<input type="checkbox" id="wkTog" ${WK.on?'checked':''}></label></div>
+    <div class="wks"><div><b>${N.w}</b><span>작업</span></div><div><b>${N.p}</b><span>계획 인원</span></div><div><b>${N.a==null?'-':N.a}</b><span>출역</span></div><div><b>${WK.locs.length}</b><span>위치</span></div></div>
+    <button class="wkgo" id="wkMore">인원 · 작업 보기 ›</button>`;
   $('wkMore').onclick=()=>wkOpen('org');
-  $('wkTog').onclick=()=>{WK.on=!WK.on;wkBuild()};
+  $('wkTog').onchange=e=>{WK.on=e.target.checked;wkBuild()};
 }
 function wkTip(o){if(!WK.on||!WK.locs.length)return '';const g=WK.locs.find(x=>x.id===o.id&&x.f===o.f);if(!g)return '';
   return `<br><small style="color:#FDBA74">작업 중: ${esc(g.rows.slice(0,2).map(r=>r.org+' '+(r.unit||r.work)).join(' · '))}${g.rows.length>2?` 외 ${g.rows.length-2}건`:''} · ${g.n}명</small>`}
@@ -563,12 +611,14 @@ function wkFocus(g){if(!g.id)return;$('mWork').classList.remove('on');pickDong(g
   const bf=g.f!=null&&g.f<0;if(bf!==under)$('vUnder').onclick();
   if(g.f==null)focusDong(g.id);
   else{const c=DMAP[g.id].c.clone();c.y=(bf?g.f+.5:g.f-.5)*FH;flyTo(new THREE.Vector3(c.x-55,c.y+(bf?30:35),c.z+85),c)}
-  WK.hl=g.key;wkBuild()}
-function wkOpen(tab,hl){WK.tab=tab;WK.hl=hl||'';const j=WK.data;
+  WK.hl=g.key;
+  if(mq.matches)$('stage').scrollIntoView({behavior:'smooth',block:'start'})}
+const isHl=g=>g.key===WK.hl||WK.hl==='d:'+(g.id||g.key);
+function wkOpen(tab,hl){WK.tab=tab;WK.hl=hl||'';const j=WK.data,N=wkNums(j);
   $('wDate').innerHTML=(j.dates||[j.date]).map(d=>`<option value="${d}" ${d===j.date?'selected':''}>${esc(wkDay(d))}${d===j.today?' · 오늘':''}</option>`).join('');
+  $('wSum').innerHTML=`<div><b>${N.w}건</b><span>작업</span></div><div><b>${N.p}명</b><span>계획 인원</span></div><div><b>${N.a==null?'-':N.a+'명'}</b><span>출역</span></div>`;
   paintWBody();$('mWork').classList.add('on');
-  if(hl)setTimeout(()=>{const e=document.querySelector('#wBody .wg.hl');if(e)e.scrollIntoView({block:'center'})},30);
-  wkBuild()}
+  if(hl)setTimeout(()=>{const e=document.querySelector('#wBody .wg.hl');if(e)e.scrollIntoView({block:'center'})},30)}
 function paintWBody(){
   const j=WK.data,{L,none}=wkGroup();
   document.querySelectorAll('#wSeg button').forEach(b=>b.classList.toggle('on',b.dataset.w===WK.tab));
@@ -576,25 +626,24 @@ function paintWBody(){
   let h='';
   if(!j.rows.length)h='<p class="hint">이 날은 작업계획이 없어요.</p>';
   else if(WK.tab==='loc'){
-    h=L.map(g=>`<div class="wg ${g.key===WK.hl?'hl':''}"><button data-k="${esc(g.key)}">${esc(g.label)}<span>작업 ${g.rows.length}건</span><em>${g.id?'3D에서 보기 ›':''} ${g.n}명</em></button>${g.rows.map(rowTx).join('')}</div>`).join('')
-      +(none.length?`<div class="wg"><button>위치 없음<span>작업 ${none.length}건</span><em>${none.reduce((s,r)=>s+ppl(r),0)}명</em></button>${none.map(rowTx).join('')}</div>`:'')
-      +'<p class="wnote">여러 곳에서 하는 작업은 곳마다 같은 인원이 보여요.</p>';
+    h=L.map(g=>`<div class="wg ${isHl(g)?'hl':''}"><button data-k="${esc(g.key)}">${esc(g.label)}<span>${g.rows.length}건</span><em>${g.n}명${g.id?' ›':''}</em></button>${g.rows.map(rowTx).join('')}</div>`).join('')
+      +(none.length?`<div class="wg"><button>위치 없음<span>${none.length}건</span><em>${none.reduce((s,r)=>s+ppl(r),0)}명</em></button>${none.map(rowTx).join('')}</div>`:'')
+      +'<p class="wnote">위치를 누르면 3D에서 그곳으로 가요. 여러 곳에서 하는 작업은 곳마다 같은 인원이 보여요.</p>';
   }else if(WK.tab==='org'){
     const by={};j.rows.forEach(r=>{const k=orgKey(r.org);const o=by[k]=by[k]||{nm:r.org,w:0,b:0,nw:0,s:0,att:null};o.w++;o.b+=r.n[0];o.nw+=r.n[1];o.s+=r.n[2]});
-    const att=j.att?j.att.byOrg:{};let attLeft=0;
-    Object.keys(att).forEach(nm=>{const k=orgKey(nm);let o=by[k]||Object.values(by).find(x=>{const a=orgKey(x.nm);return a&&(k.includes(a)||a.includes(k))});
+    const att=j.att?j.att.byOrg:{};
+    Object.keys(att).forEach(nm=>{const k=orgKey(nm);let o=by[k]||Object.values(by).find(x=>{const a=orgKey(x.nm);return a&&k&&(k.includes(a)||a.includes(k))});
       if(!o){o=by[k]={nm,w:0,b:0,nw:0,s:0,att:null}}o.att=(o.att||0)+att[nm]});
     const list=Object.values(by).sort((a,b)=>(b.b+b.nw+b.s)-(a.b+a.nw+a.s)||(b.att||0)-(a.att||0));
     const T=list.reduce((t,o)=>(t.w+=o.w,t.p+=o.b+o.nw+o.s,t.a+=o.att||0,t),{w:0,p:0,a:0});
-    h=`<table class="wt"><thead><tr><th>회사</th><th>작업</th><th>계획 인원</th>${j.att?'<th>출역 (실제)</th>':''}</tr></thead><tbody>`
-      +list.map(o=>{const p=o.b+o.nw+o.s;return `<tr><td>${esc(o.nm)}</td><td>${o.w?o.w+'건':'-'}</td><td>${p?p+'명':'-'}${o.nw||o.s?`<br><small style="color:var(--faint)">신규 ${o.nw} · 용역 ${o.s}</small>`:''}</td>${j.att?`<td class="${o.att==null&&p?'lack':''}">${o.att!=null?o.att+'명':p?'출역 없음':'-'}</td>`:''}</tr>`}).join('')
+    h=`<table class="wt"><thead><tr><th>회사</th><th>작업</th><th>계획</th>${j.att?'<th>출역</th>':''}</tr></thead><tbody>`
+      +list.map(o=>{const p=o.b+o.nw+o.s;return `<tr class="${p?'':'off'}"><td>${esc(o.nm)}</td><td>${o.w?o.w+'건':'-'}</td><td>${p?p+'명':'-'}</td>${j.att?`<td class="${o.att==null&&p?'lack':''}">${o.att!=null?o.att+'명':p?'없음':'-'}</td>`:''}</tr>`}).join('')
       +`<tr class="sum"><td>합계</td><td>${T.w}건</td><td>${T.p}명</td>${j.att?`<td>${T.a}명</td>`:''}</tr></tbody></table>`
-      +`<p class="wnote">${j.att?'출역은 gwface 일일 출역(출근 기록) 사람 수예요. 회사 이름이 조금 달라도 같은 회사로 맞춰 봐요.':'이 날 출역 기록이 아직 없어요 (아침에 가져오면 같이 보여요).'}</p>`;
+      +`<p class="wnote">${j.att?'출역은 그날 출근 기록이 있는 사람 수예요. 작업계획이 없는 회사는 흐리게 보여요.':'이 날 출역 기록이 아직 없어요.'}</p>`;
   }else{
-    const by={};L.forEach(g=>{const k=g.id?g.id+'동':g.label;const o=by[k]=by[k]||{nm:k,id:g.id,fl:{},rows:new Set()};g.rows.forEach(r=>o.rows.add(r));if(g.f!=null)o.fl[g.f]=1});
-    const list=Object.values(by).sort((a,b)=>(a.id||'999').localeCompare(b.id||'999'));
-    h=`<table class="wt"><thead><tr><th>동</th><th>작업 층</th><th>작업</th><th>계획 인원</th></tr></thead><tbody>`
-      +list.map(o=>{const rs=[...o.rows];return `<tr><td>${esc(o.nm)}</td><td>${Object.keys(o.fl).map(Number).sort((a,b)=>a-b).map(f=>f<0?'B'+(-f):f+'F').join(' · ')||'-'}</td><td>${rs.length}건</td><td>${rs.reduce((s,r)=>s+ppl(r),0)}명</td></tr>`}).join('')
+    const list=wkDongs(L).sort((a,b)=>(a.id||'999').localeCompare(b.id||'999'));
+    h=`<table class="wt"><thead><tr><th>동</th><th>작업 층</th><th>작업</th><th>계획</th></tr></thead><tbody>`
+      +list.map(o=>`<tr><td>${esc(o.label)}</td><td>${o.locs.filter(g=>g.f!=null).sort((a,b)=>a.f-b.f).map(g=>flTx(g.f)).join(' · ')||'-'}</td><td>${o.rows.size}건</td><td>${o.n}명</td></tr>`).join('')
       +`</tbody></table><p class="wnote">여러 동에 걸친 작업은 동마다 같이 셈해요.</p>`;
   }
   $('wBody').innerHTML=h;
@@ -602,16 +651,20 @@ function paintWBody(){
 $('wBody').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const g=WK.locs.find(x=>x.key===b.dataset.k);if(g)wkFocus(g)};
 $('wSeg').onclick=e=>{const b=e.target.closest('[data-w]');if(b){WK.tab=b.dataset.w;paintWBody()}};
 $('wDate').onchange=e=>wkLoad(e.target.value,true);
-$('wClose').onclick=()=>{$('mWork').classList.remove('on');WK.hl='';wkBuild()};
+$('wClose').onclick=()=>{$('mWork').classList.remove('on');WK.hl=''};
 async function wkLoad(date,keep){if(!API)return;
   try{const j=await post({action:'work',date:date||''});if(!j.ok)return;
     WK.data=j;if(!keep)WK.hl='';wkBuild();if(keep&&$('mWork').classList.contains('on'))wkOpen(WK.tab,WK.hl)}catch(_){}}
-
+/* 핸드폰: 오늘 작업 카드는 3D 위로, 진행률 · 공종 막대는 3D 아래로 (3D를 가리지 않게) */
+function placeCards(){const m=mq.matches,st=$('stage');
+  if(m){$('mTop').appendChild($('wk'));$('mBot').appendChild($('dock'))}
+  else{st.insertBefore($('wk'),st.querySelector('.views'));st.insertBefore($('dock'),$('tip'))}}
+mq.addEventListener('change',()=>{placeCards();$('vAll').onclick()});placeCards();
 /* 카메라 */
 let anim=null;
 function flyTo(pos,target){const p0=cam.position.clone(),t0=ctl.target.clone(),t1=performance.now();anim=()=>{const k=Math.min(1,(performance.now()-t1)/750),e=1-Math.pow(1-k,3);cam.position.lerpVectors(p0,pos,e);ctl.target.lerpVectors(t0,target,e);if(k>=1)anim=null}}
-function allPos(){const v=cam.fov*Math.PI/180,h=2*Math.atan(Math.tan(v/2)*cam.aspect);const dist=118/Math.sin(Math.min(v,h)/2);return new THREE.Vector3(-0.45,0.6,0.66).normalize().multiplyScalar(dist)}
-$('vAll').onclick=()=>{flyTo(allPos(),new THREE.Vector3(0,28,0))};
+function allPos(){const v=cam.fov*Math.PI/180,h=2*Math.atan(Math.tan(v/2)*cam.aspect);const dist=(mq.matches?102:118)/Math.sin(Math.min(v,h)/2);return new THREE.Vector3(-0.45,0.6,0.66).normalize().multiplyScalar(dist)}
+$('vAll').onclick=()=>{flyTo(allPos(),new THREE.Vector3(0,mq.matches?42:28,0))};
 $('vTop').onclick=()=>flyTo(new THREE.Vector3(0,560,1),new THREE.Vector3(0,0,0));
 let under=false;
 $('vUnder').onclick=()=>{under=!under;site.material.opacity=under?.15:1;site.material.depthWrite=!under;ctl.maxPolarAngle=under?Math.PI*.8:Math.PI*.48;$('vUnder').textContent=under?'지상':'지하';if(under)flyTo(new THREE.Vector3(-150,-10,230),new THREE.Vector3(0,-6,0));else $('vAll').onclick()};
@@ -633,8 +686,8 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clie
 
 function size(){const r=host.getBoundingClientRect();renderer.setSize(r.width,r.height);lr.setSize(r.width,r.height);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(host);size();
-cam.position.copy(allPos());ctl.target.set(0,28,0);
-(function loop(){requestAnimationFrame(loop);if(anim)anim();if(wkGrp.children.length)wkPulse();ctl.update();renderer.render(scene,cam);lr.render(scene,cam)})();
+cam.position.copy(allPos());ctl.target.set(0,mq.matches?42:28,0);
+(function loop(){requestAnimationFrame(loop);if(anim)anim();if(wkGrp.children.length)wkPulse();declutter();ctl.update();renderer.render(scene,cam);lr.render(scene,cam)})();
 $('load').remove();
 
 /* ---------- 화면 그리기 ---------- */
