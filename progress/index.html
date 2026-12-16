@@ -115,6 +115,7 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 .dli:hover{background:var(--hover)}.dli b{font-size:13.5px;white-space:nowrap}.dli span{flex:1;min-width:0;font-size:12.5px;color:var(--sub)}.dli small{font-size:11.5px;color:var(--faint);white-space:nowrap}
 #phBig{max-width:100%;max-height:78vh;display:block;margin:0 auto;border-radius:10px}
 .grid td.na{background:none;border-color:transparent;cursor:default}
+.grid td.vd{background:repeating-linear-gradient(135deg,#D5DAE1 0 4px,#EEF1F4 4px 8px);border-color:transparent;cursor:default}
 .grid td.sel{outline:2px solid var(--text);outline-offset:1px}
 .grid tr.bsep td,.grid tr.bsep th{padding-top:10px}
 /* 세대 카드 */
@@ -374,18 +375,20 @@ const DEF_TRADES=[
 const PX=0.1847, FH=2.9, CX=600, CY=440;
 const R=(x1,y1,x2,y2,units,axis)=>({cx:(x1+x2)/2,cy:(y1+y2)/2,w:x2-x1,d:y2-y1,rot:0,units,axis:axis||((x2-x1)>=(y2-y1)?'w':'d')});
 const RR=(cx,cy,len,wid,deg,units)=>({cx,cy,w:len,d:wid,rot:deg,units,axis:'w'});
-const U=(t,top)=>({t,top});
+/* 세대: 타입 · 꼭대기 층 · 세대가 시작하는 층(bot) · 세대 없는 층(skip, 예: 피난안전구역) — 세대별 옵션 현황(분양 세대 목록)에서 읽음 */
+const U=(t,top,bot,skip)=>({t,top,bot:bot||1,skip:skip||[]});
+const hasUnit=(u,f)=>f>=u.bot&&f<=u.top&&!u.skip.includes(f);
 /* 오른쪽(아래)부터 호수를 매기는 블록 — 단지배치도(확인.jpg) 빨간 번호 기준. 목록은 호수 순서 */
 const RV=(...a)=>Object.assign(R(...a),{rev:true});
 const DONGS=[
-  {id:'101',base:3,blocks:[R(235,505,272,612,[U('43A',28),U('43A',28),U('43A',25)]),RV(165,615,272,680,[U('39형',25),U('39형',25),U('43A',24)],'w')]},
-  {id:'102',base:3,blocks:[RR(241,189,94,47,50,[U('59B',27),U('59B',27)]),R(217,246,243,315,[U('59A',27)]),R(200,315,245,480,[U('84A',20),U('84A',20)])]},
-  {id:'103',base:3,blocks:[R(390,160,540,210,[U('72A',27),U('72A',27)])]},
-  {id:'104',base:3,blocks:[RV(400,637,540,697,[U('43A',29),U('43A',29),U('43A',29),U('43A',29)])]},
-  {id:'201',base:4,blocks:[R(655,522,705,655,[U('43A',27),U('43A',27),U('43A',27),U('43B',27)]),RV(590,655,660,700,[U('43B',27),U('43A',27)],'w')]},
-  {id:'202',base:4,blocks:[R(589,174,730,212,[U('59A',35),U('59A',35)]),RR(790,182,105,52,44,[U('59B',35),U('59B',35)]),R(751,240,793,312,[U('59A',35)])]},
-  {id:'203',base:4,blocks:[R(945,400,995,565,[U('84A',28),U('84A',28)])]},
-  {id:'204',base:4,blocks:[R(935,625,995,700,[U('72A',28)]),RV(852,700,1000,750,[U('72B',28),U('72A',26)],'w')]}
+  {id:'101',base:3,blocks:[R(235,505,272,612,[U('43A',28,2),U('43A',28,2),U('43A',25,2)]),RV(165,615,272,680,[U('39형',25,2),U('39형',25,2),U('43A',24,2)],'w')]},
+  {id:'102',base:3,blocks:[RR(241,189,94,47,50,[U('59B',27,3),U('59B',27,3)]),R(217,246,243,315,[U('59A',27,4)]),R(200,315,245,480,[U('84A',20,4),U('84A',20,4)])]},
+  {id:'103',base:3,blocks:[R(390,160,540,210,[U('72A',27,2),U('72A',27,2)])]},
+  {id:'104',base:3,blocks:[RV(400,637,540,697,[U('43A',29,2),U('43A',29,1),U('43A',29,1),U('43A',29,2)])]},
+  {id:'201',base:4,blocks:[R(655,522,705,655,[U('43A',27,2),U('43A',27,2),U('43A',27,2),U('43B',27,2)]),RV(590,655,660,700,[U('43B',27,2),U('43A',27,2)],'w')]},
+  {id:'202',base:4,blocks:[R(589,174,730,212,[U('59A',35,4,[18,19]),U('59A',35,4,[18,19])]),RR(790,182,105,52,44,[U('59B',35,4,[18,19]),U('59B',35,4,[18,19])]),R(751,240,793,312,[U('59A',35,4,[18,19])])]},
+  {id:'203',base:4,blocks:[R(945,400,995,565,[U('84A',28,4),U('84A',28,4)])]},
+  {id:'204',base:4,blocks:[R(935,625,995,700,[U('72A',28,4)]),RV(852,700,1000,750,[U('72B',28,4),U('72A',26,3)],'w')]}
 ];
 /* 동마다 세대(라인) 목록 */
 for(const d of DONGS){d.lines=[];d.top=0;for(const b of d.blocks)for(const u of b.units){d.lines.push(u);d.top=Math.max(d.top,u.top)}}
@@ -393,7 +396,7 @@ const DMAP=Object.fromEntries(DONGS.map(d=>[d.id,d]));
 const key=(id,f,ln)=>`${id}|${f}|${ln}`;
 const lvName=f=>f<0?`지하 ${-f}층`:`${f}층`;
 /* 모든 칸(지상은 세대, 지하는 층 전체 한 칸) */
-function cellsOf(d){const a=[];for(let f=d.top;f>=1;f--)d.lines.forEach((u,i)=>{if(f<=u.top)a.push({k:key(d.id,f,i+1),f,ln:i+1})});for(let f=-1;f>=-d.base;f--)a.push({k:key(d.id,f,0),f,ln:0});return a}
+function cellsOf(d){const a=[];for(let f=d.top;f>=1;f--)d.lines.forEach((u,i)=>{if(hasUnit(u,f))a.push({k:key(d.id,f,i+1),f,ln:i+1})});for(let f=-1;f>=-d.base;f--)a.push({k:key(d.id,f,0),f,ln:0});return a}
 
 /* ---------- 상태 ---------- */
 const LKEY='siteProgress3d_v2';
@@ -526,7 +529,7 @@ for(const d of DONGS){let ln=0,sx=0,sz=0,n=0;
     const th=b.rot*Math.PI/180,cs=Math.cos(th),sn=Math.sin(th);const L=b.axis==='w'?b.w:b.d,cnt=b.units.length;
     b.units.forEach((u,i)=>{ln++;const off=-L/2+L/cnt*((b.rev?cnt-1-i:i)+.5);const ox=b.axis==='w'?off:0,oy=b.axis==='w'?0:off;
       const px=b.cx+ox*cs-oy*sn,py=b.cy+ox*sn+oy*cs;const uw=(b.axis==='w'?L/cnt:b.w)*PX,ud=(b.axis==='w'?b.d:L/cnt)*PX;
-      for(let f=1;f<=u.top;f++)inst.push({k:key(d.id,f,ln),id:d.id,f,ln,x:(px-CX)*PX,z:(py-CY)*PX,y:(f-.5)*FH,w:uw-GAP,h:FH-0.22,d:ud-GAP,r:-th});
+      for(let f=1;f<=u.top;f++)inst.push({k:key(d.id,f,ln),id:d.id,f,ln,vd:!hasUnit(u,f),x:(px-CX)*PX,z:(py-CY)*PX,y:(f-.5)*FH,w:uw-GAP,h:FH-0.22,d:ud-GAP,r:-th});
       sx+=px;sz+=py;n++});
     for(let f=-1;f>=-d.base;f--)inst.push({k:key(d.id,f,0),id:d.id,f,ln:0,x:(b.cx-CX)*PX,z:(b.cy-CY)*PX,y:(f+.5)*FH,w:b.w*PX-GAP,h:FH-0.22,d:b.d*PX-GAP,r:-th});
   }
@@ -545,9 +548,9 @@ const selBox=new THREE.LineSegments(new THREE.EdgesGeometry(box),new THREE.LineB
 for(const d of DONGS){const el=document.createElement('div');el.className='lbl';el.textContent=d.id+'동';el.style.pointerEvents='auto';el.onclick=()=>pickDong(d.id,true);
   const o=new CSS2DObject(el);o.position.set(d.c.x,d.top*FH+6,d.c.z);scene.add(o);d.lbl=el}
 
-const C=new THREE.Color();
+const C=new THREE.Color();const VOID='#8D96A3';   /* 세대 없는 층(필로티 · 근생 · 피난안전구역 등): 진한 회색, 누를 수 없음 */
 function paint3D(){
-  inst.forEach((o,i)=>{let c=colorOf(o.k,o.f);if(selDong&&o.id!==selDong)c=mix(c,'#E9EDF1',.72);C.set(c);IM.setColorAt(i,C)});
+  inst.forEach((o,i)=>{let c=o.vd?VOID:colorOf(o.k,o.f);if(selDong&&o.id!==selDong)c=mix(c,'#E9EDF1',.72);C.set(c);IM.setColorAt(i,C)});
   IM.instanceColor.needsUpdate=true;
   for(const d of DONGS)d.lbl.classList.toggle('on',d.id===selDong);
   if(selKey&&byKey[selKey]){const o=inst[byKey[selKey][0]];selBox.position.set(o.x,o.y,o.z);selBox.rotation.set(0,o.r,0);selBox.scale.set(o.w+.25,o.h+.25,o.d+.25);selBox.visible=true}else selBox.visible=false;
@@ -692,9 +695,10 @@ function focusDong(id){const d=DMAP[id];const c=d.c.clone();c.y=d.top*FH*.45;fly
 
 /* 마우스 · 손가락 */
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
-function hitAt(e){const r=renderer.domElement.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObject(IM,false)[0];return h?inst[h.instanceId]:null}
+function hitAt(e,any){const r=renderer.domElement.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObject(IM,false)[0];const o=h?inst[h.instanceId]:null;return o&&o.vd&&!any?null:o}
 function unitTitle(o){const d=DMAP[o.id];return o.ln?`${o.id}동 ${lvName(o.f)} ${o.ln}호`:`${o.id}동 ${lvName(o.f)}`}
-renderer.domElement.addEventListener('pointermove',e=>{const o=hitAt(e),tip=$('tip');if(!o||e.buttons){tip.style.display='none';return}
+renderer.domElement.addEventListener('pointermove',e=>{const o=hitAt(e,true),tip=$('tip');if(!o||e.buttons){tip.style.display='none';return}
+  if(o.vd){tip.innerHTML=`<b>${o.id}동 ${lvName(o.f)}</b><br><small>세대 없음</small>`;const r=$('stage').getBoundingClientRect();tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.display='block';return}
   const ts=tradesFor(o.f),dn=ts.filter(t=>isDone(o.k,t.id));const u=o.ln?DMAP[o.id].lines[o.ln-1].t:'';
   tip.innerHTML=`<b>${unitTitle(o)}</b>${u?` <small>${esc(u)}</small>`:''}<br><small>${dn.length?dn.map(t=>esc(t.nm)+' '+md(state.cells[o.k][t.id])).join(' · ')+' 완료':'작업 전'}</small>${defsOf(o.k).length?`<br><small style="color:#FCA5A5">불량 ${defsOf(o.k).map(d=>esc(d.tn||'')).join(' · ')} · 재시공 필요</small>`:''}${wkTip(o)}`;
   const r=$('stage').getBoundingClientRect();tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.display='block'});
@@ -736,11 +740,11 @@ function paintDock(){
     :gs.length?gs.map(g=>`<span class="cgl">${esc(g)}</span>`+state.trades.filter(t=>grpOf(t)===g).map(chip).join('')).join('')+(state.trades.some(t=>!grpOf(t))?`<span class="cgl">그 밖</span>`+state.trades.filter(t=>!grpOf(t)).map(chip).join(''):'')
     :state.trades.map(chip).join('');
   const t=state.trades.find(x=>x.id===selTrade),pv=t&&prevOf(1,t.id);
-  $('legend').innerHTML=mode==='prog'
+  $('legend').innerHTML=`<span><i style="background:${VOID}"></i>세대 없음</span>`+(mode==='prog'
     ?`<span><i style="background:${CLAY}"></i>시작 전</span><span class="ramp"></span><span style="color:var(--faint)">진할수록 많이 끝난 세대 · 칸의 숫자는 최근 완료일</span>`
     :mode==='group'
     ?state.trades.filter(x=>grpOf(x)===selGroup).map(x=>`<span><i style="background:${x.c}"></i>${esc(x.nm)}</span>`).join('<span style="color:var(--faint)">→</span>')+`<span style="color:var(--faint)">칸 = 마지막으로 끝난 공정</span>`
-    :`<span><i style="background:${t.c}"></i>${esc(t.nm)} 완료</span><span><i style="background:${mix(CLAY,t.c,.28)}"></i>${pv?`다음 작업 가능 (${esc(pv.nm)} 완료)`:'작업 가능'}</span><span><i style="background:${CLAY}"></i>작업 전</span>`;
+    :`<span><i style="background:${t.c}"></i>${esc(t.nm)} 완료</span><span><i style="background:${mix(CLAY,t.c,.28)}"></i>${pv?`다음 작업 가능 (${esc(pv.nm)} 완료)`:'작업 가능'}</span><span><i style="background:${CLAY}"></i>작업 전</span>`);
 }
 function paintDongs(){
   $('dongs').innerHTML=DONGS.map(d=>{const s=stats([d.id],curIds());return `<button class="${d.id===selDong?'on':''}" data-d="${d.id}">${d.id}동<span class="mini"><i style="width:${(s.p*100).toFixed(1)}%"></i></span><small>${md(lastDate([d.id],curIds()))||'-'}</small></button>`}).join('');
@@ -756,7 +760,7 @@ function paintGrid(){
     :`세대 칸을 누르면 공종별로 체크할 수 있어요. 진할수록 많이 진행된 세대예요.`;
   let h=`<table class="grid"><thead><tr><th class="fl"></th>${d.lines.map((u,i)=>`<th class="ln" data-ln="${i+1}">${i+1}호<small>${esc(u.t)}</small></th>`).join('')}</tr></thead><tbody>`;
   for(let f=d.top;f>=1;f--){h+=`<tr><th class="fl" data-f="${f}">${f}층</th>`;
-    d.lines.forEach((u,i)=>{if(f>u.top){h+='<td class="na"></td>';return}const k=key(d.id,f,i+1);const c=colorOf(k,f);
+    d.lines.forEach((u,i)=>{if(f>u.top){h+='<td class="na"></td>';return}if(!hasUnit(u,f)){h+='<td class="vd" title="세대 없음"></td>';return}const k=key(d.id,f,i+1);const c=colorOf(k,f);
       h+=`<td data-k="${k}" data-f="${f}" class="${k===selKey?'sel':''}" style="background:${c}${(defsOf(k,curIds()).length||(mode==='prog'?pctOf(k,f)>.55:mode==='group'?!!stageOf(k,f,selGroup).last:isDone(k,selTrade)))?';color:#fff':''}">${dateOf(k,f)}</td>`});h+='</tr>'}
   for(let f=-1;f>=-d.base;f--){const k=key(d.id,f,0);const c=colorOf(k,f);
     h+=`<tr class="${f===-1?'bsep':''}"><th class="fl" data-f="${f}">B${-f}</th><td colspan="${d.lines.length}" data-k="${k}" data-f="${f}" class="${k===selKey?'sel':''}" style="background:${c}${defsOf(k,curIds()).length?';color:#fff':''}">${defsOf(k,curIds()).length?'불량 · 재시공 필요':dateOf(k,f)?dateOf(k,f)+' 완료':'지하 '+(-f)+'층 전체'}</td></tr>`}
@@ -817,7 +821,7 @@ function dfFill(f,ln){const d=DMAP[$('dfDong').value];if(!d)return;
   const fs=[];for(let x=d.top;x>=1;x--)fs.push(x);for(let x=-1;x>=-d.base;x--)fs.push(x);if(!fs.includes(f))f=1;
   $('dfFl').innerHTML=fs.map(x=>`<option value="${x}" ${x===f?'selected':''}>${x<0?'B'+(-x):x+'층'}</option>`).join('');dfLines(ln)}
 function dfLines(ln){const d=DMAP[$('dfDong').value],f=+$('dfFl').value;$('dfLnW').style.visibility=f<0?'hidden':'';
-  const ls=d.lines.map((u,i)=>({i:i+1,u})).filter(o=>f<0||f<=o.u.top);if(!ls.some(o=>o.i===ln))ln=ls.length?ls[0].i:1;
+  const ls=d.lines.map((u,i)=>({i:i+1,u})).filter(o=>f<0||hasUnit(o.u,f));if(!ls.some(o=>o.i===ln))ln=ls.length?ls[0].i:1;
   $('dfLn').innerHTML=ls.map(o=>`<option value="${o.i}" ${o.i===ln?'selected':''}>${o.i}호 ${esc(o.u.t)}</option>`).join('');
   const ts=tradesFor(f),cur=$('dfTrade').value,pre=ts.some(t=>t.id===cur)?cur:mode==='trade'&&ts.some(t=>t.id===selTrade)?selTrade:'';
   $('dfTrade').innerHTML=(pre?'':'<option value="">공종을 골라 주세요</option>')+ts.map(t=>`<option value="${t.id}" ${t.id===pre?'selected':''}>${esc(t.nm)}</option>`).join('')}
