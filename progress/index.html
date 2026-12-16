@@ -36,6 +36,7 @@ header .sp{flex:1}
 #c3{position:absolute;inset:0}
 #c3 canvas{display:block;outline:none}
 .float{position:absolute;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(15,23,42,.06);border-radius:var(--r);box-shadow:var(--shadow)}
+.kpi[hidden]{display:none!important}   /* 3D 위 「최근 완료일」 카드는 안 보이게 (오른쪽 패널에 같은 값이 있음) */
 .kpi{top:16px;left:16px;padding:14px 16px;display:grid;grid-template-columns:auto auto;gap:4px 18px;align-items:end}
 .kpi .big{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.03em}
 .kpi .big small{font-size:16px;font-weight:700;margin-left:1px}
@@ -271,7 +272,7 @@ html.embed .ulg-head,html.embed .ulg-box h2,html.embed .ulg-credit{display:none!
 <div class="mslot" id="mTop"></div>
 <section class="stage" id="stage">
   <div id="c3"><div class="load" id="load">3D 모형 불러오는 중…</div></div>
-  <div class="float kpi" id="kpi"></div>
+  <div class="float kpi" id="kpi" hidden></div>
   <div class="float wk" id="wk" style="display:none"></div>
   <div class="float views">
     <button id="vAll">전체</button><button id="vTop">위에서</button><button id="vUnder">지하</button>
@@ -759,7 +760,7 @@ function paintGrid(){
 /* 세대 카드: 그룹마다 「조적 → 미장 → 방수 → 타일」 순서로 묶고, 지금 할 차례인 공정에 테두리 */
 function unitChecks(k,fl,ts){
   const btn=t=>{const v=state.cells[k]&&state.cells[k][t.id],pv=prevOf(fl,t.id),rd=!v&&readyOf(k,fl,t.id);
-    const nf=!v&&needFrame(k,fl,t.id),sub=v?esc(md(v))+' 완료':nf?'골조 먼저':pv&&rd?'지금 할 차례':pv?esc(pv.nm)+' 먼저':'작업 전';
+    const nf=!v&&needFrame(k,fl,t.id),sub=v?esc(md(v))+' 완료':nf?'작업 전':pv&&rd?'지금 할 차례':pv?esc(pv.nm)+' 먼저':'작업 전';
     const nb=defsOf(k,[t.id]).length;
     return `<div class="ckw"><button class="ck ${v?'on':''} ${pv&&rd?'nx':''}" data-t="${t.id}" style="${v?'background:'+t.c:'--nx:'+t.c}" ${canEdit&&!nf?'':'disabled'}>${esc(t.nm)}<small>${sub}</small>${nb?`<b class="bad">불량 ${nb}</b>`:''}</button>${v&&canEdit?`<input type="date" class="ckd" data-t="${t.id}" value="${esc(String(v).slice(0,10))}" max="${today()}" title="${esc(t.nm)} 완료 날짜 고치기" aria-label="${esc(t.nm)} 완료 날짜">`:''}</div>`};
   let gs=groups().filter(g=>ts.some(t=>grpOf(t)===g));if(mode==='group'&&gs.includes(selGroup))gs=[selGroup,...gs.filter(g=>g!==selGroup)];
