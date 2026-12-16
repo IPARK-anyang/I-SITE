@@ -513,7 +513,12 @@ const lr=new CSS2DRenderer();lr.domElement.style.cssText='position:absolute;inse
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(30,1,1,4000);
 const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.48;ctl.minDistance=55;ctl.maxDistance=900;
-ctl.zoomSpeed=0.7;   /* 휠 속도: 기본 1은 너무 빠르고 0.35는 너무 느렸음 */
+/* 휠 확대: 기본 휠은 한 칸씩 툭툭 끊겨 빠르거나 느리게 느껴짐 → 한 칸에 6%씩 (10%는 너무 빨랐음, 한 번에 여러 칸 와도 한 칸만), 부드럽게 따라가게 직접 처리 (두 손가락 확대는 그대로) */
+let zGoal=null;
+renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();e.stopImmediatePropagation();anim=null;
+  const cur=zGoal??cam.position.distanceTo(ctl.target),n=Math.max(-1,Math.min(1,e.deltaY/100));
+  zGoal=Math.min(ctl.maxDistance,Math.max(ctl.minDistance,cur*Math.pow(1.06,n)))},{passive:false,capture:true});
+function zoomStep(){if(zGoal==null)return;const v=cam.position.clone().sub(ctl.target),d=v.length(),nd=d+(zGoal-d)*.22;v.setLength(nd);cam.position.copy(ctl.target).add(v);if(Math.abs(zGoal-nd)<.3)zGoal=null}
 scene.add(new THREE.HemisphereLight(0xffffff,0xc9ced6,1.6));
 const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(-90,180,110);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-140,right:140,top:140,bottom:-140,near:10,far:500});sun.shadow.bias=-0.0004;sun.shadow.radius=4;scene.add(sun);
@@ -711,7 +716,7 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clie
 function size(){const r=host.getBoundingClientRect();renderer.setSize(r.width,r.height);lr.setSize(r.width,r.height);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(host);size();
 cam.position.copy(allPos());ctl.target.set(0,mq.matches?42:28,0);
-(function loop(){requestAnimationFrame(loop);if(anim)anim();if(wkGrp.children.length)wkPulse();declutter();ctl.update();renderer.render(scene,cam);lr.render(scene,cam)})();
+(function loop(){requestAnimationFrame(loop);if(anim)anim();zoomStep();if(wkGrp.children.length)wkPulse();declutter();ctl.update();renderer.render(scene,cam);lr.render(scene,cam)})();
 $('load').remove();
 
 /* ---------- 화면 그리기 ---------- */
