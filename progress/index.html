@@ -104,7 +104,9 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 .dph button{width:64px;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--line2);background:var(--hover);padding:0}
 .dph img{width:100%;height:100%;object-fit:cover;display:block}
 .dfa{display:flex;gap:6px;margin-top:8px;justify-content:flex-end;flex-wrap:wrap}.dfa .btn{height:30px;font-size:12.5px}
-.dnew{width:100%;border-color:#FCA5A5;color:#B91C1C}
+.dnew{width:100%;border-color:#FCA5A5;color:#B91C1C;margin-bottom:12px;height:40px;font-weight:700}
+.dloc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.dloc .field{margin-bottom:10px}
+.dli{cursor:pointer}.dli .dla{display:flex;gap:6px;flex:none}.dli .dla .btn{height:30px;padding:0 10px;font-size:12px}
 .btn.badb{border-color:#FCA5A5;color:#B91C1C}
 #dfPrev{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#dfPrev img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line2)}
 .field textarea,.field select{border:1px solid var(--line2);border-radius:8px;padding:8px 10px;width:100%;font:inherit;font-size:14px;color:var(--text);background:#fff}
@@ -317,19 +319,19 @@ html.embed .ulg-head,html.embed .ulg-box h2,html.embed .ulg-credit{display:none!
 
 <!-- 불량 시공 등록 -->
 <div class="modal" id="mDef"><div class="in">
-  <h3>불량 시공 올리기</h3>
-  <p id="dfWhere"></p>
+  <h3>불량 등록</h3>
+  <div class="dloc"><label class="field">동<select id="dfDong"></select></label><label class="field">층<select id="dfFl"></select></label><label class="field" id="dfLnW">호<select id="dfLn"></select></label></div>
   <label class="field">공종<select id="dfTrade"></select></label>
   <label class="field">내용<textarea id="dfMemo" rows="3" maxlength="500" placeholder="예: 단열재 시공 불량 · 재시공 필요"></textarea></label>
   <label class="field">사진 (4장까지)<input type="file" id="dfFile" accept="image/*" multiple></label>
   <div id="dfPrev"></div>
   <div class="msg" id="dfMsg"></div>
-  <div class="mfoot"><button class="btn" id="dfCancel">취소</button><button class="btn p" id="dfSave">올리기</button></div>
+  <div class="mfoot"><button class="btn" id="dfCancel">취소</button><button class="btn p" id="dfSave">등록</button></div>
 </div></div>
 <!-- 불량 목록 -->
 <div class="modal" id="mDefList"><div class="in">
-  <h3>불량 시공 목록</h3>
-  <p>누르면 그 세대로 가요. 재시공이 끝나면 세대 카드에서 「조치 완료」를 눌러 주세요.</p>
+  <h3>불량 시공</h3>
+  <button class="btn dnew" id="dlNew">＋ 불량 등록</button>
   <label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--sub);font-weight:600;margin-bottom:10px"><input type="checkbox" id="dlAll">조치 완료도 보기</label>
   <div id="dlList"></div>
   <div class="mfoot"><button class="btn" id="dlClose">닫기</button></div>
@@ -765,8 +767,8 @@ function unitChecks(k,fl,ts){
     return `<div class="ckw"><button class="ck ${v?'on':''} ${pv&&rd?'nx':''}" data-t="${t.id}" style="${v?'background:'+t.c:'--nx:'+t.c}" ${canEdit&&!nf?'':'disabled'}>${esc(t.nm)}${sub?`<small>${sub}</small>`:''}${nb?`<b class="bad">불량 ${nb}</b>`:''}</button>${v&&canEdit?`<input type="date" class="ckd" data-t="${t.id}" value="${esc(String(v).slice(0,10))}" max="${today()}" title="${esc(t.nm)} 완료 날짜 고치기" aria-label="${esc(t.nm)} 완료 날짜">`:''}</div>`};
   let gs=groups().filter(g=>ts.some(t=>grpOf(t)===g));if(mode==='group'&&gs.includes(selGroup))gs=[selGroup,...gs.filter(g=>g!==selGroup)];
   const rest=ts.filter(t=>!grpOf(t));
-  const sect=(title,list,arrow)=>`<div class="ugrp">${title?`<div class="ugh"><b>${esc(title)}</b>${arrow?`<span>${list.map(t=>esc(t.nm)).join(' → ')}</span>`:''}</div>`:''}<div class="checks">${list.map(btn).join('')}</div></div>`;
-  return gs.map(g=>sect(g,ts.filter(t=>grpOf(t)===g),true)).join('')+(rest.length?sect(gs.length?'그 밖의 공종':'',rest,false):'')+unitDefs(k);
+  const sect=(title,list,arrow)=>`<div class="ugrp">${title?`<div class="ugh"><b>${esc(title)}</b></div>`:''}<div class="checks">${list.map(btn).join('')}</div></div>`;
+  return gs.map(g=>sect(g,ts.filter(t=>grpOf(t)===g),true)).join('')+(rest.length?sect(gs.length?'그 밖의 공종':'',rest,false):'');
 }
 /* 세대 카드 아래: 이 세대의 불량 시공 (사진 · 조치 완료) */
 function unitDefs(k){
@@ -793,7 +795,7 @@ function openUnit(k){
     <p class="hint" style="margin:10px 0 0">${canEdit?'공종을 누르면 오늘 날짜로 완료돼요. 날짜가 다르면 아래 날짜 칸에서 고쳐요.':'체크하려면 위쪽 「편집 시작」을 눌러 주세요.'}</p>`;
   $('unit').classList.add('on');$('uX').onclick=()=>{selKey=null;openUnit(null);paintAll()};loadThumbs();
 }
-function paintAll(){const gs=groups();if(!gs.includes(selGroup))selGroup=gs[0]||'';if(mode==='group'&&!selGroup)mode='prog';$('mGroup').style.display=gs.length?'':'none';$('defN').textContent=(state.defects||[]).filter(defOpen).length;paintKpi();paintDock();paintDongs();paintGrid();paint3D();if(selKey)openUnit(selKey)}
+function paintAll(){const gs=groups();if(!gs.includes(selGroup))selGroup=gs[0]||'';if(mode==='group'&&!selGroup)mode='prog';$('mGroup').style.display=gs.length?'':'none';$('defN').textContent=(state.defects||[]).filter(defOpen).length;paintKpi();paintDock();paintDongs();paintGrid();paint3D();if(selKey)openUnit(selKey);if($('mDefList').classList.contains('on'))paintDefList()}
 
 /* ---------- 이벤트 ---------- */
 function pickDong(id,fly){selDong=id;if(selKey&&!selKey.startsWith(id+'|'))openUnit(null);paintAll();if(fly)focusDong(id)}
@@ -807,25 +809,35 @@ function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(f
   im.onload=()=>{const s=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.72))};
   im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('사진을 읽을 수 없어요'))};im.src=u})}
+/* 불량 등록 창: 동 → 층 → 호 고르기 (지하는 층 전체 한 칸이라 호 없음) */
+function dfFill(f,ln){const d=DMAP[$('dfDong').value];if(!d)return;
+  const fs=[];for(let x=d.top;x>=1;x--)fs.push(x);for(let x=-1;x>=-d.base;x--)fs.push(x);if(!fs.includes(f))f=1;
+  $('dfFl').innerHTML=fs.map(x=>`<option value="${x}" ${x===f?'selected':''}>${x<0?'B'+(-x):x+'층'}</option>`).join('');dfLines(ln)}
+function dfLines(ln){const d=DMAP[$('dfDong').value],f=+$('dfFl').value;$('dfLnW').style.visibility=f<0?'hidden':'';
+  const ls=d.lines.map((u,i)=>({i:i+1,u})).filter(o=>f<0||f<=o.u.top);if(!ls.some(o=>o.i===ln))ln=ls.length?ls[0].i:1;
+  $('dfLn').innerHTML=ls.map(o=>`<option value="${o.i}" ${o.i===ln?'selected':''}>${o.i}호 ${esc(o.u.t)}</option>`).join('');
+  const ts=tradesFor(f),cur=$('dfTrade').value,pre=ts.some(t=>t.id===cur)?cur:mode==='trade'&&ts.some(t=>t.id===selTrade)?selTrade:'';
+  $('dfTrade').innerHTML=(pre?'':'<option value="">공종을 골라 주세요</option>')+ts.map(t=>`<option value="${t.id}" ${t.id===pre?'selected':''}>${esc(t.nm)}</option>`).join('')}
+const dfSel=()=>{const f=+$('dfFl').value;return key($('dfDong').value,f,f<0?0:+$('dfLn').value)};
 function openDefForm(k){
   if(!canEdit)askEdit();
-  dfKey=k;dfPhotos=[];const [id,f,ln]=k.split('|'),fl=+f;
-  $('dfWhere').textContent=+ln?`${id}동 ${lvName(fl)} ${ln}호`:`${id}동 ${lvName(fl)} 전체`;
-  const ts=tradesFor(fl),pre=mode==='trade'&&ts.some(t=>t.id===selTrade)?selTrade:'';
-  $('dfTrade').innerHTML=(pre?'':'<option value="">공종을 골라 주세요</option>')+ts.map(t=>`<option value="${t.id}" ${t.id===pre?'selected':''}>${esc(grpOf(t)?grpOf(t)+' · ':'')}${esc(t.nm)}</option>`).join('');
+  dfPhotos=[];const [id,f,ln]=(k||key(selDong,1,1)).split('|');
+  $('dfDong').innerHTML=DONGS.map(d=>`<option value="${d.id}" ${d.id===id?'selected':''}>${d.id}동</option>`).join('');
+  dfFill(+f,+ln||1);
   $('dfMemo').value='';$('dfFile').value='';$('dfPrev').innerHTML='';$('dfMsg').textContent='';$('dfSave').disabled=false;$('mDef').classList.add('on');
 }
 $('dfFile').onchange=async()=>{const fs=[...$('dfFile').files].slice(0,4);$('dfMsg').textContent=fs.length?'사진 줄이는 중…':'';
   try{dfPhotos=[];for(const f of fs)dfPhotos.push(await shrink(f));$('dfPrev').innerHTML=dfPhotos.map(s=>`<img src="${s}" alt="">`).join('');$('dfMsg').textContent=$('dfFile').files.length>4?'사진은 4장까지만 올라가요.':''}
   catch(e){$('dfMsg').textContent=e.message}};
-$('dfCancel').onclick=()=>$('mDef').classList.remove('on');
+$('dfDong').onchange=()=>dfFill(+$('dfFl').value,+$('dfLn').value);$('dfFl').onchange=()=>dfLines(+$('dfLn').value);
+$('dfCancel').onclick=()=>{$('mDef').classList.remove('on');paintDefList();$('mDefList').classList.add('on')};
 $('dfSave').onclick=async()=>{if(dfBusy)return;const tid=$('dfTrade').value,memo=$('dfMemo').value.trim();
   if(!tid){$('dfMsg').textContent='공종을 골라 주세요.';return}if(!memo&&!dfPhotos.length){$('dfMsg').textContent='내용이나 사진을 넣어 주세요.';return}
-  dfBusy=true;$('dfSave').disabled=true;$('dfMsg').textContent='올리는 중…';
+  dfKey=dfSel();dfBusy=true;$('dfSave').disabled=true;$('dfMsg').textContent='등록 중…';
   try{
     if(API){const j=await post({action:'defAdd',k:dfKey,tid,memo,photos:dfPhotos});if(!j.ok)throw new Error(j.error||'올리지 못했어요');applyRemote(j)}
     else{const t=state.trades.find(x=>x.id===tid);(state.defects=state.defects||[]).push({id:'L'+Date.now(),k:dfKey,tid,tn:t.nm,memo,n:dfPhotos.length,photos:dfPhotos,at:today()+' '+new Date().toTimeString().slice(0,5),by:who,st:'재시공 필요'});saveLocal()}
-    $('mDef').classList.remove('on');selKey=dfKey;paintAll();
+    $('mDef').classList.remove('on');paintAll();paintDefList();$('mDefList').classList.add('on');
   }catch(e){$('dfMsg').textContent=e.message||String(e);$('dfSave').disabled=false}
   dfBusy=false};
 async function defAct(id,act){
@@ -835,13 +847,18 @@ async function defAct(id,act){
     if(!j.ok){sync(j.error||'저장 실패','err');alert(j.error||'저장하지 못했어요');return}applyRemote(j);sync(`저장됨 · ${hm()}`,'ok');return}
   const d=(state.defects||[]).find(x=>x.id===id);if(!d)return;
   if(act==='del')state.defects=state.defects.filter(x=>x!==d);else{d.st=act==='done'?'조치 완료':'재시공 필요';d.doneAt=act==='done'?today():'';d.doneBy=act==='done'?who:''}
-  saveLocal();paintAll()}
+  saveLocal();paintAll();paintDefList()}
 function paintDefList(){const all=$('dlAll').checked,ds=(state.defects||[]).filter(d=>all||defOpen(d)).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
-  $('dlList').innerHTML=ds.length?ds.map(d=>{const [id,f,ln]=d.k.split('|');return `<button class="dli" data-k="${esc(d.k)}"><b>${id}동 ${+ln?lvName(+f)+' '+ln+'호':lvName(+f)}</b><span>${esc(d.tn||'')} · ${esc(d.memo||'(사진)')}${d.n?' · 사진 '+d.n+'장':''}</span><small>${defOpen(d)?'<span class="dcount">재시공</span>':'조치 완료'} ${esc(String(d.at||'').slice(5,10))}</small></button>`}).join('')
+  $('dlList').innerHTML=ds.length?ds.map(d=>{const [id,f,ln]=d.k.split('|');return `<div class="dli" data-k="${esc(d.k)}"><b>${id}동 ${+ln?lvName(+f)+' '+ln+'호':lvName(+f)}</b><span>${esc(d.tn||'')} · ${esc(d.memo||'(사진)')}</span><small>${defOpen(d)?'<span class="dcount">재시공</span>':'조치 완료'} ${esc(String(d.at||'').slice(5,10))}</small>
+      <span class="dla">${d.n?`<button class="btn ph" data-id="${esc(d.id)}" data-i="1">사진 ${d.n}</button>`:''}${canEdit?`<button class="btn" data-dact="${defOpen(d)?'done':'open'}" data-id="${esc(d.id)}">${defOpen(d)?'조치 완료':'다시 열기'}</button><button class="btn" data-dact="del" data-id="${esc(d.id)}" style="color:#B42318">삭제</button>`:''}</span></div>`}).join('')
     :'<p class="hint">재시공이 필요한 곳이 없어요.</p>'}
 $('defBtn').onclick=()=>{paintDefList();$('mDefList').classList.add('on')};
+$('dlNew').onclick=()=>{$('mDefList').classList.remove('on');openDefForm(selKey)};
 $('dlAll').onchange=paintDefList;$('dlClose').onclick=()=>$('mDefList').classList.remove('on');
-$('dlList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;$('mDefList').classList.remove('on');pickDong(k.split('|')[0],true);selKey=k;paintAll();openUnit(k);$('unit').scrollIntoView({block:'nearest'})};
+$('dlList').onclick=e=>{
+  const ph=e.target.closest('.ph');if(ph){$('phBig').removeAttribute('src');$('mPh').classList.add('on');photoOf(ph.dataset.id,1).then(s=>$('phBig').src=s).catch(er=>{$('mPh').classList.remove('on');alert(er.message)});return}
+  const a=e.target.closest('[data-dact]');if(a){defAct(a.dataset.id,a.dataset.dact);return}
+  const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;$('mDefList').classList.remove('on');pickDong(k.split('|')[0],true);selKey=k;paintAll();openUnit(k);$('unit').scrollIntoView({block:'nearest'})};
 $('phClose').onclick=()=>$('mPh').classList.remove('on');
 $('unit').addEventListener('click',e=>{
   if(e.target.closest('#dNew')){if(selKey)openDefForm(selKey);return}
