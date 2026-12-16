@@ -196,8 +196,13 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 .wt tr.sum td{font-weight:800;border-top:2px solid var(--line2)}
 .wt td.lack{color:#B42318;font-weight:700}
 .wt tr.off td{color:var(--faint)}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#0F172A;color:#fff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;z-index:6;white-space:nowrap}.toast.on{opacity:1}
 .wnote{font-size:12px;color:var(--faint);margin:8px 0 0;line-height:1.5}
 .mslot{display:none}.mslot.off{display:none!important}
+/* 3D 밖 자리: 컴퓨터는 오른쪽 패널 맨 위(#aTop), 핸드폰은 3D 위·아래(#mTop · #mBot) */
+.aslot{border-bottom:1px solid var(--line)}.aslot.off,.aslot:empty{display:none}
+.mslot .float,.aslot .float{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:0;box-shadow:none;width:auto;max-width:none}
+.aslot .wk{padding:12px 16px}
 @media (max-width:1000px){
   /* 핸드폰: 3D가 주인공 — 3D 위에는 「전체·위에서·지하」만, 나머지 카드는 3D 위·아래로 빼서 안 겹치게 */
   .app{display:flex;flex-direction:column;height:auto}
@@ -279,10 +284,12 @@ html.embed .ulg-head,html.embed .ulg-box h2,html.embed .ulg-credit{display:none!
     <div class="legend" id="legend"></div>
   </div>
   <div class="tip" id="tip"></div>
+  <div class="toast" id="toast" role="status"></div>
 </section>
 <div class="mslot" id="mBot"></div>
 
 <aside>
+  <div class="aslot off" id="aTop"></div>
   <div class="p-head">
     <div class="dongs" id="dongs"></div>
     <div class="p-sum" id="psum"></div>
@@ -298,7 +305,7 @@ html.embed .ulg-head,html.embed .ulg-box h2,html.embed .ulg-credit{display:none!
 <!-- 공종 관리 -->
 <div class="modal" id="mTrade"><div class="in">
   <h3>공종 관리</h3>
-  <p><b>그룹</b> 칸에 같은 이름(예: 습식, 내장)을 넣으면 한 그룹으로 묶여요. 같은 그룹 안에서는 <b>위에서 아래 순서가 선후공정</b>이에요 (▲▼로 순서 바꾸기). 앞 공정이 끝난 세대는 「다음 작업 가능」으로 표시되고, 「그룹별」 보기에서 세대마다 어디까지 했는지 보여요. 그룹을 비워 두면 그룹 없는 공종끼리 순서대로 이어져요. 「지하」를 켠 공종만 지하층에서 체크해요.</p>
+  <p><b>그룹</b> 칸에 같은 이름(예: 습식, 내장)을 넣으면 한 그룹으로 묶여요. 같은 그룹 안에서는 <b>위에서 아래 순서가 선후공정</b>이에요 (▲▼로 순서 바꾸기). 앞 공정이 끝난 세대는 「다음 작업 가능」으로 표시되고, 「그룹별」 보기에서 세대마다 어디까지 했는지 보여요. 그룹을 비워 두면 그룹 없는 공종끼리 순서대로 이어져요. <b>모든 공종은 골조가 끝나야 체크할 수 있어요</b> (골조가 첫 선행공정). 「지하」를 켠 공종만 지하층에서 체크해요.</p>
   <div class="thead"><span>공종</span><span>그룹 (선후공정 묶음)</span></div>
   <div id="tList"></div><datalist id="gList"></datalist>
   <button class="btn" id="tAdd" style="width:100%;margin-top:4px">＋ 공종 추가</button>
@@ -400,7 +407,10 @@ function pctOf(k,f){const ts=tradesFor(f);if(!ts.length)return 0;return ts.filte
 const grpOf=t=>String(t&&t.g||'').trim();
 function groups(){const o=[];state.trades.forEach(t=>{const g=grpOf(t);if(g&&!o.includes(g))o.push(g)});return o}
 const inGroup=(g,f)=>tradesFor(f).filter(t=>grpOf(t)===g);
-function prevOf(f,tid){const ts=tradesFor(f),t=ts.find(x=>x.id===tid);if(!t)return null;const same=ts.filter(x=>grpOf(x)===grpOf(t)),i=same.indexOf(t);return i>0?same[i-1]:null}
+/* 골조: 모든 공종의 첫 선행공정 (그룹 맨 앞 공종도 골조가 끝나야 시작). 골조가 끝나야 다른 공종을 체크할 수 있어요 */
+const frameOf=f=>tradesFor(f).find(t=>String(t.nm).trim()==='골조'||grpOf(t)==='골조')||null;
+const needFrame=(k,f,tid)=>{const fr=frameOf(f);return !!fr&&fr.id!==tid&&!isDone(k,fr.id)};
+function prevOf(f,tid){const ts=tradesFor(f),t=ts.find(x=>x.id===tid);if(!t)return null;const same=ts.filter(x=>grpOf(x)===grpOf(t)),i=same.indexOf(t);if(i>0)return same[i-1];const fr=frameOf(f);return fr&&fr.id!==t.id?fr:null}
 function readyOf(k,f,tid){if(!tradesFor(f).some(t=>t.id===tid))return false;const p=prevOf(f,tid);return !p||isDone(k,p.id)}
 /* 그룹에서 이 세대가 어디까지 했는지: 마지막으로 끝난 공정 · 지금 할 차례 */
 function stageOf(k,f,g){const ts=inGroup(g,f);let last=null;ts.forEach(t=>{if(isDone(k,t.id))last=t});
@@ -463,8 +473,10 @@ async function pull(){
 }
 
 /* ---------- 체크 ---------- */
+let toastT=0;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
 function setCell(k,tid,on){
   if(!canEdit){askEdit();return false}
+  if(on&&needFrame(k,+k.split('|')[1],tid)){toast('골조가 끝나야 체크할 수 있어요');return false}
   const c=state.cells[k]=state.cells[k]||{};const v=on?today():'';   /* 체크한 날 = 완료 날짜 (지난 날짜는 칸을 열어 고쳐요) */
   if(!!c[tid]===on)return false;
   if(on)c[tid]=v;else delete c[tid];if(!Object.keys(c).length)delete state.cells[k];
@@ -566,7 +578,7 @@ function wkDongs(L){const m={};L.forEach(g=>{const k=g.id||g.key;const o=m[k]=m[
 function wkBuild(){
   wkGrp.clear();WK.locs=[];DONGS.forEach(d=>d.lbl.classList.remove('gone'));
   const has=!!(WK.data&&WK.data.rows.length);
-  $('wk').style.display=has?'':'none';$('mTop').classList.toggle('off',!has);
+  $('wk').style.display=has?'':'none';$('mTop').classList.toggle('off',!has);$('aTop').classList.toggle('off',!has);
   if(!has)return;
   const {L}=wkGroup();WK.locs=L;paintWk();
   if(!WK.on)return;
@@ -585,7 +597,9 @@ function wkBuild(){
 let wkDc=0;
 function declutter(){const now=performance.now();if(now-wkDc<200)return;wkDc=now;
   const els=[...document.querySelectorAll('.wkm')].sort((a,b)=>b.dataset.n-a.dataset.n).concat(DONGS.map(d=>d.lbl).filter(e=>!e.classList.contains('gone')));
-  const kept=[],S=$('stage').getBoundingClientRect();
+  const S=$('stage').getBoundingClientRect();
+  /* 3D 위에 떠 있는 카드 · 버튼 자리에는 이름표를 안 띄움 */
+  const kept=[...document.querySelectorAll('#stage>.float')].filter(x=>x.offsetParent&&x.id!=='tip').map(x=>x.getBoundingClientRect()).filter(r=>r.width);
   for(const e of els){const b=e.firstElementChild||e,r0=b.getBoundingClientRect();
     if(!r0.width||e.style.display==='none'){continue}
     /* 화면 끝에서 잘리면 안쪽으로 밀기 */
@@ -658,7 +672,7 @@ async function wkLoad(date,keep){if(!API)return;
 /* 핸드폰: 오늘 작업 카드는 3D 위로, 진행률 · 공종 막대는 3D 아래로 (3D를 가리지 않게) */
 function placeCards(){const m=mq.matches,st=$('stage');
   if(m){$('mTop').appendChild($('wk'));$('mBot').appendChild($('dock'))}
-  else{st.insertBefore($('wk'),st.querySelector('.views'));st.insertBefore($('dock'),$('tip'))}}
+  else{$('aTop').appendChild($('wk'));st.insertBefore($('dock'),$('tip'))}}
 mq.addEventListener('change',()=>{placeCards();$('vAll').onclick()});placeCards();
 /* 카메라 */
 let anim=null;
@@ -676,7 +690,7 @@ function hitAt(e){const r=renderer.domElement.getBoundingClientRect();mv.set((e.
 function unitTitle(o){const d=DMAP[o.id];return o.ln?`${o.id}동 ${lvName(o.f)} ${o.ln}호`:`${o.id}동 ${lvName(o.f)}`}
 renderer.domElement.addEventListener('pointermove',e=>{const o=hitAt(e),tip=$('tip');if(!o||e.buttons){tip.style.display='none';return}
   const ts=tradesFor(o.f),dn=ts.filter(t=>isDone(o.k,t.id));const u=o.ln?DMAP[o.id].lines[o.ln-1].t:'';
-  tip.innerHTML=`<b>${unitTitle(o)}</b>${u?` <small>${esc(u)}</small>`:''}<br><small>${dn.length?dn.map(t=>esc(t.nm)+' '+md(state.cells[o.k][t.id])).join(' · ')+' 완료':'아직 시작 전'}</small>${defsOf(o.k).length?`<br><small style="color:#FCA5A5">불량 ${defsOf(o.k).map(d=>esc(d.tn||'')).join(' · ')} · 재시공 필요</small>`:''}${wkTip(o)}`;
+  tip.innerHTML=`<b>${unitTitle(o)}</b>${u?` <small>${esc(u)}</small>`:''}<br><small>${dn.length?dn.map(t=>esc(t.nm)+' '+md(state.cells[o.k][t.id])).join(' · ')+' 완료':'작업 전'}</small>${defsOf(o.k).length?`<br><small style="color:#FCA5A5">불량 ${defsOf(o.k).map(d=>esc(d.tn||'')).join(' · ')} · 재시공 필요</small>`:''}${wkTip(o)}`;
   const r=$('stage').getBoundingClientRect();tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.display='block'});
 renderer.domElement.addEventListener('pointerleave',()=>$('tip').style.display='none');
 let down=null;
@@ -720,7 +734,7 @@ function paintDock(){
     ?`<span><i style="background:${CLAY}"></i>시작 전</span><span class="ramp"></span><span style="color:var(--faint)">진할수록 많이 끝난 세대 · 칸의 숫자는 최근 완료일</span>`
     :mode==='group'
     ?state.trades.filter(x=>grpOf(x)===selGroup).map(x=>`<span><i style="background:${x.c}"></i>${esc(x.nm)}</span>`).join('<span style="color:var(--faint)">→</span>')+`<span style="color:var(--faint)">칸 = 마지막으로 끝난 공정</span>`
-    :`<span><i style="background:${t.c}"></i>${esc(t.nm)} 완료</span><span><i style="background:${mix(CLAY,t.c,.28)}"></i>${pv?`다음 작업 가능 (${esc(pv.nm)} 완료)`:'작업 가능 (선행 공정 없음)'}</span><span><i style="background:${CLAY}"></i>아직</span>`;
+    :`<span><i style="background:${t.c}"></i>${esc(t.nm)} 완료</span><span><i style="background:${mix(CLAY,t.c,.28)}"></i>${pv?`다음 작업 가능 (${esc(pv.nm)} 완료)`:'작업 가능'}</span><span><i style="background:${CLAY}"></i>작업 전</span>`;
 }
 function paintDongs(){
   $('dongs').innerHTML=DONGS.map(d=>{const s=stats([d.id],curIds());return `<button class="${d.id===selDong?'on':''}" data-d="${d.id}">${d.id}동<span class="mini"><i style="width:${(s.p*100).toFixed(1)}%"></i></span><small>${md(lastDate([d.id],curIds()))||'-'}</small></button>`}).join('');
@@ -745,9 +759,9 @@ function paintGrid(){
 /* 세대 카드: 그룹마다 「조적 → 미장 → 방수 → 타일」 순서로 묶고, 지금 할 차례인 공정에 테두리 */
 function unitChecks(k,fl,ts){
   const btn=t=>{const v=state.cells[k]&&state.cells[k][t.id],pv=prevOf(fl,t.id),rd=!v&&readyOf(k,fl,t.id);
-    const sub=v?esc(md(v))+' 완료':pv&&rd?'지금 할 차례':pv?esc(pv.nm)+' 먼저':'아직';
+    const nf=!v&&needFrame(k,fl,t.id),sub=v?esc(md(v))+' 완료':nf?'골조 먼저':pv&&rd?'지금 할 차례':pv?esc(pv.nm)+' 먼저':'작업 전';
     const nb=defsOf(k,[t.id]).length;
-    return `<div class="ckw"><button class="ck ${v?'on':''} ${pv&&rd?'nx':''}" data-t="${t.id}" style="${v?'background:'+t.c:'--nx:'+t.c}" ${canEdit?'':'disabled'}>${esc(t.nm)}<small>${sub}</small>${nb?`<b class="bad">불량 ${nb}</b>`:''}</button>${v&&canEdit?`<input type="date" class="ckd" data-t="${t.id}" value="${esc(String(v).slice(0,10))}" max="${today()}" title="${esc(t.nm)} 완료 날짜 고치기" aria-label="${esc(t.nm)} 완료 날짜">`:''}</div>`};
+    return `<div class="ckw"><button class="ck ${v?'on':''} ${pv&&rd?'nx':''}" data-t="${t.id}" style="${v?'background:'+t.c:'--nx:'+t.c}" ${canEdit&&!nf?'':'disabled'}>${esc(t.nm)}<small>${sub}</small>${nb?`<b class="bad">불량 ${nb}</b>`:''}</button>${v&&canEdit?`<input type="date" class="ckd" data-t="${t.id}" value="${esc(String(v).slice(0,10))}" max="${today()}" title="${esc(t.nm)} 완료 날짜 고치기" aria-label="${esc(t.nm)} 완료 날짜">`:''}</div>`};
   let gs=groups().filter(g=>ts.some(t=>grpOf(t)===g));if(mode==='group'&&gs.includes(selGroup))gs=[selGroup,...gs.filter(g=>g!==selGroup)];
   const rest=ts.filter(t=>!grpOf(t));
   const sect=(title,list,arrow)=>`<div class="ugrp">${title?`<div class="ugh"><b>${esc(title)}</b>${arrow?`<span>${list.map(t=>esc(t.nm)).join(' → ')}</span>`:''}</div>`:''}<div class="checks">${list.map(btn).join('')}</div></div>`;
@@ -877,7 +891,8 @@ function paintTrades(){const gs=[];draft.forEach(t=>{const g=grpOf(t);if(g&&!gs.
 /* 그룹마다 「조적 → 미장 → 방수 → 타일」처럼 지금 순서를 보여 줌 (위 → 아래 순서가 선후공정) */
 function paintGPrev(){const gs=[];draft.forEach(t=>{const g=grpOf(t);if(!gs.includes(g))gs.push(g)});
   gs.sort((a,b)=>(a==='')-(b===''));
-  $('gPrev').innerHTML=gs.map(g=>`<div class="gl${g?'':' none'}"><b>${g?esc(g):'그룹 없음'}</b><span>${draft.filter(t=>grpOf(t)===g).map(t=>esc(t.nm.trim()||'(이름 없음)')).join(' → ')}</span></div>`).join('')}
+  const fr=draft.find(t=>String(t.nm).trim()==='골조'||grpOf(t)==='골조');   /* 골조가 모든 그룹의 첫 선행공정 */
+  $('gPrev').innerHTML=gs.map(g=>{const ls=draft.filter(t=>grpOf(t)===g),pre=fr&&!ls.includes(fr)?'<i style="color:var(--faint);font-style:normal">골조 → </i>':'';return `<div class="gl${g?'':' none'}"><b>${g?esc(g):'그룹 없음'}</b><span>${pre}${ls.map(t=>esc(t.nm.trim()||'(이름 없음)')).join(' → ')}</span></div>`}).join('')}
 const EX_GROUP={'골조':'골조','조적':'습식','미장':'습식','방수':'습식','타일':'습식','단열재':'내장','석고보드':'내장','석고':'내장'};
 $('tEx').onclick=()=>{let n=0;draft.forEach(t=>{const g=EX_GROUP[t.nm.replace(/\s/g,'')];if(g&&grpOf(t)!==g){t.g=g;n++}});paintTrades();$('tMsg').textContent=n?'골조 · 습식 · 내장으로 묶었어요. 순서를 확인하고 [저장]을 눌러 주세요.':'이미 예시대로 묶여 있어요.'};
 $('tradeBtn').onclick=()=>{if(!canEdit){askEdit();return}draft=state.trades.map(t=>({...t}));$('tMsg').textContent='';paintTrades();$('mTrade').classList.add('on')};
