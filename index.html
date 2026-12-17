@@ -213,7 +213,7 @@ var APPS = {
   progress:{embed:1,nm:'3D 공정 현황', short:'공정', c:'#334155', t:'#E9EDF3', tag:'바로 사용',
     desc:'동 · 층 · 세대별 공종 체크를 3D로',
     url:'progress/index.html'},
-  returns:{embed:1,nm:'안전 귀가조치', short:'귀가조치', c:'#DC2626', t:'#FDECEC', tag:'로그인',
+  returns:{embed:1,nm:'귀가조치', short:'귀가조치', c:'#DC2626', t:'#FDECEC', tag:'로그인',
     desc:'안전수칙 위반 귀가조치 · 3회 누적 시 출입금지',
     url:'https://script.google.com/macros/s/AKfycbxU3a_itULhcmAzoc8DQZsuRC_dHD4PibvHUhx2uTDLBs3u7KCq5o1_uj3wznfEwg5W/exec?page=returns'},
   license:{embed:1,nm:'고소작업대 면허증 발급', short:'면허증', c:'#2563EB', t:'#E8EFFD', tag:'로그인',
@@ -463,6 +463,15 @@ if(SOLO&&APPS[SOLO]){
 .nav a.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#0F766E}
 .nav a.on .ic{background:none!important;color:#0F766E!important}
 .side-foot{padding:12px 20px 14px}
+.nav>*{flex-shrink:0}
+.nav a:focus,.nav .sub button:focus{outline:none}
+.nav a:focus-visible,.nav .sub button:focus-visible{outline:2px solid rgba(15,118,110,.4);outline-offset:-2px}
+.nav .sub{gap:0;margin:2px 0 6px 21px;padding-left:10px;border-left:1px solid #E5E7EB}
+.nav .sub button{min-height:34px;padding:5px 10px;border-radius:6px;font-size:13px;font-weight:500;color:#64748B}
+.nav .sub button:hover{background:#F1F5F9;color:#0F172A}
+.nav .sub button.on{background:none;color:#0F766E;font-weight:700}
+.nav .sub small{display:inline;margin-left:4px;font-size:11px;color:#94A3B8}
+.nav .sub .n{font-size:11.5px;color:#94A3B8}
 </style>
 <!-- ===== 홈: 현장 3D · 오늘 현황 (3D 공정 현황과 같은 톤) ===== -->
 <style>
