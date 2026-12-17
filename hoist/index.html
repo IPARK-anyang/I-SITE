@@ -220,7 +220,7 @@ textarea.hset{width:100%;min-height:220px;border:1px solid var(--line);border-ra
     <!-- 예약표 -->
     <section class="page on" id="p-board">
       <div class="top">
-        <div><h1>호이스트 양중예약</h1><p>호이스트를 시간대별로 예약해요. 예약된 시간에는 그 공종만 양중하고, 다른 공종은 다른 호이스트를 써 주세요.</p></div>
+        <div><h1>호이스트 양중예약</h1><p>시간대별 호이스트 예약 · 예약 시간에는 해당 공종만 양중</p></div>
         <div class="actions"><button class="btn primary" type="button" id="addBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>양중 예약</button></div>
       </div>
       <div class="cards" id="kpis"></div>
@@ -228,7 +228,7 @@ textarea.hset{width:100%;min-height:220px;border:1px solid var(--line);border-ra
         <div class="box-h"><h2 id="bTitle">예약표</h2>
           <div class="dnav"><button class="btn sm" type="button" id="dPrev" aria-label="전날">◀</button><input type="date" id="dPick" aria-label="날짜"><button class="btn sm" type="button" id="dNext" aria-label="다음날">▶</button><button class="btn sm" type="button" id="dToday">오늘</button></div>
         </div>
-        <div class="keyrow"><span><i style="background:var(--ink)"></i>예약</span><span><i style="background:#2563eb"></i>내 예약</span><span><i style="background:var(--red);width:3px"></i>지금</span><span style="color:var(--faint)">빈 곳을 누르면 그 시간으로 예약해요</span></div>
+        <div class="keyrow"><span><i style="background:var(--ink)"></i>예약</span><span><i style="background:#2563eb"></i>내 예약</span><span><i style="background:var(--red);width:3px"></i>지금</span><span style="color:var(--faint)"></span></div>
         <div class="tl" id="tl"></div>
         <div class="hl" id="hl"></div>
       </div>
@@ -236,13 +236,13 @@ textarea.hset{width:100%;min-height:220px;border:1px solid var(--line);border-ra
 
     <!-- 예약 목록 -->
     <section class="page" id="p-list">
-      <div class="top"><div><h1>예약 목록</h1><p>오늘부터 앞으로의 예약이에요. 내가 한 예약은 여기서 취소할 수 있어요.</p></div></div>
+      <div class="top"><div><h1>예약 목록</h1><p>오늘 이후 예약 · 내 예약은 여기서 취소</p></div></div>
       <div class="box"><div class="tbl"><table class="m-cards"><thead><tr><th>날짜</th><th>시간</th><th>호이스트</th><th>공종</th><th>내용</th><th>예약한 사람</th><th></th></tr></thead><tbody id="lBody"></tbody></table></div></div>
     </section>
 
     <!-- 호이스트 관리 -->
     <section class="page" id="p-set">
-      <div class="top"><div><h1>호이스트 관리</h1><p>현장에 있는 호이스트 이름을 한 줄에 하나씩 적어요. (예: 202동 1코어) 관리자만 바꿀 수 있어요.</p></div></div>
+      <div class="top"><div><h1>호이스트 관리</h1><p>호이스트 이름을 한 줄에 하나씩 입력 (예: 202동 1코어) · 관리자 전용</p></div></div>
       <div class="box"><div style="padding:16px 18px 18px">
         <textarea class="hset" id="hSet" aria-label="호이스트 목록"></textarea>
         <div class="actions" style="margin-top:12px"><button class="btn primary" type="button" id="hSave">저장</button></div>
@@ -268,7 +268,7 @@ function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function post(body){body=Object.assign({token:BuildLogin.token(),app:'호이스트 양중예약'},body);
   return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();})
-    .then(function(j){if(j&&j.needLogin){BuildLogin.expired();throw new Error('다시 로그인해 주세요');} if(!j.ok) throw new Error(j.error||'실패했어요'); return j;});}
+    .then(function(j){if(j&&j.needLogin){BuildLogin.expired();throw new Error('다시 로그인');} if(!j.ok) throw new Error(j.error||'실패'); return j;});}
 function addD(ymd,n){var p=ymd.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function wk(ymd){var p=ymd.split('-');return '일월화수목금토'[new Date(+p[0],+p[1]-1,+p[2]).getDay()];}
 function dTxt(ymd){var p=ymd.split('-');return (+p[1])+'/'+(+p[2])+'('+wk(ymd)+')';}
@@ -278,7 +278,7 @@ function todayL(){return addD(S.today||new Date().toISOString().slice(0,10),0);}
 var TIMES=[];for(var m=H0*60;m<=H1*60;m+=30)TIMES.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
 function mine(x){return S.me&&x.by===S.me.name;}
 function canBook(){return !!(S.me&&S.me.canBook);}
-var NO_BOOK='호이스트 예약은 현장소장 · 건축 · 협력회사만 할 수 있어요. 예약표는 누구나 볼 수 있어요.';
+var NO_BOOK='예약: 현장소장 · 건축 · 협력회사 / 예약표 열람: 전체';
 function isNow(x){return x.date===todayL()&&x.s<=nowHM()&&nowHM()<x.e;}
 function ofDay(d){return S.items.filter(function(x){return x.date===d;}).sort(function(a,b){return a.s<b.s?-1:1;});}
 
@@ -298,7 +298,7 @@ function paint(){
   paintTl();paintHl();paintList();
   $('hSet').value=S.hoists.join('\n');
   $('hSave').disabled=!(S.me&&S.me.role==='최고관리자');
-  $('hErr').textContent=S.me&&S.me.role==='최고관리자'?'':'호이스트 목록은 최고관리자만 바꿀 수 있어요.';
+  $('hErr').textContent=S.me&&S.me.role==='최고관리자'?'':'호이스트 목록 변경: 최고관리자 전용';
 }
 function pct(t){return ((mins(t)-H0*60)/((H1-H0)*60)*100).toFixed(3)+'%';}
 function paintTl(){
@@ -314,7 +314,7 @@ function paintTl(){
         return '<button type="button" class="bar'+(mine(x)?' mine':'')+(isNow(x)?' now':'')+'" data-id="'+esc(x.id)+'" style="left:'+pct(s)+';width:calc('+pct(e)+' - '+pct(s)+')" title="'+esc(x.s+'~'+x.e+' '+x.trade+' · '+x.by)+'"><b>'+esc(x.trade)+'</b><small>'+esc(x.s+'~'+x.e+' · '+x.by)+'</small></button>';}).join('')+
       '</div></div>';
   });
-  $('tl').innerHTML=S.hoists.length?h+'</div>':'<div class="empty">호이스트가 없어요. 「호이스트 관리」에서 넣어 주세요.</div>';
+  $('tl').innerHTML=S.hoists.length?h+'</div>':'<div class="empty">호이스트 없음 · 「호이스트 관리」에서 추가</div>';
 }
 function paintHl(){
   var its=ofDay(day),isT=day===todayL();
@@ -334,7 +334,7 @@ function paintList(){
     h+='<tr><td data-l="날짜">'+dTxt(x.date)+'</td><td data-l="시간"><b>'+esc(x.s)+'~'+esc(x.e)+'</b></td><td data-l="호이스트">'+esc(x.h)+'</td><td data-l="공종">'+esc(x.trade)+'</td><td class="l" data-l="내용">'+esc(x.memo||'-')+'</td><td data-l="예약한 사람">'+esc(x.by)+'</td>'+
       '<td data-l="">'+(mine(x)||(S.me&&S.me.role==='최고관리자')?'<button class="btn sm danger" type="button" data-cancel="'+esc(x.id)+'">취소</button>':'')+'</td></tr>';
   });
-  $('lBody').innerHTML=h||'<tr><td colspan="7"><div class="empty">앞으로의 예약이 없어요.</div></td></tr>';
+  $('lBody').innerHTML=h||'<tr><td colspan="7"><div class="empty">예약 없음</div></td></tr>';
 }
 
 /* ---------- 서랍: 예약하기 · 예약 보기 ---------- */
@@ -347,7 +347,7 @@ function openAdd(h,s){
   if(!canBook()){openDw('양중 예약','',' <div class="rinfo">'+NO_BOOK+'</div>');return;}
   var d=day<todayL()?todayL():day;s=s||'07:00';
   var e=TIMES[Math.min(TIMES.indexOf(s)+4,TIMES.length-1)]||'09:00';
-  openDw('양중 예약','같은 호이스트에 시간이 겹치면 예약이 안 돼요.',
+  openDw('양중 예약','같은 호이스트 시간 중복 불가',
     '<label class="f">날짜<input type="date" id="fD" value="'+d+'" min="'+todayL()+'"></label>'+
     '<label class="f">호이스트<select id="fH">'+opts(S.hoists,h||S.hoists[0])+'</select></label>'+
     '<div class="f2"><label class="f">시작<select id="fS">'+opts(TIMES.slice(0,-1),s)+'</select></label><label class="f">끝<select id="fE">'+opts(TIMES.slice(1),e)+'</select></label></div>'+
@@ -360,7 +360,7 @@ function openAdd(h,s){
   ['fD','fH','fS','fE'].forEach(function(i){$(i).addEventListener('change',freeTxt);});freeTxt();
   $('fGo').onclick=function(){
     var tr=$('fT').value==='기타'?$('fTx').value.trim():$('fT').value,b=this;$('fErr').textContent='';
-    if(!tr){$('fErr').textContent='공종을 골라 주세요.';return;}
+    if(!tr){$('fErr').textContent='공종 선택';return;}
     if($('fS').value>=$('fE').value){$('fErr').textContent='끝나는 시간이 시작보다 늦어야 해요.';return;}
     b.disabled=true;b.textContent='예약하는 중…';
     post({action:'hoistAdd',date:$('fD').value,h:$('fH').value,s:$('fS').value,e:$('fE').value,trade:tr,memo:$('fM').value.trim()})
@@ -376,14 +376,14 @@ function freeTxt(){var d=$('fD').value,h=$('fH').value,a=S.items.filter(function
 function openView(id,justMade){
   var x=S.items.filter(function(i){return i.id===id;})[0];if(!x)return;
   var can=mine(x)||(S.me&&S.me.role==='최고관리자');
-  openDw(x.h+' · '+x.trade,justMade?'예약했어요. 아래 글을 단톡방에 올려 알려 주세요.':dTxt(x.date)+' 예약',
+  openDw(x.h+' · '+x.trade,justMade?'예약 완료 · 아래 글을 단톡방에 공유':dTxt(x.date)+' 예약',
     '<dl class="kv"><dt>날짜</dt><dd>'+dTxt(x.date)+'</dd><dt>시간</dt><dd>'+esc(x.s)+' ~ '+esc(x.e)+'</dd><dt>호이스트</dt><dd>'+esc(x.h)+'</dd><dt>공종</dt><dd>'+esc(x.trade)+'</dd><dt>내용</dt><dd>'+esc(x.memo||'-')+'</dd><dt>예약한 사람</dt><dd>'+esc(x.by)+'</dd><dt>예약한 때</dt><dd>'+esc(x.at)+'</dd></dl>'+
     '<div class="actions"><button class="btn primary" type="button" id="vShare" style="flex:1">카톡으로 알리기 (글 복사)</button>'+(can?'<button class="btn danger" type="button" id="vCancel">예약 취소</button>':'')+'</div>'+
     '<div class="share" id="vTxt">'+esc(shareTxt(x))+'</div><div class="uerr" id="vErr"></div>');
   $('vShare').onclick=function(){var t=shareTxt(x),b=this;
     if(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({text:t}).catch(function(){});return;}
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='복사했어요 · 단톡방에 붙여 넣어 주세요';})
-      .catch(function(){var r=document.createRange();r.selectNodeContents($('vTxt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='글을 길게 눌러 복사해 주세요';});};
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='복사됨 · 단톡방에 붙여넣기';})
+      .catch(function(){var r=document.createRange();r.selectNodeContents($('vTxt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='길게 눌러 복사';});};
   if(can)$('vCancel').onclick=function(){if(!confirm('이 예약을 취소할까요?'))return;cancel(x.id).then(closeDw).catch(function(er){$('vErr').textContent=er.message;});};
 }
 function cancel(id){return post({action:'hoistCancel',id:id}).then(apply);}
@@ -406,7 +406,7 @@ $('nav').addEventListener('click',function(e){var b=e.target.closest('[data-p]')
   document.querySelectorAll('#nav [data-p]').forEach(function(x){x.classList.toggle('on',x===b);});
   document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.p);});window.scrollTo(0,0);});
 $('hSave').onclick=function(){var b=this;b.disabled=true;$('hErr').textContent='';
-  post({action:'hoistSet',hoists:$('hSet').value.split(/\n/).map(function(s){return s.trim();}).filter(String)}).then(function(j){apply(j);$('hErr').textContent='저장했어요.';})
+  post({action:'hoistSet',hoists:$('hSet').value.split(/\n/).map(function(s){return s.trim();}).filter(String)}).then(function(j){apply(j);$('hErr').textContent='저장됨';})
     .catch(function(er){$('hErr').textContent=er.message;b.disabled=false;});};
 
 /* ---------- 시작: 건축 앱 공통 로그인 ---------- */
