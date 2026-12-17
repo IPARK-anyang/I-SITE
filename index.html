@@ -585,7 +585,7 @@ var home=document.querySelector('#v-home .home'),hello=home&&home.querySelector(
 var ic=function(p){return '<div class="ic"><svg viewBox="0 0 24 24">'+p+'</svg></div>'};
 var s=document.createElement('section');s.className='hm';s.id='hm';
 s.innerHTML='<div class="hm-top"><div><div class="hm-d" id="hmDate"></div></div>'+
-'<div class="hm-tr"><div class="hm-wx hm-c"><div class="hm-wi"><span class="hm-ic" id="hmWxIc"></span><b id="hmT">-</b><span id="hmWs">불러오는 중</span></div><i class="hm-sep"></i><div class="hm-wi" id="hmWarn"><i class="hm-dot"></i><span>작업 주의</span><b id="hmWv">정상</b></div></div></div></div>'+
+'<div class="hm-tr"><div class="hm-wx hm-c"><div class="hm-wi"><span class="hm-ic" id="hmWxIc"></span><b id="hmT">-</b><span id="hmWs">불러오는 중</span></div><i class="hm-sep"></i><div class="hm-wi" id="hmWarn"><i class="hm-dot"></i><span>풍속</span><b id="hmWv">-</b></div></div></div></div>'+
 '<div class="hm-stage" id="hmStage"><div id="hm3"></div><div class="hm-tags" id="hmTags"></div>'+
 '<div class="hm-lg hm-c"><span><i style="background:rgba(157,184,218,.3);border-color:rgba(120,160,210,.55)"></i>미착수</span><span>진행률 <b class="ramp"></b> 100%</span><span><i style="background:#DC2626;border:0"></i>불량</span></div>'+
 '<div class="hm-note hm-c" id="hmNote" hidden><span id="hmNoteT"></span><a class="hm-btn" id="hmNoteB" href="#progress"></a></div></div>'+
@@ -762,8 +762,7 @@ async function wx(){try{const r=await fetch('https://api.open-meteo.com/v1/forec
  const c=(await r.json()).current;const w=WX.find(x=>x[0].includes(c.weather_code))||WX[2];
  $('hmT').textContent=Math.round(c.temperature_2m)+'°';$('hmWs').textContent=w[1];$('hmWxIc').innerHTML=SV[w[2]];
  const g=Math.max(c.wind_speed_10m||0,c.wind_gusts_10m||0),t=c.temperature_2m;let v='';
- if(g>=10)v='강풍 '+Math.round(g)+'m/s';else if(w[2]==='snow')v='눈';else if(w[2]==='rain'||(c.precipitation||0)>0)v='비';else if(t>=33)v='폭염 '+Math.round(t)+'°';else if(t<=-10)v='한파 '+Math.round(t)+'°';
- $('hmWv').textContent=v||'정상';$('hmWarn').classList.toggle('hm-warn',!!v);size()}catch(_){$('hmWs').textContent='-'}}
+ $('hmWv').textContent=(c.wind_speed_10m||0).toFixed(1)+'m/s';$('hmWarn').classList.toggle('hm-warn',g>=10);size()}catch(_){$('hmWs').textContent='-'}}
 wx();setInterval(()=>{if(homeOn())wx()},15*60000);
 }
 </script>
