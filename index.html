@@ -725,7 +725,7 @@ function render(j){D=j;paint();
  $('hmHoist').textContent=(j.hoist||0)+'건';
  const dv=$('hmDef');dv.textContent=j.defects.length+'건';dv.classList.toggle('bad',j.defects.length>0);
  const marks=[],pours=[],seen={};
- w.rows.filter(r=>/타설/.test(String(r.work)+' '+String(r.trade))).forEach(r=>r.locs.forEach(s=>{const p=parseLoc(s);if(!p)return;const k=p.id+'|'+p.f;if(seen[k])return;seen[k]=1;pours.push(p)}));
+ w.rows.filter(r=>/타설|콘크리트|레미콘/.test(String(r.work)+' '+String(r.trade)+' '+String(r.unit||''))).forEach(r=>r.locs.forEach(s=>{const p=parseLoc(s);if(!p)return;const k=p.id+'|'+p.f;if(seen[k])return;seen[k]=1;pours.push(p)}));
  $('hmPour').textContent=pours.length?pours[0].id+'동'+(pours[0].f!=null?' '+(pours[0].f<0?'B'+(-pours[0].f):pours[0].f)+'층':'')+(pours.length>1?' 외 '+(pours.length-1)+'곳':''):'타설 없음';
  pours.forEach(p=>{const d=DMAP[p.id];const f=p.f!=null&&p.f>0?p.f:(d.built||1);marks.push({cls:'pour',t:'타설',x:d.c.x,y:(f-.5)*FH,z:d.c.z})});
  const g={};j.defects.forEach(x=>{const[id,f,ln]=x.k.split('|');const kk=id+'|'+f;(g[kk]=g[kk]||{id,f:+f,ln:+ln,n:0}).n++});
