@@ -768,7 +768,10 @@ wx();setInterval(()=>{if(homeOn())wx()},15*60000);
 </script>
 <!-- ===== 홈 끝 ===== -->
 
-<script>(function(){var m=/[?&]pour=([1-4])/.exec(location.search);if(m)document.documentElement.classList.add('pv'+m[1])})()</script>
+<script>(function(){var m=/[?&]pour=([1-4])/.exec(location.search);if(!m)return;var h=document.documentElement;h.classList.add('pv'+m[1]);
+var N=['주황 강조','파란 핀','연노랑','흰 캡슐'];function set(n){for(var i=1;i<5;i++)h.classList.toggle('pv'+i,i==n);[].forEach.call(document.querySelectorAll('#pvBar button'),function(b){b.className=b.dataset.n==n?'on':''})}
+addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='pvBar';b.innerHTML='<b>타설 시안</b>'+N.map(function(t,i){return '<button data-n="'+(i+1)+'">'+(i+1)+' '+t+'</button>'}).join('');document.body.appendChild(b);b.onclick=function(e){var x=e.target.closest('button');if(x)set(x.dataset.n)};set(m[1])})})()</script>
+<style>#pvBar{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.16);white-space:nowrap}#pvBar b{font-size:13px;padding:0 10px 0 12px;color:#334155}#pvBar button{height:44px;padding:0 16px;border:0;border-radius:999px;background:#F1F5F9;font:inherit;font-size:13.5px;font-weight:600;color:#334155;cursor:pointer}#pvBar button.on{background:#0F766E;color:#fff}</style>
 <style id="pour-pv">
 html[class*=pv] .hm-mk.pour{padding:5px 14px 5px 6px;font-size:13.5px;gap:7px}
 html.pv1 .hm-mk.pour{background:#EA580C;box-shadow:0 6px 18px rgba(234,88,12,.4)}html.pv1 .hm-mk.pour i{width:18px;height:18px;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.35)}html.pv1 .hm-mk.pour::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:46px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(249,115,22,.45),rgba(249,115,22,0));z-index:-1}
