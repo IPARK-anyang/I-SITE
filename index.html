@@ -316,12 +316,12 @@ window.addEventListener('message',function(e){
   if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin)&&e.origin!==location.origin) return;
   if(d.isite==='need'){ var t=tokGet(); try{e.source.postMessage({isite:'token',token:t,out:!t&&wasOut()},e.origin);}catch(x){} return; }
   if(d.isite==='login'&&typeof d.token==='string'&&/^[\w-]+\.[\w-]+$/.test(d.token)){ delete SUB.health; if(d.token!==tokGet()){tokSet(d.token);reloadOthers(e.source);} return; }
-  if(d.isite==='logout'){ admSet(false,0); delete SUB.health; if(tokGet()||!wasOut()){tokSet('');reloadOthers(e.source);} }
-  if(d.isite==='menu'&&d.app==='health'&&Array.isArray(d.items)){
-    var f=frames.health; if(!f||!f.contentWindow) return;
-    SUB.health={src:e.source,origin:e.origin,items:d.items.slice(0,20),cur:String(d.cur||'')};
-    subRender('health'); admSet(!!d.admin,+d.pending||0); menuOk('health');
-    if(PEND.health){var v=PEND.health;PEND.health='';subGo('health',v);}
+  if(d.isite==='logout'){ admSet(false,0); delete SUB.health; delete SUB.license; if(tokGet()||!wasOut()){tokSet('');reloadOthers(e.source);} }
+  if(d.isite==='menu'&&(d.app==='health'||d.app==='license')&&Array.isArray(d.items)){
+    var ap=d.app, f=frames[ap]; if(!f||!f.contentWindow) return;
+    SUB[ap]={src:e.source,origin:e.origin,items:d.items.slice(0,20),cur:String(d.cur||'')};
+    subRender(ap); if(ap==='health') admSet(!!d.admin,+d.pending||0); menuOk(ap);
+    if(PEND[ap]){var v=PEND[ap];PEND[ap]='';subGo(ap,v);}
   }
 });
 /* ───────── 프로그램 소항목 (지금은 근로자 건강관리) ─────────
@@ -333,7 +333,7 @@ function menuOk(app){var s=SUB[app]; if(!s) return; try{s.src.postMessage({isite
 function subRender(app){
   var s=SUB[app], a=document.querySelector('#nav a[data-id="'+app+'"]'); if(!a||!s) return;
   var box=document.getElementById('sub-'+app);
-  if(!box){box=document.createElement('div');box.className='sub';box.id='sub-'+app;box.setAttribute('role','group');box.setAttribute('aria-label','근로자 건강관리 하위 메뉴');a.parentNode.insertBefore(box,a.nextSibling);}
+  if(!box){box=document.createElement('div');box.className='sub';box.id='sub-'+app;box.setAttribute('role','group');box.setAttribute('aria-label',a.textContent.trim()+' 하위 메뉴');a.parentNode.insertBefore(box,a.nextSibling);}
   box.innerHTML='';
   s.items.forEach(function(it){
     var b=document.createElement('button'); b.type='button'; if(it.v===s.cur) b.className='on';
