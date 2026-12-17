@@ -40,6 +40,19 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .nav a .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--tint);color:var(--c)}
 .nav a .ic svg{width:16px;height:16px;stroke-width:2}
 .nav a.on .ic{background:rgba(255,255,255,.14);color:#fff}
+.nav .sub{display:none;flex-direction:column;gap:1px;margin:2px 0 6px 23px;padding-left:10px;border-left:1px solid var(--line)}
+.nav .sub.on{display:flex}
+.nav .sub button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:6px 10px;border-radius:8px;font-size:13.5px;font-weight:600;color:#5B6472;text-align:left;line-height:1.35}
+.nav .sub button:hover{background:var(--hover);color:var(--text)}
+.nav .sub button.on{background:var(--hover);color:var(--text);font-weight:700}
+.nav .sub small{display:block;font-size:11.5px;font-weight:600;color:#A0A7B2;white-space:nowrap}
+.nav .sub .n{flex:none;font-size:12px;font-weight:600;color:#A0A7B2}
+.nav .sub .n.al{color:#E5484D;font-weight:800}
+.adm{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;font-weight:700;color:var(--text)}
+.adm[hidden]{display:none}
+.adm:hover{border-color:var(--line2)}
+.adm svg{width:17px;height:17px;color:#E5484D}
+.adm .bd{font-size:12px;font-weight:800;color:#fff;background:#E5484D;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .side-foot{padding:16px 20px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
 .side-foot small,.home-foot small{display:block;margin-top:4px;font-size:11.5px;color:#A0A7B2}
 .side-foot b{color:var(--text);font-weight:700}
@@ -135,6 +148,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
         <div class="date" id="today"></div>
         <h1>스마트 현장관리</h1>
         <p>현장에서 쓰는 프로그램을 한곳에 모았어요. 필요한 프로그램을 눌러서 바로 쓰세요.</p>
+        <a class="adm" id="adm" href="#health" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정·백업<span class="bd" id="admN" hidden></span></a>
       </div>
       <div id="secs"></div>
       <div class="home-foot">문의 <b>정희선 M</b><small>© 2026 · 무단 복제·배포 금지</small></div>
@@ -286,15 +300,64 @@ function tokSet(t){try{if(t){localStorage.setItem(TOK,t);localStorage.removeItem
 function reloadOthers(srcWin){
   Object.keys(frames).forEach(function(k){var f=frames[k], keep=f.classList.contains('on');
     try{ if(srcWin&&(f.contentWindow===srcWin||f.contentWindow===srcWin.parent)) keep=true; }catch(e){}
-    if(!keep){f.remove();delete frames[k];}});
+    if(!keep){f.remove();delete frames[k];
+      if(typeof SUB!=='undefined'&&SUB[k]){delete SUB[k];var sb=document.getElementById('sub-'+k);if(sb)sb.remove();}}});
 }
 window.addEventListener('message',function(e){
   var d=e.data; if(!d||typeof d!=='object'||!d.isite) return;
   if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin)&&e.origin!==location.origin) return;
   if(d.isite==='need'){ var t=tokGet(); try{e.source.postMessage({isite:'token',token:t,out:!t&&wasOut()},e.origin);}catch(x){} return; }
   if(d.isite==='login'&&typeof d.token==='string'&&/^[\w-]+\.[\w-]+$/.test(d.token)){ if(d.token!==tokGet()){tokSet(d.token);reloadOthers(e.source);} return; }
-  if(d.isite==='logout'){ if(tokGet()||!wasOut()){tokSet('');reloadOthers(e.source);} }
+  if(d.isite==='logout'){ admSet(false,0); if(tokGet()||!wasOut()){tokSet('');reloadOthers(e.source);} }
+  if(d.isite==='menu'&&d.app==='health'&&Array.isArray(d.items)){
+    var f=frames.health; if(!f||!f.contentWindow) return;
+    SUB.health={src:e.source,origin:e.origin,items:d.items.slice(0,20),cur:String(d.cur||'')};
+    subRender('health'); admSet(!!d.admin,+d.pending||0); menuOk('health');
+    if(PEND.health){var v=PEND.health;PEND.health='';subGo('health',v);}
+  }
 });
+/* ───────── 프로그램 소항목 (지금은 근로자 건강관리) ─────────
+   프로그램이 자기 메뉴를 알려 주면 왼쪽 메뉴의 그 프로그램 아래에 펼치고, 누르면 그 화면으로 옮겨요.
+   허브 왼쪽 메뉴가 보이는 넓은 화면에서는 프로그램 안의 메뉴를 숨겨요(menuOk.side). */
+var SUB={}, PEND={};
+function sideOn(){return window.matchMedia('(min-width:821px)').matches;}
+function menuOk(app){var s=SUB[app]; if(!s) return; try{s.src.postMessage({isite:'menuOk',app:app,side:sideOn()},s.origin);}catch(e){}}
+function subRender(app){
+  var s=SUB[app], a=document.querySelector('#nav a[data-id="'+app+'"]'); if(!a||!s) return;
+  var box=document.getElementById('sub-'+app);
+  if(!box){box=document.createElement('div');box.className='sub';box.id='sub-'+app;box.setAttribute('role','group');box.setAttribute('aria-label','근로자 건강관리 하위 메뉴');a.parentNode.insertBefore(box,a.nextSibling);}
+  box.innerHTML='';
+  s.items.forEach(function(it){
+    var b=document.createElement('button'); b.type='button'; if(it.v===s.cur) b.className='on';
+    var lab=String(it.t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(), m=lab.match(/^(.+?)\s*(\([^()]+\))$/);
+    var t=document.createElement('span'); t.textContent=m?m[1]:lab;
+    if(m){var sm=document.createElement('small'); sm.textContent=m[2]; t.appendChild(sm);} b.appendChild(t);
+    if(it.n){var n=document.createElement('span'); n.className='n'+(it.alert?' al':''); n.textContent=String(it.n); b.appendChild(n);}
+    b.onclick=function(){subGo(app,String(it.v));}; box.appendChild(b);
+  });
+  box.classList.toggle('on',(location.hash||'#home').slice(1)===app);
+}
+function subGo(app,v){
+  if(location.hash!=='#'+app) location.hash='#'+app;
+  var s=SUB[app]; if(!s){PEND[app]=v;return;}
+  try{s.src.postMessage({isite:'go',app:app,view:v},s.origin);}catch(e){}
+  s.cur=v; subRender(app);
+}
+var ADM='isite.admin';
+function admSet(on,n){
+  try{ if(on) localStorage.setItem(ADM,String(n||0)); else localStorage.removeItem(ADM); }catch(e){}
+  admShow();
+}
+function admShow(){
+  var v=null; try{v=localStorage.getItem(ADM);}catch(e){}
+  var a=document.getElementById('adm'), b=document.getElementById('admN');
+  a.hidden=(v===null||!tokGet());
+  var n=+v||0; b.hidden=!n; b.textContent='승인 대기 '+n+'명';
+}
+document.getElementById('adm').onclick=function(e){e.preventDefault();subGo('health','settings');};
+window.addEventListener('hashchange',function(){Object.keys(SUB).forEach(subRender);});
+window.matchMedia('(min-width:821px)').addEventListener('change',function(){Object.keys(SUB).forEach(menuOk);});
+admShow();
 /* 옵션 · 3D 공정 화면에서 로그인/로그아웃하면 (같은 사이트라 바로 알 수 있음) */
 window.addEventListener('storage',function(e){ if(e.key!==TOK) return;
   try{ if(e.newValue) localStorage.removeItem(OUT); else localStorage.setItem(OUT,'1'); }catch(x){}
