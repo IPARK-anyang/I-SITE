@@ -345,7 +345,13 @@ tr.flash td{animation:flash 1.2s}
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');</script>
 <link rel="stylesheet" href="../common/isite-theme.css">
 <style>.umodal{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.3);display:flex;align-items:flex-start;justify-content:center;padding:80px 16px 16px;overflow:auto}.umodal[hidden]{display:none}.umbox{background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(15,23,42,.18);width:min(640px,100%);max-height:calc(100vh - 100px);overflow:auto}.umbox .box-h{display:flex;align-items:center;gap:10px}.umbox .box-h h2{flex:1;margin:0}.umbox .isf-body{padding:4px 22px 22px}#impBtn{border-radius:999px;margin-right:6px}</style>
-</head>
+<style id="isite-list">
+.tbl{max-height:calc(100vh - 140px);overflow:auto}
+.tbl th{position:sticky;top:0;z-index:2;background:#fff;text-align:center!important}
+.tbl td{text-align:center}
+html.hubnav .app{grid-template-columns:minmax(0,1fr)!important}
+html.hubnav .app>.side{display:none!important}
+</style><script>try{if([].some.call(location.ancestorOrigins||[],function(o){return o.indexOf('ipark-anyang.github.io')>0})&&innerWidth>=821)document.documentElement.classList.add('hubnav')}catch(e){}</script></head>
 <body>
 
 <div class="topbar">
@@ -970,5 +976,28 @@ window.__opt={go:go,H:H,GEN:GEN,rowFor:rowFor,COL:COL,openHH:openHH,closeAll:clo
 
 <!-- 화면 뒤 표시 (다른 프로그램과 같음) -->
 <div id="wm-x" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-repeat:repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22340%22%20height%3D%22210%22%3E%3Ctext%20x%3D%22170%22%20y%3D%22110%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate(-22%20170%20105)%22%20font-family%3D%22Malgun%20Gothic%2Csans-serif%22%20font-size%3D%2215%22%20fill%3D%22rgba(17%2C20%2C24%2C0.08)%22%3E%EC%95%88%EC%96%91%EC%97%AD%20%EC%84%BC%ED%8A%B8%EB%9F%B4%20%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC%20%EC%88%98%EC%9E%90%EC%9D%B8%3C%2Ftext%3E%3C%2Fsvg%3E&quot;)"></div>
+<script id="isite-bridge">
+/* I-SITE 왼쪽 메뉴에 이 프로그램의 소항목을 보여 주고, 넓은 화면에서는 안쪽 메뉴를 숨겨요 */
+(function(){
+  var NOITEMS=false, W=null, O='*', last='', tm=0;
+  function items(){ if(NOITEMS) return []; return [].map.call(document.querySelectorAll('#nav button[data-p]'),function(b){
+    var c=b.querySelector('.cnt'), x=b.cloneNode(true); [].forEach.call(x.querySelectorAll('.cnt'),function(y){y.remove();});
+    return {v:b.dataset.p, t:x.textContent.replace(/\s+/g,' ').trim(), n:c?c.textContent.trim():''}; }); }
+  function cur(){ var b=document.querySelector('#nav button.on[data-p]'); return b?b.dataset.p:''; }
+  function send(){ var m={isite:'menu',app:'*',items:items(),cur:cur()}, k=JSON.stringify(m); if(k===last) return; last=k;
+    try{ if(W) W.postMessage(m,O); else window.top.postMessage(m,'*'); }catch(e){} }
+  function soon(){ clearTimeout(tm); tm=setTimeout(send,120); }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d!=='object'||!d.isite) return;
+    if(!/^(https:\/\/ipark-anyang\.github\.io|http:\/\/localhost:\d+)$/.test(e.origin)) return;
+    if(e.source&&W!==e.source){W=e.source;O=e.origin;last='';}
+    if(d.isite==='menuOk'){document.documentElement.classList.toggle('hubnav',!!d.side);return;}
+    if(d.isite==='menuAsk'){last='';send();return;}
+    if(d.isite==='go'&&d.view){var b=document.querySelector('#nav button[data-p="'+String(d.view).replace(/"/g,'')+'"]'); if(b) b.click(); soon();}
+  });
+  function start(){ var n=document.getElementById('nav'); if(n&&window.MutationObserver) new MutationObserver(soon).observe(n,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']}); send(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
 </body>
 </html>
