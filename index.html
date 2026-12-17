@@ -185,6 +185,7 @@ var ICON = {
   drawing:'<path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M4 4h16v16H4z" opacity=".35"/>',
   progress:'<path d="M4 21V9l5-3v15"/><path d="M9 21V4l6 3v14"/><path d="M15 21v-9l5 2v7"/><path d="M3 21h18"/>',
   quality:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="m9 14 2 2 4-4"/>',
+  pour:'<path d="M4 21h16"/><path d="M6 21v-6h12v6"/><path d="M8 15v-4h8v4"/><path d="M10 11V7h4v4"/><path d="M12 7V3"/>',
   hoist:'<path d="M6 21V3"/><path d="M6 3h12"/><path d="M15 3v4"/><rect x="11" y="7" width="8" height="6" rx="1"/><path d="M3 21h18"/><path d="M6 9l-3 3"/>'
 };
 var GROUPS = [
@@ -192,7 +193,7 @@ var GROUPS = [
   {name:'안전', desc:'장비 운전 자격 관리', ids:['license']},
   {name:'건축', desc:'시공 현황 · 도면 · 양중 예약', ids:['progress','rebar','option','hoist']},
   {name:'관리', desc:'자재 반입 관리', ids:['steel']},
-  {name:'품질', desc:'의뢰시험 결과와 성적서', ids:['quality']},
+  {name:'품질', desc:'의뢰시험 성적서와 타설현황', ids:['quality','pour']},
   {name:'협력회사', desc:'서류 제출', ids:['docs']}
 ];
 var APPS = {
@@ -221,8 +222,11 @@ var APPS = {
     desc:'철근 반입 계근 기록과 현황',
     url:'https://script.google.com/macros/s/AKfycbz7OFSW8hxn1Dca_Ne48C-Gj9VtiJbvQahzru4vylb2aSI60qVtQitzW2UZI5JHWYik/exec'},
   quality:{embed:1,nm:'공인기관 의뢰시험 대장', short:'품질', c:'#15803D', t:'#E8F5EC', tag:'로그인',
-    desc:'의뢰시험 목록과 성적서 보기',
+    desc:'의뢰시험 목록과 성적서 확인',
     url:'https://script.google.com/macros/s/AKfycbybcRRh6rYvfG8HttoDmf08V5iI-qaWQHlQC9BpguiYyn9_3Loqp4sJV3s_Av_iVyEY/exec'},
+  pour:{embed:1,nm:'콘크리트 타설현황', short:'타설', c:'#57534E', t:'#F0EEEC', tag:'로그인',
+    desc:'타설량 집계와 동별 골구도',
+    url:'https://script.google.com/macros/s/AKfycbybcRRh6rYvfG8HttoDmf08V5iI-qaWQHlQC9BpguiYyn9_3Loqp4sJV3s_Av_iVyEY/exec?page=pour'},
   hoist:{embed:1,nm:'호이스트 양중예약', short:'호이스트', c:'#B45309', t:'#FDF1E4', tag:'로그인',
     desc:'호이스트를 시간대별로 예약하고 겹침 막기',
     url:'hoist/index.html'},
