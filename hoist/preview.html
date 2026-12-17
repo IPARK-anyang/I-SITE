@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- © 2026 정희선 · 안양역 센트럴 아이파크 수자인 · 무단 복제·배포 금지 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>호이스트 양중예약</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 근로자 건강관리 · 배근도 · 철근 계근 · 옵션과 같은 화면 틀 */
+:root{
+  --bg:#fff; --soft:#f6f7f9; --line:#e8eaee; --line2:#d3d8de;
+  --text:#111418; --sub:#5b626b; --faint:#9aa1aa; --ink:#111418;
+  --red:#e5484d; --yellow:#f5a524; --green:#2f9e66; --gray:#c4c9d0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);overflow-x:hidden;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:14px;letter-spacing:-0.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+html{scrollbar-gutter:stable}
+
+.topbar{height:60px;display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.topbar img{height:17px;width:auto;display:block}
+.topbar .divider{width:1px;height:16px;background:var(--line2)}
+.topbar .site{font-size:15px;color:var(--sub);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .credit{margin-left:auto;font-size:13px;color:var(--faint);white-space:nowrap}
+.topbar .credit b{color:var(--text);font-weight:700}
+.topbar .me{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);white-space:nowrap}
+.topbar .me:not(:empty){padding-left:14px;border-left:1px solid var(--line)}
+
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 60px)}
+.side,main,.box{min-width:0}
+.side{border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:60px;height:calc(100vh - 60px);background:#fff}
+.brand{padding:0 12px 16px;font-size:12px;font-weight:600;color:var(--faint)}
+.nav button{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:10px 12px;border-radius:8px;color:var(--sub);font-weight:500;text-align:left}
+.nav button:hover{background:var(--soft)}
+.nav button.on{background:var(--soft);color:var(--text);font-weight:700}
+.nav .cnt{font-size:12px;color:var(--faint);font-weight:500}
+.nav hr{border:0;border-top:1px solid var(--line);margin:12px 6px}
+.side .foot{position:absolute;bottom:20px;left:26px;right:20px;font-size:12px;color:var(--faint);line-height:1.7}
+
+main{padding:32px 48px 60px;max-width:1520px;width:100%;margin:0 auto}
+.page{display:none}.page.on{display:block}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.top h1{margin:0;font-size:24px;font-weight:700}
+.top p{margin:6px 0 0;color:var(--sub);line-height:1.6}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:8px;font-weight:600;white-space:nowrap;text-decoration:none;color:var(--text)}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#2a2f36}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.danger{color:#b42318}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;background:#fff;text-align:left}
+.card .lab{color:var(--sub);font-weight:600;font-size:13px}
+.card .num{font-size:34px;font-weight:700;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.card .num small{font-size:15px;font-weight:600;color:var(--sub);margin-left:2px}
+.card .hint{font-size:12px;color:var(--faint);line-height:1.5}
+
+.box{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:20px}
+.box-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+.box-h h2{margin:0;font-size:15px;font-weight:700}
+.box-h .meta{font-size:12px;color:var(--faint)}
+.dnav{display:flex;align-items:center;gap:6px}
+.dnav input{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;font-weight:700}
+.empty{padding:40px 16px;text-align:center;color:var(--faint);line-height:1.7}
+.rinfo{margin:0 0 16px;padding:10px 14px;background:var(--soft);border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--sub);line-height:1.7}
+.rinfo b{color:var(--text)}
+.rwarn{margin:0 0 16px;padding:10px 14px;background:#fff8e6;border:1px solid #f3e1b0;border-radius:8px;font-size:13px;color:#7a5600;line-height:1.7}
+
+/* 시간표: 줄 = 호이스트, 가로 = 시간 */
+.tl{padding:6px 18px 16px;overflow-x:auto}
+.tl-in{min-width:760px}
+.tl-row{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line)}
+.tl-row:last-child{border-bottom:0}
+.tl-name{font-weight:700;font-size:13.5px;padding:10px 8px 10px 0;line-height:1.35}
+.tl-name small{display:block;font-size:11.5px;font-weight:600;color:var(--faint)}
+.tl-name small.busy{color:var(--red)}
+.tl-name small.free{color:var(--green)}
+.tl-track{position:relative;height:46px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/var(--hrs) - 1px),var(--line) calc(100%/var(--hrs) - 1px),var(--line) calc(100%/var(--hrs)));cursor:pointer;border-radius:6px}
+.tl-track:hover{background-color:#fafbfc}
+.tl-head .tl-track{height:22px;background:none;cursor:default}
+.tl-head .tl-track span{position:absolute;top:3px;transform:translateX(-50%);font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.bar{position:absolute;top:5px;bottom:5px;background:var(--ink);color:#fff;border-radius:7px;padding:3px 8px;font-size:12px;line-height:1.3;overflow:hidden;white-space:nowrap;border:0;text-align:left;display:flex;flex-direction:column;justify-content:center;min-width:6px}
+.bar b{font-weight:700}.bar small{font-size:11px;opacity:.8}
+.bar.mine{background:#2563eb}
+.bar.now{box-shadow:0 0 0 2px var(--red)}
+.nowline{position:absolute;top:0;bottom:0;width:2px;background:var(--red);pointer-events:none;z-index:1}
+.keyrow{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--sub);padding:12px 18px 0}
+.keyrow i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+
+/* 휴대폰: 호이스트마다 카드 */
+.hl{display:none}
+.hcard{padding:12px 16px;border-bottom:1px solid var(--line)}
+.hcard:last-child{border-bottom:0}
+.hcard .hh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.hcard .hh b{font-size:15px}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.busy{background:#fdecec;color:#b42318}.pill.free{background:#e7f6ee;color:#1f7a4d}.pill.gray{background:var(--soft);color:var(--sub)}
+.slot{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:6px;text-align:left}
+.slot .t{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.slot .w{flex:1;min-width:0;font-size:13px;color:var(--sub)}
+.slot.now{border-color:var(--red);background:#fff5f5}
+.slot.mine .t{color:#2563eb}
+.addslot{width:100%;border:1px dashed var(--line2);background:var(--soft);border-radius:10px;padding:10px;color:var(--sub);font-weight:600}
+
+/* 표 */
+.tbl{overflow:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--faint);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fff}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th:first-child,td:first-child{padding-left:18px} th:last-child,td:last-child{padding-right:18px}
+tbody tr:last-child td{border-bottom:0}
+.tbl th,.tbl td{text-align:center}
+.tbl td{font-variant-numeric:tabular-nums}
+.tbl td.l{text-align:left}
+.tbl tr.gh td{background:var(--soft);font-size:12px;font-weight:700;color:var(--sub);text-align:left;padding-top:8px;padding-bottom:8px}
+
+/* 서랍 */
+.scrim{position:fixed;inset:0;background:rgba(17,20,24,.25);opacity:0;pointer-events:none;transition:.2s;z-index:10}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:480px;max-width:100%;background:#fff;border-left:1px solid var(--line);transform:translateX(100%);transition:.25s;display:flex;flex-direction:column;z-index:11}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .drawer{transform:none}
+.drawer header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.drawer header h3{margin:0;font-size:17px}
+.drawer header p{margin:4px 0 0;font-size:12px;color:var(--faint)}
+.drawer .body{padding:20px 24px 40px;overflow:auto}
+.f{display:block;margin:0 0 14px;font-size:12.5px;font-weight:600;color:#374151}
+.f input,.f select,.f textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:15px;font-weight:500}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.uerr{color:var(--red);font-size:13px;margin-top:10px;min-height:18px;line-height:1.5}
+dl.kv{display:grid;grid-template-columns:84px 1fr;gap:10px 12px;margin:0 0 18px;font-size:14px}
+dl.kv dt{color:var(--faint)} dl.kv dd{margin:0;font-weight:600;word-break:break-all}
+.share{margin-top:14px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.6;white-space:pre-wrap}
+textarea.hset{width:100%;min-height:220px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.7}
+
+@media (max-width:980px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 16px}
+  .nav{display:flex;gap:4px;overflow-x:auto}
+  .nav button{white-space:nowrap;width:auto;gap:6px}
+  .nav hr,.side .foot,.brand{display:none}
+  main{padding:20px 16px 40px}
+  .top{flex-direction:column;align-items:flex-start}
+  .topbar{padding:0 16px;gap:10px}
+  .topbar img{height:14px}
+  .topbar .site{font-size:13px}
+}
+@media (max-width:640px){
+  .topbar .credit,.topbar .site,.topbar .divider{display:none}
+  .side{position:sticky;top:0;z-index:4;padding:6px 10px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+  .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;overflow:visible}
+  .nav button{justify-content:center;min-height:44px;padding:0 4px;font-size:14px;border-radius:10px}
+  .nav button .cnt{display:none}
+  .nav button.on{background:var(--ink);color:#fff}
+  main{padding:14px 12px 40px}
+  .top h1{font-size:20px}
+  .top .actions{width:100%}.top .actions .btn{flex:1;min-height:44px}
+  .cards{gap:8px}
+  .cards .card{padding:10px 10px 12px}
+  .cards .card .lab{font-size:11.5px;line-height:1.35}
+  .cards .card .num{font-size:24px;margin:6px 0 2px}
+  .cards .card .hint{display:none}
+  .tl,.keyrow{display:none}
+  .hl{display:block}
+  .box-h .dnav{width:100%}.dnav input{flex:1;min-height:40px;font-size:15px}.dnav .btn{min-height:40px}
+  table.m-cards thead{display:none}
+  table.m-cards,table.m-cards tbody{display:block;width:100%}
+  table.m-cards tbody tr{display:block;border-bottom:1px solid var(--line);padding:10px 16px}
+  table.m-cards tbody tr.gh{padding:0}
+  table.m-cards tbody tr.gh td{display:block;padding:8px 16px!important;text-align:left!important}
+  table.m-cards tbody tr.gh td::before{content:none}
+  table.m-cards tbody td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0!important;text-align:right!important}
+  table.m-cards tbody td::before{content:attr(data-l);color:var(--faint);font-size:12.5px;text-align:left;flex:none}
+  .btn:active,.nav button:active,.slot:active{transform:scale(.97);transition:transform .05s}
+  body.open{overflow:hidden}
+  .drawer{top:auto;bottom:0;left:0;right:0;width:100%;height:92vh;height:92dvh;border-left:0;border-radius:18px 18px 0 0;transform:translateY(105%);box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+  body.open .drawer{transform:none}
+  .drawer header{position:relative;padding:22px 16px 12px}
+  .drawer header::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--line2)}
+  .drawer .body{padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+}
+@media print{#wm-x{display:none!important}}
+</style>
+<!-- 통합 사이트 안에 넣었을 때(?embed=1) 겹치는 머리글 숨기기 -->
+<style>@media screen{html.embed .topbar>img,html.embed .topbar .divider,html.embed .topbar .site,html.embed .topbar .credit,html.embed .side .brand{display:none!important}html.embed .topbar .me{margin-left:auto}html.embed .topbar{height:48px}}@media screen and (min-width:981px){html.embed .side{top:48px;height:calc(100vh - 48px)}html.embed .app{min-height:calc(100vh - 48px)}}</style>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+
+<div class="topbar">
+  <img src="../option/img/logo.png" alt="HDC 현대산업개발">
+  <span class="divider"></span>
+  <span class="site">안양역 센트럴 아이파크 수자인</span>
+  <span class="credit">문의 <b>정희선 M</b></span>
+  <span class="me" id="me"></span>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">호이스트 양중예약</div>
+    <nav class="nav" id="nav">
+      <button data-p="board" class="on">예약표</button>
+      <button data-p="list">예약 목록 <span class="cnt" id="cList"></span></button>
+      <hr>
+      <button data-p="set">호이스트 관리</button>
+    </nav>
+    <div class="foot">같은 날 같은 호이스트에<br>시간이 겹치면 예약이 안 돼요.</div>
+  </aside>
+
+  <main>
+    <!-- 예약표 -->
+    <section class="page on" id="p-board">
+      <div class="top">
+        <div><h1>호이스트 양중예약</h1><p>호이스트를 시간대별로 예약해요. 예약된 시간에는 그 공종만 양중하고, 다른 공종은 다른 호이스트를 써 주세요.</p></div>
+        <div class="actions"><button class="btn primary" type="button" id="addBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>양중 예약</button></div>
+      </div>
+      <div class="cards" id="kpis"></div>
+      <div class="box">
+        <div class="box-h"><h2 id="bTitle">예약표</h2>
+          <div class="dnav"><button class="btn sm" type="button" id="dPrev" aria-label="전날">◀</button><input type="date" id="dPick" aria-label="날짜"><button class="btn sm" type="button" id="dNext" aria-label="다음날">▶</button><button class="btn sm" type="button" id="dToday">오늘</button></div>
+        </div>
+        <div class="keyrow"><span><i style="background:var(--ink)"></i>예약</span><span><i style="background:#2563eb"></i>내 예약</span><span><i style="background:var(--red);width:3px"></i>지금</span><span style="color:var(--faint)">빈 곳을 누르면 그 시간으로 예약해요</span></div>
+        <div class="tl" id="tl"></div>
+        <div class="hl" id="hl"></div>
+      </div>
+    </section>
+
+    <!-- 예약 목록 -->
+    <section class="page" id="p-list">
+      <div class="top"><div><h1>예약 목록</h1><p>오늘부터 앞으로의 예약이에요. 내가 한 예약은 여기서 취소할 수 있어요.</p></div></div>
+      <div class="box"><div class="tbl"><table class="m-cards"><thead><tr><th>날짜</th><th>시간</th><th>호이스트</th><th>공종</th><th>내용</th><th>예약한 사람</th><th></th></tr></thead><tbody id="lBody"></tbody></table></div></div>
+    </section>
+
+    <!-- 호이스트 관리 -->
+    <section class="page" id="p-set">
+      <div class="top"><div><h1>호이스트 관리</h1><p>현장에 있는 호이스트 이름을 한 줄에 하나씩 적어요. (예: 202동 1코어) 관리자만 바꿀 수 있어요.</p></div></div>
+      <div class="box"><div style="padding:16px 18px 18px">
+        <textarea class="hset" id="hSet" aria-label="호이스트 목록"></textarea>
+        <div class="actions" style="margin-top:12px"><button class="btn primary" type="button" id="hSave">저장</button></div>
+        <div class="uerr" id="hErr"></div>
+      </div></div>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="예약">
+  <header><div><h3 id="dwT"></h3><p id="dwS"></p></div><button class="btn sm" type="button" id="dwX">닫기</button></header>
+  <div class="body" id="dwB"></div>
+</aside>
+
+<script>
+/* 시안 보기용: 가짜 로그인 · 가짜 자료 (실제 서버에 안 보냄) */
+var BuildLogin={start:function(o){setTimeout(function(){o.onEnter({name:'테스트',role:'최고관리자'})},0)},token:function(){return 'x'},expired:function(){},logout:function(){}};
+(function(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')},T=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),
+ N=p(d.getHours())+':'+p(d.getMinutes()),D=function(n){var x=new Date(d);x.setDate(x.getDate()+n);return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate())};
+ var H=['101동 1코어','102동 2코어','202동 1코어','203동 2코어'],it=[
+ [0,0,'07:00','09:30','골조','거푸집 자재','김철수 (가나건설)'],[0,0,'10:00','12:00','설비','배관 자재','테스트'],[0,1,'08:00','11:00','조적','벽돌 양중','박영희 (다라산업)'],
+ [0,1,'13:00','15:30','창호','PL창 자재','이민수 (마바창호)'],[0,2,'09:00','10:30','전기','케이블 드럼','최지훈 (사아전기)'],[0,2,'14:00','17:00','골조','철근 양중','김철수 (가나건설)'],
+ [0,3,'07:30','08:30','방수','방수 자재','정다은 (자차방수)'],[1,0,'08:00','10:00','미장','몰탈','테스트'],[2,3,'09:00','12:00','타일','타일 자재','한수진 (카타타일)']];
+ var items=it.map(function(r,i){return {id:'H'+i,date:D(r[0]),h:H[r[1]],s:r[2],e:r[3],trade:r[4],memo:r[5],by:r[6],at:T}});
+ var of=window.fetch;window.fetch=function(u,o){if(String(u).indexOf('script.google')>=0){return Promise.resolve(new Response(JSON.stringify({ok:true,today:T,now:N,hoists:H,trades:['골조','조적','미장','설비','전기','창호','방수','타일'],items:items,me:{name:'테스트',role:'최고관리자',canBook:true}})))}return of.apply(this,arguments)};
+})();
+</script>
+<style id="thBase">
+/* 공통: 홈과 같은 색 */
+:root{--bg:#F3F4F6;--soft:#F1F5F9;--line:#E5E7EB;--line2:#D1D5DB;--text:#0F172A;--sub:#475569;--faint:#94A3B8;--ink:#0F766E;--red:#DC2626;--green:#0F766E}
+html,body{background:#F3F4F6}
+.topbar{background:rgba(243,244,246,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.side{background:#fff}
+.nav button.on{color:#0F766E}
+.btn{min-height:40px}.btn.sm{min-height:36px}
+.btn.primary{background:#0F766E;border-color:#0F766E}.btn.primary:hover{background:#115E59}
+.bar{background:#64748B}.bar.mine{background:#0F766E}
+.keyrow span:nth-child(1) i{background:#64748B!important}.keyrow span:nth-child(2) i{background:#0F766E!important}
+.slot.mine .t{color:#0F766E}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:#0F766E;box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.dnav input{min-height:36px}
+.pill.free{background:#CCFBF1;color:#0F766E}.pill.busy{background:#FEE2E2;color:#DC2626}.pill.gray{background:#F1F5F9;color:#475569}
+@media (max-width:640px){.btn,.dnav input,.dnav .btn{min-height:44px}.nav button.on{background:#0F766E;color:#fff}}
+/* 시안 고르기 */
+.thsw{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:4px;border-radius:999px;background:#0F172A;box-shadow:0 8px 24px rgba(15,23,42,.25)}
+.thsw a{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;color:#CBD5E1;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.thsw a.on{background:#fff;color:#0F172A}
+@media (max-width:640px){.thsw{bottom:12px}.thsw a{min-height:44px;padding:0 14px}}
+body.open .thsw{display:none}
+</style>
+<style id="th1">
+/* 시안 1 정석 */
+.card,.box{background:rgba(255,255,255,.92);border:1px solid rgba(15,23,42,.06);border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.top h1{font-size:20px;font-weight:800}.top p{font-size:13px}
+.btn{border-radius:10px;font-size:13px;border-color:#E5E7EB}
+.card .num{font-weight:800}
+th{background:#F8FAFC;color:#475569;height:40px}td{border-bottom-color:#F1F5F9;height:46px}
+.nav button.on{background:#F0FDFA}
+.pill{height:22px;padding:0 8px;font-size:11px;font-weight:600}
+</style>
+<style id="th2">
+/* 시안 2 소프트 */
+main{padding-top:40px}
+.top{margin-bottom:28px}.top h1{font-size:22px;font-weight:800}
+.card,.box{background:#fff;border:0;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.card{padding:22px 22px 20px}.box{margin-bottom:24px}
+.box-h{border-bottom:0;padding:18px 22px 6px}
+.btn{border-radius:999px;font-size:14px;border:0;background:#F1F5F9;padding:9px 18px}.btn:hover{background:#E2E8F0}
+.btn.primary{box-shadow:0 4px 12px rgba(15,118,110,.2)}
+.card .num{font-weight:800}
+.nav button{border-radius:999px}.nav button.on{background:#F0FDFA}
+.tl-row{border-bottom-color:rgba(15,23,42,.04)}
+.bar{border-radius:10px}
+th{background:#fff;color:#94A3B8;border-bottom:1px solid rgba(15,23,42,.04)}td{height:54px;border-bottom-color:rgba(15,23,42,.04)}
+.pill{height:24px;padding:0 10px;font-size:12px;font-weight:600;gap:6px}.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.dnav input{border-radius:999px;border:0;background:#F1F5F9;padding:6px 14px}
+.slot{border:0;background:#F8FAFC;border-radius:14px}
+.drawer{border-radius:20px 0 0 20px;border:0}
+</style>
+<style id="th3">
+/* 시안 3 컴팩트 */
+main{padding:20px 28px 40px}
+.top{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #E5E7EB;align-items:center}.top h1{font-size:18px;font-weight:800}.top p{font-size:12.5px;margin-top:2px}
+.cards{gap:8px;margin-bottom:12px}
+.card,.box{background:#fff;border:1px solid #E5E7EB;border-radius:14px;box-shadow:none}
+.card{padding:10px 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.card .num{font-size:24px;margin:0;font-weight:800;order:-1}.card .lab{font-size:12px}.card .hint{width:100%}
+.box-h{padding:10px 14px}
+.btn{border-radius:8px;font-size:13px;border-color:#CBD5E1}
+.nav button{border-radius:6px;padding:8px 12px}.nav button.on{background:#fff;box-shadow:inset 3px 0 0 #0F766E;border-radius:0 6px 6px 0}
+.tl{padding:4px 14px 12px}.tl-row{border-bottom-color:#E5E7EB}.tl-track{height:38px;border-radius:0}
+.bar{border-radius:4px;top:3px;bottom:3px}
+.nowline{background:#0F766E}.bar.now{box-shadow:0 0 0 2px #0F766E}
+th{background:#F8FAFC;color:#475569;padding:8px 12px}td{padding:7px 12px;font-size:12.5px;border-bottom-color:#E5E7EB}
+tbody tr:nth-child(even) td{background:#F8FAFC}
+.pill{height:20px;padding:0 6px;border-radius:6px;font-size:11px}
+@media (max-width:640px){main{padding:12px 10px 40px}}
+</style>
+<script>
+(function(){var t=(new URLSearchParams(location.search).get('t'))||'1';['1','2','3'].forEach(function(k){if(k!==t){var s=document.getElementById('th'+k);s&&s.remove();}});
+ document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.className='thsw';
+  [['1','정석'],['2','소프트'],['3','컴팩트']].forEach(function(x){var a=document.createElement('a');a.href='?t='+x[0];a.textContent=x[1];if(x[0]===t)a.className='on';d.appendChild(a)});document.body.appendChild(d)});})();
+</script>
+
+<script>
+/* ───────── 서버: 3D 공정 현황과 같은 앱스 스크립트 (호이스트예약 탭) ───────── */
+var API='https://script.google.com/macros/s/AKfycbx0d1rZZiEHLFc05T1YC1nVt3gAEJ3eFDjJKP4n9ufYfgINZP8nyUi7BGvyQgu-sjgwhA/exec';
+var S={today:'',now:'',hoists:[],trades:[],items:[],me:null}, day='', busy=false;
+var H0=5, H1=22;   /* 예약표에 보이는 시간: 05시 ~ 22시 */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function post(body){body=Object.assign({token:BuildLogin.token(),app:'호이스트 양중예약'},body);
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();})
+    .then(function(j){if(j&&j.needLogin){BuildLogin.expired();throw new Error('다시 로그인해 주세요');} if(!j.ok) throw new Error(j.error||'실패했어요'); return j;});}
+function addD(ymd,n){var p=ymd.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function wk(ymd){var p=ymd.split('-');return '일월화수목금토'[new Date(+p[0],+p[1]-1,+p[2]).getDay()];}
+function dTxt(ymd){var p=ymd.split('-');return (+p[1])+'/'+(+p[2])+'('+wk(ymd)+')';}
+function mins(t){var p=String(t).split(':');return (+p[0])*60+(+p[1]);}
+function nowHM(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function todayL(){return addD(S.today||new Date().toISOString().slice(0,10),0);}
+var TIMES=[];for(var m=H0*60;m<=H1*60;m+=30)TIMES.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
+function mine(x){return S.me&&x.by===S.me.name;}
+function canBook(){return !!(S.me&&S.me.canBook);}
+var NO_BOOK='호이스트 예약은 현장소장 · 건축 · 협력회사만 할 수 있어요. 예약표는 누구나 볼 수 있어요.';
+function isNow(x){return x.date===todayL()&&x.s<=nowHM()&&nowHM()<x.e;}
+function ofDay(d){return S.items.filter(function(x){return x.date===d;}).sort(function(a,b){return a.s<b.s?-1:1;});}
+
+function load(){return post({action:'hoist'}).then(apply);}
+function apply(j){S.today=j.today;S.hoists=j.hoists||[];S.trades=j.trades||[];S.items=j.items||[];S.me=j.me||S.me;if(!day)day=S.today;paint();}
+
+/* ---------- 그리기 ---------- */
+function paint(){
+  $('dPick').value=day;$('bTitle').textContent=dTxt(day)+' 예약표'+(day===todayL()?' · 오늘':'');
+  var td=ofDay(todayL()),busyH={};td.forEach(function(x){if(isNow(x))busyH[x.h]=x;});
+  var nb=Object.keys(busyH).length;
+  $('kpis').innerHTML=
+    '<div class="card"><div class="lab">오늘 예약</div><div class="num">'+td.length+'<small>건</small></div><div class="hint">'+dTxt(todayL())+'</div></div>'+
+    '<div class="card"><div class="lab">지금 양중 중</div><div class="num">'+nb+'<small>대</small></div><div class="hint">'+(nb?Object.keys(busyH).map(function(h){return esc(h)+' '+esc(busyH[h].trade);}).join(' · '):'예약 중인 호이스트 없음')+'</div></div>'+
+    '<div class="card"><div class="lab">지금 비어 있음</div><div class="num">'+(S.hoists.length-nb)+'<small>대</small></div><div class="hint">'+(S.hoists.length-nb?S.hoists.filter(function(h){return !busyH[h];}).map(esc).join(' · '):'모두 사용 중')+'</div></div>';
+  $('addBtn').style.display=canBook()?'':'none';
+  paintTl();paintHl();paintList();
+  $('hSet').value=S.hoists.join('\n');
+  $('hSave').disabled=!(S.me&&S.me.role==='최고관리자');
+  $('hErr').textContent=S.me&&S.me.role==='최고관리자'?'':'호이스트 목록은 최고관리자만 바꿀 수 있어요.';
+}
+function pct(t){return ((mins(t)-H0*60)/((H1-H0)*60)*100).toFixed(3)+'%';}
+function paintTl(){
+  var hrs=H1-H0,its=ofDay(day),isT=day===todayL(),nw=nowHM();
+  var h='<div class="tl-in" style="--hrs:'+hrs+'"><div class="tl-row tl-head"><div></div><div class="tl-track">';
+  for(var k=H0;k<=H1;k+=1)h+='<span style="left:'+((k-H0)/hrs*100)+'%">'+k+'시</span>';
+  h+='</div></div>';
+  S.hoists.forEach(function(hn){
+    var mineI=its.filter(function(x){return x.h===hn;}),cur=isT&&mineI.filter(isNow)[0];
+    h+='<div class="tl-row"><div class="tl-name">'+esc(hn)+(isT?(cur?'<small class="busy">지금 '+esc(cur.trade)+' 양중 중</small>':'<small class="free">지금 비어 있음</small>'):'<small>'+mineI.length+'건</small>')+'</div>'+
+      '<div class="tl-track" data-h="'+esc(hn)+'">'+(isT&&nw>=TIMES[0]&&nw<=TIMES[TIMES.length-1]?'<i class="nowline" style="left:'+pct(nw)+'"></i>':'')+
+      mineI.map(function(x){var s=x.s<TIMES[0]?TIMES[0]:x.s,e=x.e>TIMES[TIMES.length-1]?TIMES[TIMES.length-1]:x.e;
+        return '<button type="button" class="bar'+(mine(x)?' mine':'')+(isNow(x)?' now':'')+'" data-id="'+esc(x.id)+'" style="left:'+pct(s)+';width:calc('+pct(e)+' - '+pct(s)+')" title="'+esc(x.s+'~'+x.e+' '+x.trade+' · '+x.by)+'"><b>'+esc(x.trade)+'</b><small>'+esc(x.s+'~'+x.e+' · '+x.by)+'</small></button>';}).join('')+
+      '</div></div>';
+  });
+  $('tl').innerHTML=S.hoists.length?h+'</div>':'<div class="empty">호이스트가 없어요. 「호이스트 관리」에서 넣어 주세요.</div>';
+}
+function paintHl(){
+  var its=ofDay(day),isT=day===todayL();
+  $('hl').innerHTML=S.hoists.map(function(hn){
+    var a=its.filter(function(x){return x.h===hn;}),cur=isT&&a.filter(isNow)[0];
+    return '<div class="hcard"><div class="hh"><b>'+esc(hn)+'</b>'+(isT?(cur?'<span class="pill busy">지금 '+esc(cur.trade)+' 양중 중</span>':'<span class="pill free">지금 비어 있음</span>'):'<span class="pill gray">'+a.length+'건</span>')+'</div>'+
+      a.map(function(x){return '<button type="button" class="slot'+(isNow(x)?' now':'')+(mine(x)?' mine':'')+'" data-id="'+esc(x.id)+'"><span class="t">'+esc(x.s)+'~'+esc(x.e)+'</span><span class="w"><b style="color:var(--text)">'+esc(x.trade)+'</b>'+(x.memo?' · '+esc(x.memo):'')+' · '+esc(x.by)+'</span></button>';}).join('')+
+      (canBook()?'<button type="button" class="addslot" data-add="'+esc(hn)+'">＋ '+esc(hn)+' 예약</button>':'')+'</div>';
+  }).join('')||'<div class="empty">호이스트가 없어요.</div>';
+}
+function paintList(){
+  var t=todayL(),its=S.items.filter(function(x){return x.date>=t;}).sort(function(a,b){return (a.date+a.s+a.h)<(b.date+b.s+b.h)?-1:1;});
+  $('cList').textContent=its.length||'';
+  var h='',last='';
+  its.forEach(function(x){
+    if(x.date!==last){last=x.date;h+='<tr class="gh"><td colspan="7">'+dTxt(x.date)+(x.date===t?' · 오늘':'')+'</td></tr>';}
+    h+='<tr><td data-l="날짜">'+dTxt(x.date)+'</td><td data-l="시간"><b>'+esc(x.s)+'~'+esc(x.e)+'</b></td><td data-l="호이스트">'+esc(x.h)+'</td><td data-l="공종">'+esc(x.trade)+'</td><td class="l" data-l="내용">'+esc(x.memo||'-')+'</td><td data-l="예약한 사람">'+esc(x.by)+'</td>'+
+      '<td data-l="">'+(mine(x)||(S.me&&S.me.role==='최고관리자')?'<button class="btn sm danger" type="button" data-cancel="'+esc(x.id)+'">취소</button>':'')+'</td></tr>';
+  });
+  $('lBody').innerHTML=h||'<tr><td colspan="7"><div class="empty">앞으로의 예약이 없어요.</div></td></tr>';
+}
+
+/* ---------- 서랍: 예약하기 · 예약 보기 ---------- */
+function openDw(t,s,html){$('dwT').textContent=t;$('dwS').textContent=s||'';$('dwB').innerHTML=html;document.body.classList.add('open');}
+function closeDw(){document.body.classList.remove('open');}
+$('dwX').onclick=closeDw;$('scrim').onclick=closeDw;
+function opts(list,v){return list.map(function(x){return '<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>';}).join('');}
+function shareTxt(x){return '[호이스트 양중예약]\n'+dTxt(x.date)+' '+x.h+'\n'+x.s+' ~ '+x.e+'  '+x.trade+' 양중'+(x.memo?' ('+x.memo+')':'')+'\n예약: '+x.by+'\n이 시간에는 다른 분들은 다른 호이스트에서 양중해 주세요.';}
+function openAdd(h,s){
+  if(!canBook()){openDw('양중 예약','',' <div class="rinfo">'+NO_BOOK+'</div>');return;}
+  var d=day<todayL()?todayL():day;s=s||'07:00';
+  var e=TIMES[Math.min(TIMES.indexOf(s)+4,TIMES.length-1)]||'09:00';
+  openDw('양중 예약','같은 호이스트에 시간이 겹치면 예약이 안 돼요.',
+    '<label class="f">날짜<input type="date" id="fD" value="'+d+'" min="'+todayL()+'"></label>'+
+    '<label class="f">호이스트<select id="fH">'+opts(S.hoists,h||S.hoists[0])+'</select></label>'+
+    '<div class="f2"><label class="f">시작<select id="fS">'+opts(TIMES.slice(0,-1),s)+'</select></label><label class="f">끝<select id="fE">'+opts(TIMES.slice(1),e)+'</select></label></div>'+
+    '<label class="f">공종<select id="fT"><option value="">골라 주세요</option>'+opts(S.trades.concat(['기타']),'')+'</select></label>'+
+    '<label class="f" id="fTxW" style="display:none">공종 이름<input id="fTx" maxlength="30" placeholder="예: 설비, 전기"></label>'+
+    '<label class="f">내용 (자재 · 업체)<input id="fM" maxlength="200" placeholder="예: 벽돌 2팔레트 · OO건설"></label>'+
+    '<div id="fFree" class="rinfo" style="margin:0 0 14px"></div>'+
+    '<div class="actions"><button class="btn primary" type="button" id="fGo" style="flex:1">예약하기</button></div><div class="uerr" id="fErr"></div>');
+  $('fT').onchange=function(){$('fTxW').style.display=this.value==='기타'?'':'none';};
+  ['fD','fH','fS','fE'].forEach(function(i){$(i).addEventListener('change',freeTxt);});freeTxt();
+  $('fGo').onclick=function(){
+    var tr=$('fT').value==='기타'?$('fTx').value.trim():$('fT').value,b=this;$('fErr').textContent='';
+    if(!tr){$('fErr').textContent='공종을 골라 주세요.';return;}
+    if($('fS').value>=$('fE').value){$('fErr').textContent='끝나는 시간이 시작보다 늦어야 해요.';return;}
+    b.disabled=true;b.textContent='예약하는 중…';
+    post({action:'hoistAdd',date:$('fD').value,h:$('fH').value,s:$('fS').value,e:$('fE').value,trade:tr,memo:$('fM').value.trim()})
+      .then(function(j){day=$('fD').value;apply(j);var x=S.items.filter(function(i){return i.id===j.newId;})[0];if(x)openView(x.id,true);else closeDw();})
+      .catch(function(er){$('fErr').textContent=er.message;b.disabled=false;b.textContent='예약하기';});
+  };
+}
+/* 고른 날 · 호이스트의 이미 잡힌 시간 보여 주기 */
+function freeTxt(){var d=$('fD').value,h=$('fH').value,a=S.items.filter(function(x){return x.date===d&&x.h===h;}).sort(function(p,q){return p.s<q.s?-1:1;});
+  var s=$('fS').value,e=$('fE').value,cl=a.filter(function(x){return x.s<e&&s<x.e;})[0];
+  $('fFree').innerHTML=(a.length?'<b>'+esc(h)+' '+dTxt(d)+' 이미 잡힌 시간</b><br>'+a.map(function(x){return esc(x.s+'~'+x.e+' '+x.trade+' ('+x.by+')');}).join('<br>'):'<b>'+esc(h)+' '+dTxt(d)+'</b> 은 아직 예약이 없어요.')+
+    (cl?'<br><span style="color:var(--red);font-weight:700">고른 시간이 '+esc(cl.s+'~'+cl.e+' '+cl.trade)+' 예약과 겹쳐요.</span>':'');}
+function openView(id,justMade){
+  var x=S.items.filter(function(i){return i.id===id;})[0];if(!x)return;
+  var can=mine(x)||(S.me&&S.me.role==='최고관리자');
+  openDw(x.h+' · '+x.trade,justMade?'예약했어요. 아래 글을 단톡방에 올려 알려 주세요.':dTxt(x.date)+' 예약',
+    '<dl class="kv"><dt>날짜</dt><dd>'+dTxt(x.date)+'</dd><dt>시간</dt><dd>'+esc(x.s)+' ~ '+esc(x.e)+'</dd><dt>호이스트</dt><dd>'+esc(x.h)+'</dd><dt>공종</dt><dd>'+esc(x.trade)+'</dd><dt>내용</dt><dd>'+esc(x.memo||'-')+'</dd><dt>예약한 사람</dt><dd>'+esc(x.by)+'</dd><dt>예약한 때</dt><dd>'+esc(x.at)+'</dd></dl>'+
+    '<div class="actions"><button class="btn primary" type="button" id="vShare" style="flex:1">카톡으로 알리기 (글 복사)</button>'+(can?'<button class="btn danger" type="button" id="vCancel">예약 취소</button>':'')+'</div>'+
+    '<div class="share" id="vTxt">'+esc(shareTxt(x))+'</div><div class="uerr" id="vErr"></div>');
+  $('vShare').onclick=function(){var t=shareTxt(x),b=this;
+    if(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({text:t}).catch(function(){});return;}
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='복사했어요 · 단톡방에 붙여 넣어 주세요';})
+      .catch(function(){var r=document.createRange();r.selectNodeContents($('vTxt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='글을 길게 눌러 복사해 주세요';});};
+  if(can)$('vCancel').onclick=function(){if(!confirm('이 예약을 취소할까요?'))return;cancel(x.id).then(closeDw).catch(function(er){$('vErr').textContent=er.message;});};
+}
+function cancel(id){return post({action:'hoistCancel',id:id}).then(apply);}
+
+/* ---------- 누르기 ---------- */
+$('addBtn').onclick=function(){openAdd();};
+$('tl').addEventListener('click',function(e){
+  var b=e.target.closest('.bar');if(b){openView(b.dataset.id);return;}
+  var tr=e.target.closest('.tl-track[data-h]');if(!tr)return;
+  var r=tr.getBoundingClientRect(),m=H0*60+(e.clientX-r.left)/r.width*(H1-H0)*60;m=Math.max(H0*60,Math.min(H1*60-30,Math.floor(m/30)*30));
+  openAdd(tr.dataset.h,String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
+});
+$('hl').addEventListener('click',function(e){var s=e.target.closest('.slot');if(s){openView(s.dataset.id);return;}var a=e.target.closest('[data-add]');if(a)openAdd(a.dataset.add);});
+$('lBody').addEventListener('click',function(e){var b=e.target.closest('[data-cancel]');if(!b)return;if(!confirm('이 예약을 취소할까요?'))return;b.disabled=true;cancel(b.dataset.cancel).catch(function(er){alert(er.message);b.disabled=false;});});
+$('dPick').onchange=function(){if(this.value){day=this.value;paint();}};
+$('dPrev').onclick=function(){day=addD(day,-1);paint();};
+$('dNext').onclick=function(){day=addD(day,1);paint();};
+$('dToday').onclick=function(){day=todayL();paint();};
+$('nav').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;
+  document.querySelectorAll('#nav [data-p]').forEach(function(x){x.classList.toggle('on',x===b);});
+  document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.p);});window.scrollTo(0,0);});
+$('hSave').onclick=function(){var b=this;b.disabled=true;$('hErr').textContent='';
+  post({action:'hoistSet',hoists:$('hSet').value.split(/\n/).map(function(s){return s.trim();}).filter(String)}).then(function(j){apply(j);$('hErr').textContent='저장했어요.';})
+    .catch(function(er){$('hErr').textContent=er.message;b.disabled=false;});};
+
+/* ---------- 시작: 건축 앱 공통 로그인 ---------- */
+BuildLogin.start({app:'호이스트 양중예약',onEnter:function(me){
+  S.me=me;$('me').innerHTML='<button class="btn sm" type="button" id="outBtn">'+esc(me.name)+' · 로그아웃</button>';$('outBtn').onclick=function(){BuildLogin.logout();};
+  load().catch(function(er){document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="rwarn">'+esc(er.message)+'</div>');});
+  setInterval(function(){if(document.visibilityState==='visible'&&!document.body.classList.contains('open'))load().catch(function(){});},60000);
+  setInterval(function(){if(day===todayL())paint();},60000*5);
+}});
+</script>
+
+<!-- 화면 뒤 표시 (다른 프로그램과 같음) -->
+<div id="wm-x" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-repeat:repeat;background-image:url(&quot;data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22340%22%20height%3D%22210%22%3E%3Ctext%20x%3D%22170%22%20y%3D%22110%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate(-22%20170%20105)%22%20font-family%3D%22Malgun%20Gothic%2Csans-serif%22%20font-size%3D%2215%22%20fill%3D%22rgba(17%2C20%2C24%2C0.08)%22%3E%EC%95%88%EC%96%91%EC%97%AD%20%EC%84%BC%ED%8A%B8%EB%9F%B4%20%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC%20%EC%88%98%EC%9E%90%EC%9D%B8%3C%2Ftext%3E%3C%2Fsvg%3E&quot;)"></div>
+</body>
+</html>
