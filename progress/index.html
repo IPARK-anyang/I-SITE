@@ -544,7 +544,7 @@ const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(-90,180,110)
 sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-140,right:140,top:140,bottom:-140,near:10,far:500});sun.shadow.bias=-0.0004;sun.shadow.radius=4;scene.add(sun);
 /* 대지 */
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.ShadowMaterial({opacity:.12}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const site=new THREE.Mesh(new THREE.BoxGeometry((1030-10)*PX,0.5,(770-95)*PX),new THREE.MeshStandardMaterial({color:0xE6E9E4,roughness:1,transparent:true}));
+const site=new THREE.Mesh(new THREE.BoxGeometry((1030-10)*PX,0.5,(770-95)*PX),new THREE.MeshStandardMaterial({color:0xE2E8F0,roughness:1,transparent:true}));
 site.position.set(((10+1030)/2-CX)*PX,-0.25,((95+770)/2-CY)*PX);site.receiveShadow=true;scene.add(site);
 
 /* 세대 · 층 상자: 하나의 InstancedMesh (빠르고 휴대폰에서도 부드럽게) */
