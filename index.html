@@ -127,7 +127,24 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 }
 @media (min-width:1101px){.card .tx{display:contents}}
 </style>
-<style id="hm-early">#v-home .hello>.date,#v-home .hello>h1,#v-home .hello>p,#secs,#v-home .home-foot{display:none!important}#v-home .home{max-width:none;padding:0}</style></head>
+<style id="hm-early">#v-home .hello>.date,#v-home .hello>h1,#v-home .hello>p,#secs,#v-home .home-foot{display:none!important}#v-home .home{max-width:none;padding:0}</style><style id="navpv">
+#navBar{position:fixed;left:calc(50% + var(--side)/2);bottom:20px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.16);white-space:nowrap}#navBar b{font-size:13px;padding:0 10px 0 12px;color:#334155}#navBar button{height:44px;padding:0 16px;border-radius:999px;background:#F1F5F9;font-size:13.5px;font-weight:600;color:#334155}#navBar button.on{background:#0F766E;color:#fff}
+#subTabs,#subCol{display:none}
+@media (min-width:821px){
+html.nv1 .sub,html.nv3 .sub{display:none!important}
+html.nv1.hasSub #subTabs{display:flex;align-self:stretch;align-items:stretch;gap:4px;margin-left:-6px}
+#subTabs button{display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:2px solid transparent;font-size:14px;font-weight:600;color:#475569;white-space:nowrap}
+#subTabs button:hover{color:#0F172A}#subTabs button.on{color:#0F766E;border-bottom-color:#0F766E;font-weight:700}
+#subTabs small{display:none}#subTabs .n{font-size:12px;color:#A0A7B2}
+html.nv2 .sub.on{position:fixed;left:calc(var(--side) + 8px);width:210px;margin:0;padding:8px;border:1px solid #E5E7EB;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.10);z-index:30}
+html.nv2 .sub button.on{background:#F0FDFA;color:#0F766E}
+html.nv3.hasSub #subCol{display:flex;flex-direction:column;gap:2px;position:fixed;top:0;bottom:0;left:var(--side);width:168px;padding:64px 10px 12px;background:#F8FAFC;border-right:1px solid #E5E7EB;z-index:9}
+html.nv3.hasSub .main{margin-left:calc(var(--side) + 168px)}
+#subCol button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 12px;border-radius:8px;font-size:13.5px;font-weight:600;color:#5B6472;text-align:left}
+#subCol button:hover{background:#EEF2F6}#subCol button.on{background:#F0FDFA;color:#0F766E;font-weight:700}
+#subCol small{display:block;font-size:11.5px;color:#A0A7B2}#subCol .n{font-size:12px;color:#A0A7B2}
+}
+</style></head>
 <body>
 
 <aside class="side">
@@ -353,8 +370,29 @@ function subRender(app){
     /* 이미 그 프로그램이면 한 번 더 누를 때 소항목을 접고 펴요, 다른 데서 오면 펼쳐요 */
     if((location.hash||'#home').slice(1)===app) FOLD[app]=!FOLD[app]; else FOLD[app]=false;
     subRender(app);});}
+  subExtra();
 }
 var FOLD={};
+/* 왼쪽 메뉴 시안 (?nav=1~3): 1 본문탭 · 2 우측팝업 · 3 2단메뉴 */
+var NM=(/[?&]nav=([0-3])/.exec(location.search)||[])[1]||'';
+function navMode(n){NM=String(n);for(var i=1;i<4;i++)document.documentElement.classList.toggle('nv'+i,NM==i);
+  [].forEach.call(document.querySelectorAll('#navBar button'),function(b){b.className=b.dataset.n==NM?'on':'';});
+  [].forEach.call(document.querySelectorAll('.sub'),function(b){b.style.top='';});subExtra();}
+function subExtra(){
+  var app=(location.hash||'#home').slice(1), s=SUB[app], box=document.getElementById('sub-'+app);
+  var bar=document.querySelector('.app-bar'), tabs=document.getElementById('subTabs'), col=document.getElementById('subCol');
+  if(!tabs&&bar){tabs=document.createElement('div');tabs.id='subTabs';bar.insertBefore(tabs,bar.querySelector('.sp'));}
+  if(!col){col=document.createElement('div');col.id='subCol';document.body.appendChild(col);}
+  if(tabs)tabs.innerHTML='';col.innerHTML='';
+  var has=!!(box&&s&&s.items&&s.items.length); document.documentElement.classList.toggle('hasSub',has); if(!has) return;
+  [].forEach.call(box.querySelectorAll('button'),function(b){[tabs,col].forEach(function(p){if(!p)return;var c=b.cloneNode(true);c.onclick=b.onclick;p.appendChild(c);});});
+  if(NM==='2'){var a=document.querySelector('#nav a[data-id="'+app+'"]');if(a){var r=a.getBoundingClientRect();box.style.top=Math.max(8,Math.min(r.top,innerHeight-box.offsetHeight-8))+'px';}}
+}
+window.addEventListener('hashchange',function(){setTimeout(subExtra,0);});
+(function(){var n=document.getElementById('nav');if(n)n.addEventListener('scroll',function(){if(NM==='2')subExtra();},{passive:true});})();
+if(NM!==''){document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='navBar';
+  b.innerHTML='<b>왼쪽 메뉴 시안</b>'+['지금','본문탭','우측팝업','2단메뉴'].map(function(x,i){return '<button data-n="'+i+'">'+(i?i+' ':'')+x+'</button>';}).join('');
+  document.body.appendChild(b);b.onclick=function(e){var x=e.target.closest('button');if(x)navMode(x.dataset.n);};navMode(NM);});}
 /* 왼쪽 메뉴 위치 고정: 직접 스크롤(휠·터치·키·스크롤바 끌기)할 때만 움직이고, 메뉴를 누르거나 화면이 바뀌어도 그 자리 그대로 */
 (function(){var n=document.getElementById('nav'); if(!n) return; var y=n.scrollTop, until=0, drag=false;
   function me(){until=Date.now()+900;}
