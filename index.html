@@ -347,6 +347,14 @@ function subRender(app){
     subRender(app);});}
 }
 var FOLD={};
+/* 왼쪽 메뉴 위치 고정: 직접 스크롤(휠·터치·키·스크롤바 끌기)할 때만 움직이고, 메뉴를 누르거나 화면이 바뀌어도 그 자리 그대로 */
+(function(){var n=document.getElementById('nav'); if(!n) return; var y=n.scrollTop, until=0, drag=false;
+  function me(){until=Date.now()+900;}
+  ['wheel','touchstart','touchmove','keydown'].forEach(function(t){n.addEventListener(t,me,{passive:true});});
+  n.addEventListener('pointerdown',function(e){if(e.offsetX>n.clientWidth) drag=true;});
+  window.addEventListener('pointerup',function(){drag=false;});
+  n.addEventListener('scroll',function(){ if(drag||Date.now()<until) y=n.scrollTop; else if(n.scrollTop!==y) n.scrollTop=y; });
+})();
 function subGo(app,v){
   if(location.hash!=='#'+app) location.hash='#'+app;
   var s=SUB[app]; if(!s){PEND[app]=v;return;}
