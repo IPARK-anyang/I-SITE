@@ -540,7 +540,7 @@ if(SOLO&&APPS[SOLO]){
 @keyframes hmp{0%{opacity:1;box-shadow:0 0 0 0 currentColor}100%{opacity:0;box-shadow:0 0 0 10px currentColor}}
 @media (prefers-reduced-motion:reduce){.hm-mk,.hm-mk::after{animation:none}}
 .hm-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--sb);white-space:nowrap;z-index:2}
-.hm-note[hidden]{display:none}
+.hm-note .hm-btn[hidden]{display:none}.hm-note.ld{width:auto!important;height:44px;padding:0 26px!important;border-radius:999px!important;overflow:hidden;white-space:nowrap!important;justify-content:center!important}.hm-note.ld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#CCFBF1}.hm-note.ld::before{content:"";position:absolute;bottom:0;left:0;width:40%;height:3px;border-radius:3px;background:#0F766E;z-index:1;animation:hmld 1.4s ease-in-out infinite alternate}@keyframes hmld{from{left:0}to{left:60%}}.hm-note[hidden]{display:none}
 .hm-note .hm-btn{height:34px;padding:0 14px;border-radius:999px;background:var(--tx);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center}
 .hm-modal{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.35);display:grid;place-items:center;padding:16px}
 .hm-modal[hidden]{display:none}
@@ -705,7 +705,7 @@ function loop(){requestAnimationFrame(loop);if(!homeOn())return;zf+=(zg-zf)*.2;
 loop();
 /* ---------- 자료 ---------- */
 const tok=()=>{try{return localStorage.getItem('build.token')||''}catch(_){return ''}};
-function note(t,b,href){const n=$('hmNote');if(!t){n.hidden=true;size();return}$('hmNoteT').textContent=t;const a=$('hmNoteB');a.hidden=!b;if(b){a.textContent=b;a.href=href||'#progress';a.onclick=href?null:(e=>{e.preventDefault();load()})}n.hidden=false;size()}
+function note(t,b,href){const n=$('hmNote');n.classList.toggle('ld',t==='불러오는 중'&&!b);if(!t){n.hidden=true;size();return}$('hmNoteT').textContent=t;const a=$('hmNoteB');a.hidden=!b;if(b){a.textContent=b;a.href=href||'#progress';a.onclick=href?null:(e=>{e.preventDefault();load()})}n.hidden=false;size()}
 const ymd=x=>{const p=String(x).split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
 function days(a,b){return Math.round((ymd(b)-ymd(a))/864e5)}
 function parseLoc(s){const t=String(s||'').replace(/\s/g,''),m=t.match(/^(\d{3})동(?:(B)?(\d+)F|(PH|RF|옥탑))?/i);
