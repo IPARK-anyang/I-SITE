@@ -311,8 +311,8 @@ window.addEventListener('message',function(e){
   var d=e.data; if(!d||typeof d!=='object'||!d.isite) return;
   if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin)&&e.origin!==location.origin) return;
   if(d.isite==='need'){ var t=tokGet(); try{e.source.postMessage({isite:'token',token:t,out:!t&&wasOut()},e.origin);}catch(x){} return; }
-  if(d.isite==='login'&&typeof d.token==='string'&&/^[\w-]+\.[\w-]+$/.test(d.token)){ if(d.token!==tokGet()){tokSet(d.token);reloadOthers(e.source);} return; }
-  if(d.isite==='logout'){ admSet(false,0); if(tokGet()||!wasOut()){tokSet('');reloadOthers(e.source);} }
+  if(d.isite==='login'&&typeof d.token==='string'&&/^[\w-]+\.[\w-]+$/.test(d.token)){ delete SUB.health; if(d.token!==tokGet()){tokSet(d.token);reloadOthers(e.source);} return; }
+  if(d.isite==='logout'){ admSet(false,0); delete SUB.health; if(tokGet()||!wasOut()){tokSet('');reloadOthers(e.source);} }
   if(d.isite==='menu'&&d.app==='health'&&Array.isArray(d.items)){
     var f=frames.health; if(!f||!f.contentWindow) return;
     SUB.health={src:e.source,origin:e.origin,items:d.items.slice(0,20),cur:String(d.cur||'')};
@@ -359,6 +359,12 @@ function admShow(){
   var n=+v||0; b.hidden=!n; b.textContent='승인 대기 '+n+'명';
 }
 document.getElementById('adm').onclick=function(e){e.preventDefault();subGo('health','settings');};
+/* 앱이 먼저 못 알려 올 때를 대비해 허브가 묻기 (Apps Script는 프레임이 여러 겹이라 안쪽까지 다 보냄) */
+function askDeep(w,msg,n){ try{w.postMessage(msg,'*');}catch(e){} if(n>0){ try{ for(var i=0;i<w.frames.length;i++) askDeep(w.frames[i],msg,n-1); }catch(e){} } }
+setInterval(function(){
+  var f=frames.health; if(!f||!f.contentWindow||SUB.health) return;
+  askDeep(f.contentWindow,{isite:'menuAsk',app:'health'},3);
+},2000);
 window.addEventListener('hashchange',function(){Object.keys(SUB).forEach(subRender);});
 window.matchMedia('(min-width:821px)').addEventListener('change',function(){Object.keys(SUB).forEach(menuOk);});
 admShow();
