@@ -340,10 +340,29 @@ tbody tr:nth-child(even) td{background:#F8FAFC}
 .pill{height:20px;padding:0 6px;border-radius:6px;font-size:11px}
 @media (max-width:640px){main{padding:12px 10px 40px}}
 </style>
+<style id="th4">
+/* 합친 안: 왼쪽 메뉴 컴팩트 + 본문 소프트 */
+main{padding-top:40px}
+.top{margin-bottom:28px}.top h1{font-size:22px;font-weight:800}
+.card,.box{background:#fff;border:0;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.card{padding:22px 22px 20px}.box{margin-bottom:24px}
+.box-h{border-bottom:0;padding:18px 22px 6px}
+.btn{border-radius:999px;font-size:14px;border:0;background:#F1F5F9;padding:9px 18px}.btn:hover{background:#E2E8F0}
+.btn.primary{box-shadow:0 4px 12px rgba(15,118,110,.2)}
+.card .num{font-weight:800}
+@media (min-width:641px){.nav button{border-radius:6px;padding:8px 12px}.nav button.on{background:#fff;box-shadow:inset 3px 0 0 #0F766E;border-radius:0 6px 6px 0}}
+.tl-row{border-bottom-color:rgba(15,23,42,.04)}
+.bar{border-radius:10px}
+th{background:#fff;color:#94A3B8;border-bottom:1px solid rgba(15,23,42,.04)}td{height:54px;border-bottom-color:rgba(15,23,42,.04)}
+.pill{height:24px;padding:0 10px;font-size:12px;font-weight:600;gap:6px}.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.dnav input{border-radius:999px;border:0;background:#F1F5F9;padding:6px 14px}
+.slot{border:0;background:#F8FAFC;border-radius:14px}
+.drawer{border-radius:20px 0 0 20px;border:0}
+</style>
 <script>
-(function(){var t=(new URLSearchParams(location.search).get('t'))||'1';['1','2','3'].forEach(function(k){if(k!==t){var s=document.getElementById('th'+k);s&&s.remove();}});
+(function(){var t=(new URLSearchParams(location.search).get('t'))||'4';['1','2','3','4'].forEach(function(k){if(k!==t){var s=document.getElementById('th'+k);s&&s.remove();}});
  document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.className='thsw';
-  [['1','정석'],['2','소프트'],['3','컴팩트']].forEach(function(x){var a=document.createElement('a');a.href='?t='+x[0];a.textContent=x[1];if(x[0]===t)a.className='on';d.appendChild(a)});document.body.appendChild(d)});})();
+  [['4','합친 안'],['1','정석'],['2','소프트'],['3','컴팩트']].forEach(function(x){var a=document.createElement('a');a.href='?t='+x[0];a.textContent=x[1];if(x[0]===t)a.className='on';d.appendChild(a)});document.body.appendChild(d)});})();
 </script>
 
 <script>
