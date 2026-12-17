@@ -331,7 +331,7 @@ main{overflow:auto;position:relative;display:flex;flex-direction:column}
 .sheet .grow{flex:1}
 .topbar{height:56px;display:flex;align-items:center;gap:12px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line)}.topbar img{height:16px;width:auto;display:block}.topbar .dv{width:1px;height:14px;background:var(--line-2)}.topbar .site{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.topbar .credit{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}.topbar .credit b{color:var(--text);font-weight:700}.app{height:calc(100vh - 56px)}@media (max-width:640px){.topbar{padding:0 14px}.topbar .site{display:none}}@media print{.topbar{display:none!important}}
 </style>
-<style>@media screen{html.embed .topbar{display:none!important}html.embed .app{height:100vh}}</style><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
+<style>@media screen{html.embed .topbar{display:none!important}html.embed .app{height:100vh}}</style><script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script><script>if(/[?&]view=ledger/.test(location.search))document.documentElement.classList.add('lv')</script><style>html.lv #ledger{display:flex}html.lv .app{visibility:hidden}</style>
 </head>
 <body>
 <div class="topbar"><img src="data:image/png;base64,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" alt="IPARK 현대산업개발"><span class="dv"></span><span class="site">안양역 센트럴 아이파크 수자인</span><span class="credit">문의 <b>정희선 M</b><small style="margin-left:8px;color:#A0A7B2;font-size:11.5px">© 2026 · 무단 복제·배포 금지</small></span></div>
@@ -438,7 +438,7 @@ main{overflow:auto;position:relative;display:flex;flex-direction:column}
     <div class="mgRec" id="mergeRec"></div>
     <div class="mergeList" id="mergeList"></div>
     <div class="mgJudge" id="mergeJudge"></div>
-    <button class="btn p block" id="mergeGo" disabled>시트를 2개 이상 고르세요</button>
+    <button class="btn p block" id="mergeGo" disabled>시트 2개 이상 선택</button>
     <div class="mergeWarn mgTx"><span>같은 공정에서 쓰는 물질끼리만 합치세요. 프로그램은 위험성만 비교하고, 공정은 모릅니다.</span><span>합치면 고른 시트들이 한&nbsp;장으로 바뀝니다.</span><span>잘못 합쳤다면 「되돌리기」를 누르세요.</span></div>
     </div>
   </div></section>
@@ -450,7 +450,7 @@ main{overflow:auto;position:relative;display:flex;flex-direction:column}
     <div class="grp"><button class="btn ghost" id="ai" style="display:none">AI로 문안 다듬기</button><button class="btn ghost" id="regen">원문으로 다시 작성</button><button class="btn ghost" id="rawBtn">인식된 원문</button></div>
 
     <div id="specNote" style="display:none"></div>
-    <div id="capNote" style="display:none">한 장에 다 들어가지 않아 항목별 앞부분만 넣었습니다. 「AI로 문안 다듬기」로 줄이거나 표에서 직접 정리하세요.</div>
+    <div id="capNote" style="display:none">한 장에 다 들어가지 않아 항목별 앞부분만 넣음 · 「AI로 문안 다듬기」 또는 표에서 직접 정리</div>
   </div>
   <div id="stageHost"></div>
   <div class="empty" id="empty">
@@ -3228,7 +3228,7 @@ function specNote(d,lbl){
     return `경고표지 규격 크기 — 용기 ${c.t}: 표지 ${c.a?c.a+'㎠ 이상':'표면적의 5% 이상'+(z.ok?` (${z.area.toFixed(1)}㎠)`:'')} → <b>가로 ${z.w} × 세로 ${z.h}mm (${(z.w*z.h/100).toFixed(1)}㎠)</b> · 그림문자 1개 ${pa.toFixed(1)}㎠ (기준 ${z.need.toFixed(1)}㎠ 이상, 마름모 면적 기준)${z.ok?'':' · <b style="color:#B42318">용기 표면적을 넣으면 그 크기로 맞춥니다</b>'}`}
   const S=lbl?WSPEC.lbl:WSPEC.a4;const pa=picArea(S.px,S.mmPerPx);
   const need=wsArea(ws).area;const okv=S.area>=need;
-  const volMsg=` · 용기 ${c.t} 기준 ${c.a?need+'㎠':'표면적의 5%'} 이상 → `+(okv?'<b>충족</b>':'<b style="color:#B42318">미달</b> (「규격 크기」로 출력하세요)');
+  const volMsg=` · 용기 ${c.t} 기준 ${c.a?need+'㎠':'표면적의 5%'} 이상 → `+(okv?'<b>충족</b>':'<b style="color:#B42318">미달</b> (「규격 크기」로 출력)');
   return `경고표지 규격 확인 — 표지 면적 ${S.area.toFixed(1)}㎠ · 그림문자 1개 ${pa.toFixed(1)}㎠ (기준 ${S.need.toFixed(1)}㎠ 이상, 마름모 면적 기준)${volMsg}`;
 }
 const GHS_CAP={GHS01:'폭발성',GHS02:'인화성',GHS03:'산화성',GHS04:'고압가스',GHS05:'부식성',GHS06:'급성독성',GHS07:'경고(유해)',GHS08:'건강유해성',GHS09:'수생환경유해성'};
@@ -3353,9 +3353,9 @@ function render(){
   if(!cur){host.innerHTML='';return}
   host.innerHTML=`<div class="stageWrap" id="wrap"></div>`;
   const sh=renderInto($('wrap'),cur,curOpts(cur));scale();
-  $('capNote').textContent=KIND==='warn'?[(['pPrev','pResp','pStore','pDisp'].reduce((a,k)=>a+toArr(cur[k]).length,0)>6?'예방조치 문구는 기재 기준에 따라 6개(예방·대응·저장·폐기 각 1개 이상)만 표시했습니다. 나머지는 하단의 MSDS 참조 문구로 갈음합니다.':'')+(sh.dataset.capped&&toArr(cur.pictos).length>4?' 공간이 부족해 그림문자는 4개만 표시했습니다.':''),sh.dataset.over?'유해·위험 문구는 줄일 수 없어 표지 안에 다 들어가지 않습니다. 용량 구간을 높이거나 비율을 바꿔 더 큰 표지로 출력하세요.':sh.dataset.small?'글자가 작게 출력됩니다. 더 큰 표지(용량 구간·비율 조정)를 권장합니다.':''].filter(Boolean).join(' '):'한 장에 다 들어가지 않아 항목별 앞부분만 넣었습니다. 「AI로 문안 다듬기」로 줄이거나 표에서 직접 정리하세요.';
+  $('capNote').textContent=KIND==='warn'?[(['pPrev','pResp','pStore','pDisp'].reduce((a,k)=>a+toArr(cur[k]).length,0)>6?'예방조치 문구는 기재 기준에 따라 6개(예방·대응·저장·폐기 각 1개 이상)만 표시했습니다. 나머지는 하단의 MSDS 참조 문구로 갈음합니다.':'')+(sh.dataset.capped&&toArr(cur.pictos).length>4?' 공간이 부족해 그림문자는 4개만 표시했습니다.':''),sh.dataset.over?'유해·위험 문구는 줄일 수 없어 표지 초과 · 용량 구간이나 비율을 높여 출력':sh.dataset.small?'글자가 작게 출력됩니다. 더 큰 표지(용량 구간·비율 조정)를 권장합니다.':''].filter(Boolean).join(' '):'한 장에 다 들어가지 않아 항목별 앞부분만 넣음 · 「AI로 문안 다듬기」 또는 표에서 직접 정리';
   /* 안내 문구는 표시하지 않음. 표지 안에 내용이 다 들어가지 않는 경우에만 알림 */
-  if(KIND==='warn')$('capNote').textContent=sh.dataset.over?'유해·위험 문구가 표지 안에 다 들어가지 않습니다. 용량 구간을 높이거나 비율을 바꿔 더 큰 표지로 출력하세요.':'';
+  if(KIND==='warn')$('capNote').textContent=sh.dataset.over?'유해·위험 문구가 표지 초과 · 용량 구간이나 비율을 높여 출력':'';
   $('capNote').style.display='none';
   $('specNote').style.display='none';
   sh.querySelectorAll('[data-f]').forEach(el=>{
@@ -3408,7 +3408,7 @@ function judgePair(a,b){
   if(why.length)return {lv:'no',why};
   const ha=hCodes(a),hb=hCodes(b),uni=new Set([...ha,...hb]),inter=[...ha].filter(x=>hb.has(x)).length;
   const sim=uni.size?inter/uni.size:1;
-  if(sim<0.6)return {lv:'warn',why:[`그림문자는 같지만 유해·위험 문구가 ${Math.round(sim*100)}%만 같아요 — 두 MSDS 2항을 비교해 보세요`]};
+  if(sim<0.6)return {lv:'warn',why:[`그림문자 같음 · 유해·위험 문구 ${Math.round(sim*100)}% 일치 — 두 MSDS 2항 비교`]};
   return {lv:'ok',why:[]};
 }
 function judgeGroup(list){
@@ -3419,7 +3419,7 @@ function judgeGroup(list){
 function judgeShow(){const el=$('mergeJudge');if(!el)return;const picked=sheets.filter(s=>mergePick.has(s.id));
   if(picked.length<2){el.className='mgJudge';el.innerHTML='';return}
   const r=judgeGroup(picked);el.className='mgJudge '+r.lv;
-  el.innerHTML=(r.lv==='ok'?'<b>합쳐도 돼요</b> — 그림문자·신호어·유해·위험 문구가 비슷해요':r.lv==='warn'?'<b>확인이 필요해요</b>':'<b>따로 두세요</b>')+(r.why.length?'<br>· '+r.why.map(esc).join('<br>· '):'')}
+  el.innerHTML=(r.lv==='ok'?'<b>합쳐도 됨</b> — 그림문자·신호어·유해·위험 문구가 비슷해요':r.lv==='warn'?'<b>확인이 필요해요</b>':'<b>따로 두기</b>')+(r.why.length?'<br>· '+r.why.map(esc).join('<br>· '):'')}
 /* 위험성이 비슷한 시트끼리 묶음 추천 */
 function renderMergeRec(){const el=$('mergeRec');if(!el)return;
   if(sheets.length<2){el.innerHTML='';return}
@@ -3427,10 +3427,10 @@ function renderMergeRec(){const el=$('mergeRec');if(!el)return;
   for(const s of sheets){const g=groups.find(g=>g.every(o=>judgePair(o,s).lv==='ok'));g?g.push(s):groups.push([s])}
   const multi=groups.filter(g=>g.length>1),solo=groups.filter(g=>g.length===1).map(g=>g[0]);
   el.innerHTML=multi.map((g,i)=>`<div class="rg"><b>합쳐도 되는 묶음 ${multi.length>1?i+1:''}</b>${g.map(s=>esc(s.productName||'(제품명 없음)')).join(' + ')}<br><button type="button" data-rec="${g.map(s=>s.id).join(',')}">이 묶음 고르기</button></div>`).join('')
-    +(solo.length?`<div class="rg solo"><b>따로 두는 게 좋아요</b>${solo.map(s=>{const near=sheets.filter(o=>o!==s).map(o=>judgePair(s,o));const w=(near.find(r=>r.lv!=='ok')||{why:['']}).why[0];return `· ${esc(s.productName||'(제품명 없음)')}${w?` — <span style="color:var(--muted)">${esc(w)}</span>`:''}`}).join('<br>')}</div>`:'');
+    +(solo.length?`<div class="rg solo"><b>따로 두기 권장</b>${solo.map(s=>{const near=sheets.filter(o=>o!==s).map(o=>judgePair(s,o));const w=(near.find(r=>r.lv!=='ok')||{why:['']}).why[0];return `· ${esc(s.productName||'(제품명 없음)')}${w?` — <span style="color:var(--muted)">${esc(w)}</span>`:''}`}).join('<br>')}</div>`:'');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(!b)return;mergePick=new Set(b.dataset.rec.split(','));renderList();$('mergeBox').classList.add('open');$('mergeToggle').setAttribute('aria-expanded',true)});
-function updMerge(){const b=$('mergeGo');if(!b)return;const n=mergePick.size;judgeShow();b.disabled=n<2;b.textContent=n>=2?`고른 시트 ${n}개를 한 장으로 합치기`:n===1?'1개 더 고르세요':'시트를 2개 이상 고르세요'}
+function updMerge(){const b=$('mergeGo');if(!b)return;const n=mergePick.size;judgeShow();b.disabled=n<2;b.textContent=n>=2?`고른 시트 ${n}개를 한 장으로 합치기`:n===1?'1개 더 선택':'시트 2개 이상 선택'}
 $('mergeList').addEventListener('change',e=>{const t=e.target;if(!t.dataset.m)return;t.checked?mergePick.add(t.dataset.m):mergePick.delete(t.dataset.m);t.closest('label').classList.toggle('on',t.checked);updMerge()});
 function mergeInto(base,o){
   const casOf=s=>(s.match(/\d{2,7}-\d{2}-\d/)||[s.replace(/\s*\(.*$/,'').trim()])[0];   // CAS 없는 성분(모래 등)은 이름으로 비교
@@ -3449,7 +3449,7 @@ function mergeInto(base,o){
 }
 $('mergeGo').onclick=()=>{
   const picked=sheets.filter(s=>mergePick.has(s.id));if(picked.length<2)return;
-  const jv=judgeGroup(picked);if(jv.lv==='no'&&!confirm('합치지 않는 게 좋아요.\n\n'+jv.why.join('\n')+'\n\n법(시행규칙 제168조 제3항)은 유해성·위험성이 비슷한 물질만 묶을 수 있게 하고 있어요. 그래도 합칠까요?'))return;
+  const jv=judgeGroup(picked);if(jv.lv==='no'&&!confirm('합치지 않는 것을 권장\n\n'+jv.why.join('\n')+'\n\n법(시행규칙 제168조 제3항)은 유해성·위험성이 비슷한 물질만 묶을 수 있게 하고 있어요. 그래도 합칠까요?'))return;
   lastRemoved=null;lastMerge={sheets:JSON.parse(JSON.stringify(sheets)),slots:[...slots],cur:cur&&cur.id};
   const base=picked[0];const bn=n=>(n||'').replace(/\s*\([^()]*\)\s*$/,'').trim();const diff=picked.slice(1).filter(o=>JSON.stringify(o.pictos)!==JSON.stringify(base.pictos)||o.signal!==base.signal||bn(o.productName)!==bn(base.productName)).map(o=>o.productName);
   for(const o of picked.slice(1)){mergeInto(base,o);const i=slots.indexOf(o.id);if(i>=0)slots[i]=''}
@@ -3625,9 +3625,9 @@ function vocabFixLine(x){const hp=/^\s*(?:[가-힣]{2,3}\s*:\s*)?(H|P)\d{3}/.tes
 async function ocrPagesLocal(getCanvas,n,name){
   const max=Math.min(n,12);let out='';ocrW=2480;/* 300dpi 상당으로 그려야 한글 인식이 정확함 */
   try{status(`${name}: 스캔본 글자 인식 준비 중… (처음 한 번은 인식 데이터를 받느라 조금 걸립니다)`);await tessGet()}
-  catch(e){status(`${name}: 글자 인식 도구를 불러오지 못했습니다(인터넷 연결 확인). 원문 텍스트를 「PDF 대신 원문 텍스트 붙여넣기」에 넣어 주세요.`,true);return null}
+  catch(e){status(`${name}: 글자 인식 도구 불러오기 실패 (인터넷 연결 확인) · 「PDF 대신 원문 텍스트 붙여넣기」 이용`,true);return null}
   for(let i=1;i<=max;i++){status(`${name}: 스캔본 글자 인식 중… ${i}/${max}쪽`);
-    try{const c=await getCanvas(i);const r=await tessWorker.recognize(c);out+='\n'+r.data.text+'\n'}catch(e){status(`${name}: 글자 인식 실패. 원문 텍스트를 붙여넣어 주세요.`,true);return null}
+    try{const c=await getCanvas(i);const r=await tessWorker.recognize(c);out+='\n'+r.data.text+'\n'}catch(e){status(`${name}: 글자 인식 실패 · 원문 텍스트 붙여넣기`,true);return null}
     if(/(^|\n)\s*(9|10)\s*[.．]\s*(물리|안정)/.test(fixOcr(out)))break}
   lastOcrLocal=true;return fixOcr(out)}
 async function ocrPages(getCanvas,n,name){
@@ -3660,7 +3660,7 @@ async function handleFiles(files){
   if(imgs.length>1){
     imgs.sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}));
     const txt=await ocrImages(imgs,`사진 ${imgs.length}장`);
-    if(txt!==null){const d=addFromText(txt,imgs[0].name);if(d){d.fileName='';d.ocr=true;store();render();status(`'${d.productName}' 생성 완료 — 스캔본 인식 결과이니 원본과 꼭 대조해 주세요.`,false)}}
+    if(txt!==null){const d=addFromText(txt,imgs[0].name);if(d){d.fileName='';d.ocr=true;store();render();status(`'${d.productName}' 생성 완료 — 스캔본 인식 결과 · 원본 대조 필수`,false)}}
     files=files.filter(f=>!imgs.includes(f));
   }
   for(const f of files){
@@ -3686,7 +3686,7 @@ async function handleFiles(files){
           else tx=g.map(i=>pts[i-1]).join('\n');
           const d=addFromText(tx,f.name);
           if(d&&(!scanned||lastOcrLocal)){try{const pics=await detectPictos(pdf,g.slice(0,3));if(pics.unmatched){/* 모양을 못 알아본 그림문자는 분류(구분)로 판정한 것으로 채움 */const extra=(d.pictos||[]).filter(x=>!pics.includes(x));pics.push(...extra.slice(0,pics.unmatched));pics.sort()}if(pics.length){d.pictosDerived=d.pictos;d.pictos=pics;store();render()}}catch(e){}}
-          if(d){d.fileName=f.name;if(scanned){d.ocr=true;status(`'${d.productName}' 생성 완료 — 스캔본 인식 결과이니 원본과 꼭 대조해 주세요.`)}store();render()}
+          if(d){d.fileName=f.name;if(scanned){d.ocr=true;status(`'${d.productName}' 생성 완료 — 스캔본 인식 결과 · 원본 대조 필수`)}store();render()}
         }
         continue;
       }
@@ -3694,7 +3694,7 @@ async function handleFiles(files){
       else txt=await f.text();
       const ocr=!/\.txt$/i.test(f.name)&&txt&&txt.startsWith('\n');
       const d=addFromText(txt,f.name);
-      if(d){d.fileName=f.name;if(ocr){d.ocr=true;status(`'${d.productName}' 생성 완료 — 스캔본 인식 결과이니 원본과 꼭 대조해 주세요.`)}store();render()}
+      if(d){d.fileName=f.name;if(ocr){d.ocr=true;status(`'${d.productName}' 생성 완료 — 스캔본 인식 결과 · 원본 대조 필수`)}store();render()}
     }catch(err){status(`${f.name}: ${err.message||err}`,true);return}
   }
 }
@@ -3704,7 +3704,7 @@ function addFromText(txt,name){
   if(!d.productName)d.productName=(name||'').replace(/\.(pdf|txt)$/i,'');
   const miss=[];if(!Object.keys(d.secs).filter(k=>d.secs[k]).length)miss.push('항목 구분');if(!d.health.length&&!d.physical.length)miss.push('유해·위험 문구');
   sheets.push(d);autoSlot(d.id);cur=d;store();render();
-  status(miss.length?`생성 완료 — 다만 ${miss.join(', ')}을(를) 찾지 못했습니다. 표를 직접 확인해 주세요.`:`'${d.productName}' 생성 완료. 내용을 확인하고 필요한 부분은 표에서 직접 수정하세요.`,!!miss.length);
+  status(miss.length?`생성 완료 — 다만 ${miss.join(', ')}을(를) 찾지 못했습니다. 표를 직접 확인해 주세요.`:`'${d.productName}' 생성 완료 · 내용 확인 후 표에서 직접 수정`,!!miss.length);
   return d;
 }
 
@@ -3721,7 +3721,7 @@ $('regen').onclick=()=>{
   const n=parseMSDS(raw);const keep={id:cur.id,process:cur.process||n.process,color:cur.color,qrUrl:cur.qrUrl,fileName:cur.fileName,ocr:cur.ocr,msdsMade:n.msdsMade||cur.msdsMade||'',msdsRev:n.msdsRev||cur.msdsRev||'',place:cur.place||'',ledgerNote:cur.ledgerNote||''};if(!n.company)n.company=cur.company;if(!n.phone)n.phone=cur.phone;
   const found=!!n.productName;if(!n.productName)n.productName=cur.productName;
   Object.assign(cur,n,keep);store();render();
-  status(found?`다시 작성했습니다 — 제품명: ${cur.productName} / 공급사: ${cur.company||'(못 찾음)'} / 연락처: ${cur.phone||'(못 찾음)'}`:'원문에서 제품명을 찾지 못해 기존 제품명을 유지했습니다. 「인식된 원문 보기」 화면을 캡처해 보내 주세요.',!found);
+  status(found?`다시 작성됨 — 제품명: ${cur.productName} / 공급사: ${cur.company||'(못 찾음)'} / 연락처: ${cur.phone||'(못 찾음)'}`:'원문에서 제품명을 찾지 못해 기존 제품명 유지 · 「인식된 원문 보기」 화면 캡처해 전달',!found);
 };
 
 const SEC_TITLE=['','화학제품과 회사에 관한 정보','유해성·위험성','구성성분의 명칭 및 함유량','응급조치 요령','폭발·화재 시 대처방법','누출 사고 시 대처방법','취급 및 저장방법','노출방지 및 개인보호구'];
@@ -3772,7 +3772,7 @@ async function exportPdf(list){
 const A3L={2:{o:'l',W:420,H:297,c:2,r:1},4:{o:'p',W:297,H:420,c:2,r:2},6:{o:'l',W:420,H:297,c:3,r:2}};
 const A3N=()=>{const n=+localStorage.getItem('msdsA3n');return A3L[n]?n:4};
 function a3Paint(){const n=A3N();document.querySelectorAll('#a3Sel button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));
-  const h=$('a3Help');if(h)h.textContent={2:'A4 원래 크기 그대로 2개 (A3 가로)',4:'한 칸이 A5 크기 — 글씨가 원래의 70%라 게시용으로 알맞아요 (A3 세로)',6:'한 칸이 A4의 절반 크기 — 글씨가 작아 가까이서 봐야 해요 (A3 가로)'}[n]+' · 「PDF 저장」은 지금 시트로 칸을 모두 채우고, 「전체 PDF」는 시트를 차례로 넣어요.'}
+  const h=$('a3Help');if(h)h.textContent={2:'A4 원래 크기 그대로 2개 (A3 가로)',4:'한 칸 A5 크기 · 글씨 70% · 게시용 (A3 세로)',6:'한 칸 A4 절반 크기 · 작은 글씨 (A3 가로)'}[n]+' · 「PDF 저장」은 지금 시트로 칸을 모두 채우고, 「전체 PDF」는 시트를 차례로 넣어요.'}
 document.addEventListener('click',e=>{const b=e.target.closest('#a3Sel button');if(!b)return;localStorage.setItem('msdsA3n',b.dataset.n);a3Paint()});
 async function exportA3(list){
   const n=A3N(),L=A3L[n],M=6,G=4,cw=(L.W-2*M-(L.c-1)*G)/L.c,ch=(L.H-2*M-(L.r-1)*G)/L.r;
@@ -3792,7 +3792,7 @@ async function exportSize(list){
   const PAGES=[['a4','p',210,297],['a4','l',297,210],['a3','p',297,420],['a3','l',420,297]];
   let pdf=null,pg=null,x=M,y=M,rowH=0;
   const newPage=f=>{if(!pdf)pdf=new jspdf.jsPDF({unit:'mm',format:f[0],orientation:f[1],compress:true});else pdf.addPage(f[0],f[1]);pg=f;x=M;y=M;rowH=0};
-  for(const it of items){const {w,h}=it.z;const f=PAGES.find(p=>w<=p[2]-2*M&&h<=p[3]-2*M);if(!f)throw new Error(`표지(${w}×${h}mm)가 A3보다 커서 출력할 수 없습니다. 비율을 바꿔 보세요.`);
+  for(const it of items){const {w,h}=it.z;const f=PAGES.find(p=>w<=p[2]-2*M&&h<=p[3]-2*M);if(!f)throw new Error(`표지(${w}×${h}mm)가 A3보다 커서 출력 불가 · 비율 조정`);
     if(!pg||pg!==f){newPage(f)}else{if(x+w>pg[2]-M){x=M;y+=rowH+G;rowH=0}if(y+h>pg[3]-M)newPage(f)}
     pdf.addImage(it.img,'JPEG',x,y,w,h);if(cut){pdf.setDrawColor(170);pdf.setLineWidth(0.15);pdf.rect(x,y,w,h)}
     x+=w+G;rowH=Math.max(rowH,h)}
@@ -3846,8 +3846,8 @@ ${src}`;
     for(const k of ['health','physical','env','handling','storage','fire','spill']){const a=A(v[k]);if(a&&(a.length||k==='env'||k==='physical'))cur[k]=a}
     if(v.firstAid)for(const k of ['eye','skin','inhal','ingest']){const a=A(v.firstAid[k]);if(a&&a.length)cur.firstAid[k]=a}
     if(v.ppe)for(const k of Object.keys(PPE_DEF)){const t=(v.ppe[k]||'').trim();if(t){cur.ppe[k].on=true;cur.ppe[k].text=t}}
-    store();render();status('AI 정리 완료. 원문과 다른 내용이 없는지 한 번 확인해 주세요.');
-  }catch(e){status(e&&e.code==='not_granted'?'AI 사용 권한이 허용되지 않았습니다.':e&&e.code==='rate_limited'?'요청이 많습니다. 잠시 후 다시 시도해 주세요.':'AI 정리 실패: '+(e.message||e),true)}
+    store();render();status('AI 정리 완료 · 원문 대조 확인');
+  }catch(e){status(e&&e.code==='not_granted'?'AI 사용 권한이 허용되지 않았습니다.':e&&e.code==='rate_limited'?'요청이 많음 · 잠시 후 다시 시도':'AI 정리 실패: '+(e.message||e),true)}
   btn.disabled=false;btn.textContent=old;
 };
 
@@ -3868,8 +3868,8 @@ load();if(BUILD.lock)$('mode').value=BUILD.lock;cur=sheets[0]||null;render();
     if(DB&&uid){COL=DB.collection('data/users/'+uid);syncNote('계정 저장소 불러오는 중…');
       const to=setTimeout(()=>syncNote('계정 저장소 응답 지연 — 이 브라우저에 임시 보관 중',true),10000);
       await cloudLoad();clearTimeout(to);}
-    else syncNote(BUILD.standalone||!window.claude?'이 컴퓨터의 브라우저에 저장됩니다(다른 PC와는 공유되지 않음)':'계정 저장을 쓸 수 없는 화면 — 이 브라우저에만 보관됩니다',!(BUILD.standalone||!window.claude));
-  }catch(e){COL=null;syncNote('계정 저장 연결 실패 — 이 브라우저에만 보관됩니다',true)}
+    else syncNote(BUILD.standalone||!window.claude?'이 컴퓨터의 브라우저에 저장됩니다(다른 PC와는 공유되지 않음)':'계정 저장 불가 — 이 브라우저에만 보관',!(BUILD.standalone||!window.claude));
+  }catch(e){COL=null;syncNote('계정 저장 연결 실패 — 이 브라우저에만 보관',true)}
 
 })();
 </script>
@@ -3934,11 +3934,11 @@ table.lg .dt small{color:var(--muted);margin-right:3px}
     </div>
   </div>
   <div class="lg-body">
-    <div class="lg-drop" id="lgDrop"><b>MSDS 원문 PDF를 끌어다 놓거나 눌러서 선택</b><br>넣는 즉시 제품명·공급사·성분(CAS·함유량)·그림문자·신호어를 읽어 대장에 한 줄씩 추가합니다</div>
+    <div class="lg-drop" id="lgDrop"><b>MSDS 원문 PDF 끌어다 놓기 또는 선택</b><br>넣는 즉시 제품명·공급사·성분(CAS·함유량)·그림문자·신호어를 읽어 대장에 한 줄씩 추가합니다</div>
     <div class="lg-st" id="lgSt"></div>
     <div class="lg-sum" id="lgSum"></div>
     <div id="lgTable"></div>
-    <div class="lg-note">점선 칸(사용 공종, 작성·개정일, 비치 장소, 비고)은 눌러서 바로 고칠 수 있습니다.<br>「법적 관리 대상」은 자주 쓰는 물질 목록으로 찾은 참고 결과입니다. 최종 판단은 산업안전보건법 시행규칙 별표 21·22와 고시로 확인하세요.</div>
+    <div class="lg-note"><br>「법적 관리 대상」은 참고용 · 최종 판단은 산업안전보건법 시행규칙 별표 21·22 및 고시 확인</div>
   </div>
 </div>
 <script>
@@ -3984,7 +3984,7 @@ function renderLedger(){
   const nMS=legal.filter(l=>l.m.length||l.s.length).length;
   const nX=legal.filter(l=>l.x.length||l.cmr.length).length;
   $('lgSum').innerHTML=`<div><b>${sheets.length}</b><span>등록 물질</span></div><div class="${nDanger?'warn':''}"><b>${nDanger}</b><span>신호어 「위험」</span></div><div class="${nMS?'warn':''}"><b>${nMS}</b><span>측정 · 특검 대상 포함</span></div><div class="${nX?'warn':''}"><b>${nX}</b><span>특별관리 · CMR 포함</span></div>`;
-  if(!sheets.length){$('lgTable').innerHTML='<div class="lg-empty">아직 등록된 MSDS가 없습니다.<br>위 칸에 MSDS 원문 PDF를 넣어 주세요.</div>';return}
+  if(!sheets.length){$('lgTable').innerHTML='<div class="lg-empty">아직 등록된 MSDS가 없습니다.<br>위 칸에 MSDS 원문 PDF 넣기</div>';return}
   const ed=(d,k,ph,v,html)=>`<div class="ed" contenteditable="true" data-id="${d.id}" data-k="${k}" data-ph="${ph}">${html!=null?html:esc(v||'').replace(/\n/g,'<br>')}</div>`;
   let h='<table class="lg"><colgroup>'+LG_COLS.map(c=>`<col style="width:${c[1]}%">`).join('')+'</colgroup><thead><tr>'+LG_COLS.map(c=>`<th>${c[0]}</th>`).join('')+'</tr></thead><tbody>';
   sheets.forEach((d,i)=>{const c=compOf(d),lg=legalLines(legal[i]),Lb=LG_COLS.map(x=>x[0]);
@@ -4010,9 +4010,9 @@ $('lgTable').addEventListener('focusout',e=>{
   store();if(el.dataset.k==='process'&&cur&&cur.id===d.id)try{syncEditor()}catch(_){}
 });
 $('lgTable').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&e.target.classList.contains('ed')){e.preventDefault();e.target.blur()}});
-function openLedger(){$('ledger').classList.add('on');renderLedger()}
+function openLedger(){$('ledger').classList.add('on');renderLedger();document.documentElement.classList.remove('lv')}
 $('ledgerOpen').onclick=openLedger;
-$('lgClose').onclick=()=>{$('ledger').classList.remove('on');render()};
+$('lgClose').onclick=()=>{$('ledger').classList.remove('on');document.documentElement.classList.remove('lv');render()};
 {const dp=$('lgDrop');dp.onclick=()=>$('file').click();
  dp.ondragover=e=>{e.preventDefault();dp.classList.add('on')};dp.ondragleave=()=>dp.classList.remove('on');
  dp.ondrop=e=>{e.preventDefault();dp.classList.remove('on');handleFiles([...e.dataTransfer.files])};}
@@ -4032,7 +4032,7 @@ $('lgXlsx').onclick=async()=>{
     const rows=[['MSDS 관리대장'],[`현장명: ${$('site').value||''}`,'','',`작성자: ${$('author').value||''}`,'','',`작성일: ${today}`],[],
       ['번호','제품명','제조·공급사','사용 공종','주요 구성성분 (CAS · 함유량)','그림문자','신호어','법적 관리 대상 (참고)','MSDS 작성일','MSDS 개정일','비치 장소','비고']];
     sheets.forEach((d,i)=>{const lg=legalLines(legalOf(d));rows.push([i+1,d.productName||'',d.company||'',d.process||'',compOf(d).map(x=>x.n+(x.i?` (${x.i})`:'')).join('\n'),(d.pictos||[]).map(k=>GHS_NAME[k]).join(', '),d.signal||'',lg.map(x=>x[0]+': '+x[1]).join('\n')||'목록 내 해당 없음',d.msdsMade||'',d.msdsRev||'',d.place||lgKeep(),d.ledgerNote||''])});
-    rows.push([],['※ 법적 관리 대상은 참고용입니다. 최종 판단은 산업안전보건법 시행규칙 별표 21·22와 고시로 확인하세요.']);
+    rows.push([],['※ 법적 관리 대상은 참고용 · 최종 판단은 산업안전보건법 시행규칙 별표 21·22 및 고시 확인']);
     const ws=XLSX.utils.aoa_to_sheet(rows);
     ws['!cols']=[6,22,18,16,40,22,8,30,12,12,16,16].map(w=>({wch:w}));
     ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:11}}];
@@ -4057,7 +4057,7 @@ tr{page-break-inside:avoid}img{width:18px;height:18px;margin:0 1px}small{color:#
 .sg{font-weight:700;color:#B42318}.ft{font-size:9px;color:#555;margin-top:6px;text-align:center}
 </style></head><body><h1>MSDS 관리대장</h1><div class="meta"><span>현장명: ${esc($('site').value||'')}</span><span>작성자: ${esc($('author').value||'')}</span><span>작성일: ${today} · 총 ${sheets.length}종</span></div>
 <table><colgroup>${LG_COLS.map(c=>`<col style="width:${c[1]}%">`).join('')}</colgroup><thead><tr>${LG_COLS.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
-<div class="ft">※ 법적 관리 대상은 참고용입니다. 최종 판단은 산업안전보건법 시행규칙 별표 21·22와 고시로 확인하세요.</div></body></html>`;
+<div class="ft">※ 법적 관리 대상은 참고용 · 최종 판단은 산업안전보건법 시행규칙 별표 21·22 및 고시 확인</div></body></html>`;
   const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
   f.contentDocument.open();f.contentDocument.write(html);f.contentDocument.close();
   setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){status('인쇄 창을 열지 못했습니다: '+(e.message||e),true)}setTimeout(()=>f.remove(),60000)},400);
