@@ -344,6 +344,7 @@ tr.flash td{animation:flash 1.2s}
 <style>@media screen{html.embed .topbar>img,html.embed .topbar .divider,html.embed .topbar .site,html.embed .topbar .credit,html.embed .side .brand{display:none!important}html.embed .topbar .me{margin-left:auto}html.embed .topbar{height:48px}}@media screen and (min-width:981px){html.embed .side{top:48px;height:calc(100vh - 48px)}html.embed .app{min-height:calc(100vh - 48px)}}</style>
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');</script>
 <link rel="stylesheet" href="../common/isite-theme.css">
+<style>.umodal{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.3);display:flex;align-items:flex-start;justify-content:center;padding:80px 16px 16px;overflow:auto}.umodal[hidden]{display:none}.umbox{background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(15,23,42,.18);width:min(640px,100%);max-height:calc(100vh - 100px);overflow:auto}.umbox .box-h{display:flex;align-items:center;gap:10px}.umbox .box-h h2{flex:1;margin:0}.umbox .isf-body{padding:4px 22px 22px}#impBtn{border-radius:999px;margin-right:6px}</style>
 </head>
 <body>
 
@@ -352,7 +353,7 @@ tr.flash td{animation:flash 1.2s}
   <span class="divider"></span>
   <span class="site">안양역 센트럴 아이파크 수자인</span>
   <span class="credit">문의 <b>정희선 M</b></span>
-  <span class="me" id="me"><button class="btn sm" id="lockBtn" type="button">잠그기</button></span>
+  <span class="me" id="me"><button class="btn sm primary" id="impBtn" type="button" hidden>가져오기</button><button class="btn sm" id="lockBtn" type="button">잠그기</button></span>
 </div>
 
 <div class="app">
@@ -362,8 +363,6 @@ tr.flash td{animation:flash 1.2s}
       <button data-p="unit" class="on">세대별 <span class="cnt" id="cUnit"></span></button>
       <button data-p="type">타입별 <span class="cnt" id="cType"></span></button>
       <button data-p="dash">현황</button>
-      <hr>
-      <button data-p="upd">엑셀 올리기</button>
     </nav>
     <div class="foot" id="sideFoot">기준일 2026. 12. 8. (rev.1 12. 11.)<br>일반분양 옵션 브로셔 기준</div>
   </aside>
@@ -433,20 +432,7 @@ tr.flash td{animation:flash 1.2s}
       </div>
     </section>
 
-    <!-- 엑셀 올리기 -->
-    <section class="page" id="p-upd">
-      <div class="top"><div><h1>엑셀 올리기</h1><p>「옵션표 및 현황표」 엑셀 올리면 전체 화면에 바로 반영 · 최고관리자 전용</p></div></div>
-      <div class="grid">
-        <div class="box">
-          <div class="box-h"><h2>새 엑셀 올리기</h2><span class="meta" id="uStep"></span></div>
-          <div class="isf-body" id="uBody"></div>
-        </div>
-        <div class="box">
-          <div class="box-h"><h2>지금 보고 있는 데이터</h2></div>
-          <div class="isf-body" id="uNow"></div>
-        </div>
-      </div>
-    </section>
+    <div class="umodal" id="p-upd" hidden><div class="umbox"><div class="box-h"><h2>가져오기</h2><span class="meta" id="uStep"></span><button class="btn sm" type="button" id="uX">닫기</button></div><div class="isf-body" id="uBody"></div><div id="uNow" hidden></div></div></div>
   </main>
 </div>
 
@@ -478,7 +464,7 @@ function optPost(body){body=Object.assign({token:BuildLogin.token()},body);
   return fetch(OPT_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();})
     .then(function(j){if(j&&j.needLogin){BuildLogin.expired();throw new Error('다시 로그인');} return j;});}
 BuildLogin.start({app:'세대별 옵션 현황', onEnter:function(me){
-  OPT.me=me; document.getElementById('lockBtn').textContent=me.name+' · 로그아웃';
+  OPT.me=me; document.getElementById('lockBtn').textContent=me.name+' · 로그아웃'; if(me.role==='최고관리자') document.getElementById('impBtn').hidden=false;
   document.getElementById('lockBtn').onclick=function(){BuildLogin.logout();};
   optPost({action:'data'}).then(function(j){
     if(!j.ok) throw new Error(j.error||'불러오기 실패');
@@ -924,6 +910,8 @@ function renderType(){
 var upRows=null, upFile='';
 function api(body){return optPost(body).then(function(j){if(!j.ok) throw new Error(j.error||'실패'); return j;});}
 function fmtMeta(m){return m?(m.at+' · '+m.by):'';}
+function openUpd(){ upRows=null; $('p-upd').hidden=false; renderUpd(); var fi=$('uFile'); if(fi) fi.click(); }
+document.getElementById('impBtn').onclick=openUpd; document.getElementById('uX').onclick=function(){ $('p-upd').hidden=true; };
 function renderUpdNow(){
   var gen=GEN.length, m=OPT.meta;
   $('uNow').innerHTML='<dl class="kv"><dt>엑셀</dt><dd>'+esc(m&&m.file||'아직 없음')+'</dd><dt>올린 때</dt><dd>'+esc(m?fmtMeta(m):'-')+'</dd><dt>세대</dt><dd>'+H.length+'세대 (일반 '+gen+')</dd><dt>옵션 계약</dt><dd>'+GEN.filter(function(h){return h.paid.length;}).length+'세대</dd></dl>';
@@ -975,7 +963,7 @@ if(OPT.meta) $('sideFoot').innerHTML='데이터 '+esc(OPT.meta.at)+' 갱신<br>�
 
 /* 시작 */
 renderDashF(); renderBars(); renderUnitCtl(); renderBld(); renderType();
-if(!H.length){ go('upd'); document.querySelector('#p-upd .top').insertAdjacentHTML('afterend','<div class="rwarn" style="margin-bottom:16px">세대 자료 없음 · 최고관리자가 「옵션표 및 현황표」 엑셀 올리기</div>'); }
+if(!H.length){ document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="rwarn" style="margin-bottom:16px">세대 자료 없음 · 최고관리자가 「옵션표 및 현황표」 엑셀 올리기</div>'); }
 window.__opt={go:go,H:H,GEN:GEN,rowFor:rowFor,COL:COL,openHH:openHH,closeAll:closeAll,stack:stack,readXlsx:readXlsx};
 }
 </script>
