@@ -339,8 +339,14 @@ function subRender(app){
     if(it.n){var n=document.createElement('span'); n.className='n'+(it.alert?' al':''); n.textContent=String(it.n); b.appendChild(n);}
     b.onclick=function(){subGo(app,String(it.v));}; box.appendChild(b);
   });
-  box.classList.toggle('on',(location.hash||'#home').slice(1)===app);
+  var open=(location.hash||'#home').slice(1)===app&&!FOLD[app];
+  box.classList.toggle('on',open); a.setAttribute('aria-expanded',open?'true':'false');
+  if(!a.dataset.fold){a.dataset.fold='1';a.addEventListener('click',function(){
+    /* 이미 그 프로그램이면 한 번 더 누를 때 소항목을 접고 펴요, 다른 데서 오면 펼쳐요 */
+    if((location.hash||'#home').slice(1)===app) FOLD[app]=!FOLD[app]; else FOLD[app]=false;
+    subRender(app);});}
 }
+var FOLD={};
 function subGo(app,v){
   if(location.hash!=='#'+app) location.hash='#'+app;
   var s=SUB[app]; if(!s){PEND[app]=v;return;}
