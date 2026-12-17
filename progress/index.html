@@ -178,7 +178,7 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 .wkm{pointer-events:auto;transition:opacity .15s}
 .wkm button{display:inline-flex;align-items:center;gap:5px;background:#EA580C;color:#fff;border-radius:999px;padding:4px 10px 4px 8px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(234,88,12,.35);cursor:pointer;line-height:1.2}
 .wkm button small{font-weight:700;opacity:.85;font-size:10.5px}
-.wkm.b button{background:#7C3AED;box-shadow:0 3px 10px rgba(124,58,237,.35)}
+.wkm.b button{background:#EA580C;box-shadow:0 3px 10px rgba(234,88,12,.35)}
 .wkm button i{width:7px;height:7px;border-radius:50%;background:#fff;flex:none}
 @keyframes wkBounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-8px)}60%{transform:translateY(-5px)}}
 .lbl.gone{display:none!important}
@@ -329,7 +329,7 @@ aside{background:#fff;border-left:1px solid rgba(15,23,42,.06)}
 <!-- 공종 관리 -->
 <div class="modal" id="mTrade"><div class="in">
   <h3>공종 관리</h3>
-  <p><b>그룹</b> 칸에 같은 이름(예: 습식, 내장)을 넣으면 한 그룹으로 묶여요. 같은 그룹 안에서는 <b>위에서 아래 순서가 선후공정</b>이에요 (▲▼로 순서 바꾸기). 앞 공정이 끝난 세대는 「다음 작업 가능」으로 표시되고, 「그룹별」 보기에서 세대마다 어디까지 했는지 보여요. 그룹을 비워 두면 그룹 없는 공종끼리 순서대로 이어져요. <b>모든 공종은 골조가 끝나야 체크할 수 있어요</b> (골조가 첫 선행공정). 「지하」를 켠 공종만 지하층에서 체크해요.</p>
+  <p><b>그룹</b> 칸에 같은 이름(예: 습식, 내장)을 넣으면 한 그룹으로 묶여요. 같은 그룹 안에서는 <b>위에서 아래 순서가 선후공정</b>이에요 (▲▼로 순서 바꾸기). 앞 공정이 끝난 세대는 「다음 작업 가능」으로 표시되고, 「그룹별」 보기에서 세대마다 어디까지 했는지 보여요. 그룹을 비워 두면 그룹 없는 공종끼리 순서대로 이어져요. <b>골조 완료 후 체크 가능</b> (골조가 첫 선행공정). 「지하」를 켠 공종만 지하층에서 체크해요.</p>
   <div class="thead"><span>공종</span><span>그룹 (선후공정 묶음)</span></div>
   <div id="tList"></div><datalist id="gList"></datalist>
   <button class="btn" id="tAdd" style="width:100%;margin-top:4px">＋ 공종 추가</button>
@@ -470,7 +470,7 @@ function colorOf(k,f){
 const pending={};let tradesDirty=false,asOfDirty=false,timer=null,busy=false,lastLoad=0;
 function sync(t,cls){if(!API)return;$('syncTx').textContent=t;$('syncPill').className='pill '+(cls||'')}
 const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-async function post(body){body=Object.assign({token:getTok()},body);const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(j&&j.needLogin){setTok('');showLogin('다시 로그인해 주세요.')}return j}
+async function post(body){body=Object.assign({token:getTok()},body);const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(j&&j.needLogin){setTok('');showLogin('다시 로그인')}return j}
 function queue(){saveLocal();if(!API)return;sync('저장 대기','busy');clearTimeout(timer);timer=setTimeout(push,600)}
 async function push(){
   if(busy){clearTimeout(timer);timer=setTimeout(push,500);return}
@@ -588,7 +588,7 @@ function paint3D(){
 const WK={on:true,data:null,locs:[],tab:'loc',hl:''};
 const wkGrp=new THREE.Group();scene.add(wkGrp);
 const wkMat=new THREE.MeshBasicMaterial({color:0xF97316,transparent:true,opacity:.5,depthWrite:false});
-const wkMatB=new THREE.MeshBasicMaterial({color:0x8B5CF6,transparent:true,opacity:.4,depthWrite:false,depthTest:false});
+const wkMatB=new THREE.MeshBasicMaterial({color:0xC2410C,transparent:true,opacity:.4,depthWrite:false,depthTest:false});
 function wkPulse(){const s=.5+.5*Math.sin(performance.now()/260);wkMat.opacity=.18+.5*s;wkMatB.opacity=.12+.4*s}
 const mq=matchMedia('(max-width:1000px)');
 const ppl=r=>r.n[0]+r.n[1]+r.n[2];
@@ -676,7 +676,7 @@ function paintWBody(){
   else if(WK.tab==='loc'){
     h=L.map(g=>`<div class="wg ${isHl(g)?'hl':''}"><button data-k="${esc(g.key)}">${esc(g.label)}<span>${g.rows.length}건</span><em>${g.n}명${g.id?' ›':''}</em></button>${g.rows.map(rowTx).join('')}</div>`).join('')
       +(none.length?`<div class="wg"><button>위치 없음<span>${none.length}건</span><em>${none.reduce((s,r)=>s+ppl(r),0)}명</em></button>${none.map(rowTx).join('')}</div>`:'')
-      +'<p class="wnote">위치를 누르면 3D에서 그곳으로 가요. 여러 곳에서 하는 작업은 곳마다 같은 인원이 보여요.</p>';
+      +'<p class="wnote"></p>';
   }else if(WK.tab==='org'){
     const by={};j.rows.forEach(r=>{const k=orgKey(r.org);const o=by[k]=by[k]||{nm:r.org,w:0,b:0,nw:0,s:0,att:null};o.w++;o.b+=r.n[0];o.nw+=r.n[1];o.s+=r.n[2]});
     const att=j.att?j.att.byOrg:{};
@@ -687,7 +687,7 @@ function paintWBody(){
     h=`<table class="wt"><thead><tr><th>회사</th><th>작업</th><th>계획</th>${j.att?'<th>출역</th>':''}</tr></thead><tbody>`
       +list.map(o=>{const p=o.b+o.nw+o.s;return `<tr class="${p?'':'off'}"><td>${esc(o.nm)}</td><td>${o.w?o.w+'건':'-'}</td><td>${p?p+'명':'-'}</td>${j.att?`<td class="${o.att==null&&p?'lack':''}">${o.att!=null?o.att+'명':p?'없음':'-'}</td>`:''}</tr>`}).join('')
       +`<tr class="sum"><td>합계</td><td>${T.w}건</td><td>${T.p}명</td>${j.att?`<td>${T.a}명</td>`:''}</tr></tbody></table>`
-      +`<p class="wnote">${j.att?'출역은 그날 출근 기록이 있는 사람 수예요. 작업계획이 없는 회사는 흐리게 보여요.':'이 날 출역 기록이 아직 없어요.'}</p>`;
+      +`<p class="wnote">${j.att?'출역: 당일 출근 기록 기준 · 작업계획 없는 회사는 흐리게 표시':'이 날 출역 기록이 아직 없어요.'}</p>`;
   }else{
     const list=wkDongs(L).sort((a,b)=>(a.id||'999').localeCompare(b.id||'999'));
     h=`<table class="wt"><thead><tr><th>동</th><th>작업 층</th><th>작업</th><th>계획</th></tr></thead><tbody>`
@@ -779,10 +779,10 @@ function paintDongs(){
 function paintGrid(){
   const d=DMAP[selDong];const t=state.trades.find(x=>x.id===selTrade);
   $('hint').innerHTML=mode==='trade'
-    ?(canEdit?`칸을 누르면 <b>${esc(t.nm)}</b> 완료가 체크돼요. 여러 칸은 <b>꾹 누른 채 끌어서</b> 칠해요 (휴대폰). 층 · 호 제목을 누르면 줄 전체가 바뀌어요.`:`<b>${esc(t.nm)}</b> 진행 상황이에요. 체크하려면 「편집 시작」을 눌러 주세요.`)
+    ?(canEdit?`칸을 누르면 <b>${esc(t.nm)}</b> 완료가 체크돼요. 여러 칸은 <b>꾹 누른 채 끌어서</b> 칠해요 (휴대폰). 층 · 호 제목을 누르면 줄 전체가 바뀌어요.`:`<b>${esc(t.nm)}</b> 진행 현황 · 체크는 「편집 시작」 후`)
     :mode==='group'
-    ?`<b>${esc(selGroup)}</b> 그룹에서 세대마다 마지막으로 끝난 공정이 보여요. 칸을 누르면 순서대로 체크할 수 있어요.`
-    :`세대 칸을 누르면 공종별로 체크할 수 있어요. 진할수록 많이 진행된 세대예요.`;
+    ?`<b>${esc(selGroup)}</b> 그룹별 세대마다 마지막 완료 공정 표시`
+    :`진할수록 많이 진행된 세대`;
   let h=`<table class="grid"><thead><tr><th class="fl"></th>${d.lines.map((u,i)=>`<th class="ln" data-ln="${i+1}">${i+1}호<small>${esc(u.t)}</small></th>`).join('')}</tr></thead><tbody>`;
   for(let f=d.top;f>=1;f--){h+=`<tr><th class="fl" data-f="${f}">${f}층</th>`;
     d.lines.forEach((u,i)=>{if(f>u.top){h+='<td class="na"></td>';return}if(!hasUnit(u,f)){h+='<td class="vd" title="세대 없음"></td>';return}const k=key(d.id,f,i+1);const c=colorOf(k,f);
@@ -816,7 +816,7 @@ function unitDefs(k){
 const phCache={};
 async function photoOf(id,i){const key=id+'|'+i;if(phCache[key])return phCache[key];
   const d=(state.defects||[]).find(x=>x.id===id);if(d&&d.photos)return phCache[key]=d.photos[i-1];
-  const j=await post({action:'photo',id,i});if(!j.ok)throw new Error(j.error||'사진을 못 불러왔어요');return phCache[key]=j.data}
+  const j=await post({action:'photo',id,i});if(!j.ok)throw new Error(j.error||'사진 불러오기 실패');return phCache[key]=j.data}
 function loadThumbs(){document.querySelectorAll('#unit .ph img:not([src])').forEach(im=>{const b=im.parentNode;photoOf(b.dataset.id,+b.dataset.i).then(s=>{im.src=s}).catch(()=>{im.alt='사진 없음'})})}
 function openUnit(k){
   selKey=k;if(!k){$('unit').classList.remove('on');return}
@@ -824,7 +824,7 @@ function openUnit(k){
   const title=+ln?`${id}동 ${lvName(fl)} ${ln}호`:`${id}동 ${lvName(fl)} 전체`;
   $('unit').innerHTML=`<div class="unit-h"><b>${title}</b><span>${+ln?esc(d.lines[ln-1].t):''}</span><span class="sp"></span><button class="x" id="uX" title="닫기">✕</button></div>
     ${unitChecks(k,fl,ts)}
-    <p class="hint" style="margin:10px 0 0">${canEdit?'공종을 누르면 오늘 날짜로 완료돼요. 날짜가 다르면 아래 날짜 칸에서 고쳐요.':'체크하려면 위쪽 「편집 시작」을 눌러 주세요.'}</p>`;
+    <p class="hint" style="margin:10px 0 0">${canEdit?'완료일 기본값: 오늘 (아래 날짜 칸에서 변경)':'체크는 위쪽 「편집 시작」 후'}</p>`;
   $('unit').classList.add('on');$('uX').onclick=()=>{selKey=null;openUnit(null);paintAll()};loadThumbs();
 }
 function paintAll(){const gs=groups();if(!gs.includes(selGroup))selGroup=gs[0]||'';if(mode==='group'&&!selGroup)mode='prog';$('mGroup').style.display=gs.length?'':'none';$('defN').textContent=(state.defects||[]).filter(defOpen).length;paintKpi();paintDock();paintDongs();paintGrid();paint3D();if(selKey)openUnit(selKey);if($('mDefList').classList.contains('on'))paintDefList()}
@@ -840,7 +840,7 @@ let dfPhotos=[],dfKey=null,dfBusy=false;
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{const s=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.72))};
-  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('사진을 읽을 수 없어요'))};im.src=u})}
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('사진 읽기 실패'))};im.src=u})}
 /* 불량 등록 창: 동 → 층 → 호 고르기 (지하는 층 전체 한 칸이라 호 없음) */
 function dfFill(f,ln){const d=DMAP[$('dfDong').value];if(!d)return;
   const fs=[];for(let x=d.top;x>=1;x--)fs.push(x);for(let x=-1;x>=-d.base;x--)fs.push(x);if(!fs.includes(f))f=1;
@@ -864,10 +864,10 @@ $('dfFile').onchange=async()=>{const fs=[...$('dfFile').files].slice(0,4);$('dfM
 $('dfDong').onchange=()=>dfFill(+$('dfFl').value,+$('dfLn').value);$('dfFl').onchange=()=>dfLines(+$('dfLn').value);
 $('dfCancel').onclick=()=>{$('mDef').classList.remove('on');paintDefList();$('mDefList').classList.add('on')};
 $('dfSave').onclick=async()=>{if(dfBusy)return;const tid=$('dfTrade').value,memo=$('dfMemo').value.trim();
-  if(!tid){$('dfMsg').textContent='공종을 골라 주세요.';return}if(!memo&&!dfPhotos.length){$('dfMsg').textContent='내용이나 사진을 넣어 주세요.';return}
+  if(!tid){$('dfMsg').textContent='공종 선택';return}if(!memo&&!dfPhotos.length){$('dfMsg').textContent='내용 또는 사진 입력';return}
   dfKey=dfSel();dfBusy=true;$('dfSave').disabled=true;$('dfMsg').textContent='등록 중…';
   try{
-    if(API){const j=await post({action:'defAdd',k:dfKey,tid,memo,photos:dfPhotos});if(!j.ok)throw new Error(j.error||'올리지 못했어요');applyRemote(j)}
+    if(API){const j=await post({action:'defAdd',k:dfKey,tid,memo,photos:dfPhotos});if(!j.ok)throw new Error(j.error||'올리기 실패');applyRemote(j)}
     else{const t=state.trades.find(x=>x.id===tid);(state.defects=state.defects||[]).push({id:'L'+Date.now(),k:dfKey,tid,tn:t.nm,memo,n:dfPhotos.length,photos:dfPhotos,at:today()+' '+new Date().toTimeString().slice(0,5),by:who,st:'재시공 필요'});saveLocal()}
     $('mDef').classList.remove('on');paintAll();paintDefList();$('mDefList').classList.add('on');
   }catch(e){$('dfMsg').textContent=e.message||String(e);$('dfSave').disabled=false}
@@ -876,14 +876,14 @@ async function defAct(id,act){
   if(!canEdit){askEdit();return}
   if(act==='del'&&!confirm('이 불량 기록과 사진을 지울까요? 되돌릴 수 없어요.'))return;
   if(API){sync('저장 중…','busy');const j=await post({action:'defSet',id,done:act==='done',del:act==='del'}).catch(e=>({ok:false,error:e.message}));
-    if(!j.ok){sync(j.error||'저장 실패','err');alert(j.error||'저장하지 못했어요');return}applyRemote(j);sync(`저장됨 · ${hm()}`,'ok');return}
+    if(!j.ok){sync(j.error||'저장 실패','err');alert(j.error||'저장 실패');return}applyRemote(j);sync(`저장됨 · ${hm()}`,'ok');return}
   const d=(state.defects||[]).find(x=>x.id===id);if(!d)return;
   if(act==='del')state.defects=state.defects.filter(x=>x!==d);else{d.st=act==='done'?'조치 완료':'재시공 필요';d.doneAt=act==='done'?today():'';d.doneBy=act==='done'?who:''}
   saveLocal();paintAll();paintDefList()}
 function paintDefList(){const all=$('dlAll').checked,ds=(state.defects||[]).filter(d=>all||defOpen(d)).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   $('dlList').innerHTML=ds.length?ds.map(d=>{const [id,f,ln]=d.k.split('|');return `<div class="dli" data-k="${esc(d.k)}"><b>${id}동 ${+ln?lvName(+f)+' '+ln+'호':lvName(+f)}</b><span>${esc(d.tn||'')} · ${esc(d.memo||'(사진)')}</span><small>${defOpen(d)?'<span class="dcount">재시공</span>':'조치 완료'} ${esc(String(d.at||'').slice(5,10))}</small>
       <span class="dla">${d.n?`<button class="btn ph" data-id="${esc(d.id)}" data-i="1">사진 ${d.n}</button>`:''}${canEdit?`<button class="btn" data-dact="${defOpen(d)?'done':'open'}" data-id="${esc(d.id)}">${defOpen(d)?'조치 완료':'다시 열기'}</button><button class="btn" data-dact="del" data-id="${esc(d.id)}" style="color:#B42318">삭제</button>`:''}</span></div>`}).join('')
-    :'<p class="hint">재시공이 필요한 곳이 없어요.</p>'}
+    :'<p class="hint">재시공 대상 없음</p>'}
 $('defBtn').onclick=()=>{paintDefList();$('mDefList').classList.add('on')};
 $('dlNew').onclick=()=>{$('mDefList').classList.remove('on');openDefForm(selKey)};
 $('dlAll').onchange=paintDefList;$('dlClose').onclick=()=>$('mDefList').classList.remove('on');
@@ -944,7 +944,7 @@ function paintGPrev(){const gs=[];draft.forEach(t=>{const g=grpOf(t);if(!gs.incl
   const fr=draft.find(t=>String(t.nm).trim()==='골조'||grpOf(t)==='골조');   /* 골조가 모든 그룹의 첫 선행공정 */
   $('gPrev').innerHTML=gs.map(g=>{const ls=draft.filter(t=>grpOf(t)===g),pre=fr&&!ls.includes(fr)?'<i style="color:var(--faint);font-style:normal">골조 → </i>':'';return `<div class="gl${g?'':' none'}"><b>${g?esc(g):'그룹 없음'}</b><span>${pre}${ls.map(t=>esc(t.nm.trim()||'(이름 없음)')).join(' → ')}</span></div>`}).join('')}
 const EX_GROUP={'골조':'골조','조적':'습식','미장':'습식','방수':'습식','타일':'습식','단열재':'내장','석고보드':'내장','석고':'내장'};
-$('tEx').onclick=()=>{let n=0;draft.forEach(t=>{const g=EX_GROUP[t.nm.replace(/\s/g,'')];if(g&&grpOf(t)!==g){t.g=g;n++}});paintTrades();$('tMsg').textContent=n?'골조 · 습식 · 내장으로 묶었어요. 순서를 확인하고 [저장]을 눌러 주세요.':'이미 예시대로 묶여 있어요.'};
+$('tEx').onclick=()=>{let n=0;draft.forEach(t=>{const g=EX_GROUP[t.nm.replace(/\s/g,'')];if(g&&grpOf(t)!==g){t.g=g;n++}});paintTrades();$('tMsg').textContent=n?'골조 · 습식 · 내장으로 묶음 · 순서 확인 후 [저장]':'이미 기본 그룹 적용됨'};
 $('tradeBtn').onclick=()=>{if(!canEdit){askEdit();return}draft=state.trades.map(t=>({...t}));$('tMsg').textContent='';paintTrades();$('mTrade').classList.add('on')};
 $('tList').addEventListener('input',e=>{const r=e.target.closest('.trow');if(!r)return;const t=draft[+r.dataset.i],k=e.target.dataset.k;if(k==='b')t.b=e.target.checked?1:0;else if(k)t[k]=e.target.value;if(k==='g'||k==='nm')paintGPrev()});
 $('tList').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.closest('.trow').dataset.i;
@@ -952,8 +952,8 @@ $('tList').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
 $('tAdd').onclick=()=>{let n=1;while(draft.some(t=>t.id==='t'+n)||state.trades.some(t=>t.id==='t'+n))n++;draft.push({id:'t'+n+'_'+Date.now().toString(36).slice(-3),nm:'새 공종',c:'#475569',b:0});paintTrades()};
 $('tReset').onclick=()=>{draft=DEF_TRADES.map(t=>({...t}));paintTrades()};
 $('tCancel').onclick=()=>$('mTrade').classList.remove('on');
-$('tSave').onclick=()=>{const names=draft.map(t=>t.nm.trim());if(names.some(n=>!n)){$('tMsg').textContent='공종 이름을 비워 둘 수 없어요.';return}
-  if(new Set(names).size!==names.length){$('tMsg').textContent='같은 이름의 공종이 있어요.';return}
+$('tSave').onclick=()=>{const names=draft.map(t=>t.nm.trim());if(names.some(n=>!n)){$('tMsg').textContent='공종 이름 입력';return}
+  if(new Set(names).size!==names.length){$('tMsg').textContent='같은 이름의 공종 있음';return}
   draft.forEach(t=>{t.nm=t.nm.trim();t.g=String(t.g||'').trim()});state.trades=draft;if(!state.trades.some(t=>t.id===selTrade))selTrade=state.trades[0].id;tradesDirty=true;queue();$('mTrade').classList.remove('on');paintAll()};
 
 /* ---------- 편집 (로그인한 사람은 이름·비밀번호를 또 묻지 않음) ----------
@@ -991,7 +991,7 @@ function drawLogin(){
   $('lgForm').onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));const btn=ev.target.querySelector('.ulg-go');btn.disabled=true;lgSay('');
     try{
       if(lgTab==='in'){const j=await post({action:'login',loginId:d.loginId,pw:d.pw});if(!j.ok)throw new Error(j.error);setTok(j.me.token);enter(j.me)}
-      else{if(d.pw!==d.pw2)throw new Error('비밀번호 확인이 달라요');const j=await post({action:'signup',name:d.name,org:d.org,loginId:d.loginId,pw:d.pw});if(!j.ok)throw new Error(j.error);lgTab='in';drawLogin();lgSay('신청했어요. 관리자가 승인하면 로그인할 수 있어요',true)}
+      else{if(d.pw!==d.pw2)throw new Error('비밀번호 확인이 달라요');const j=await post({action:'signup',name:d.name,org:d.org,loginId:d.loginId,pw:d.pw});if(!j.ok)throw new Error(j.error);lgTab='in';drawLogin();lgSay('신청 완료 · 관리자 승인 후 로그인 가능',true)}
     }catch(e){lgSay(e.message||String(e))}
     if(btn.isConnected)btn.disabled=false};
 }
@@ -1011,7 +1011,7 @@ $('outBtn').onclick=async()=>{try{await post({action:'logout'})}catch(_){}setTok
 if(API){
   $('syncPill').style.display='';$('editBtn').style.display='';
   try{localStorage.removeItem('siteProgressPin')}catch(_){}
-  if(getTok()){post({action:'me'}).then(j=>{if(j.ok)enter(j.me);else if(!j.needLogin)showLogin(j.error)}).catch(()=>showLogin('연결이 안 돼요. 인터넷을 확인해 주세요.'))}
+  if(getTok()){post({action:'me'}).then(j=>{if(j.ok)enter(j.me);else if(!j.needLogin)showLogin(j.error)}).catch(()=>showLogin('연결 실패 · 인터넷 연결 확인'))}
   else showLogin();
 }else document.body.classList.remove('locked');
 paintAll();
