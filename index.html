@@ -663,7 +663,7 @@ function setMarks(list){mkEls.forEach(e=>e.remove());MK=list;mkEls=list.map(m=>{
 function setTags(){DONGS.forEach((d,i)=>{const p=tagEls[i].firstChild;p.textContent=d.id+'동';if(D&&d.built!=null){const s=document.createElement('small');s.textContent=d.built+'/'+d.top+'층';p.appendChild(s)}})}
 setTags();
 /* 화면에 맞추기 · 돌리기 · 확대 */
-const SC=new THREE.Vector3(-15,40,-2),SR=118;let rad=600,blocks=[],ang=-0.75,el=0.5,zf=1,zg=1,drag=null,pinch=null;const PT=new Map();
+const Z0=()=>matchMedia('(min-width:821px)').matches?.74:.86;const SC=new THREE.Vector3(-15,40,-2),SR=118;let rad=600,blocks=[],ang=-0.75,el=0.5,zf=Z0(),zg=zf,drag=null,pinch=null;const PT=new Map();
 function rel(e){const a=e.getBoundingClientRect(),b=stage.getBoundingClientRect();return{l:a.left-b.left,t:a.top-b.top,r:a.right-b.left,b:a.bottom-b.top}}
 function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
  const desk=matchMedia('(min-width:821px)').matches,lg=stage.querySelector('.hm-lg');
