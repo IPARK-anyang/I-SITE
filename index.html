@@ -316,8 +316,8 @@ window.addEventListener('message',function(e){
   if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin)&&e.origin!==location.origin) return;
   if(d.isite==='need'){ var t=tokGet(); try{e.source.postMessage({isite:'token',token:t,out:!t&&wasOut()},e.origin);}catch(x){} return; }
   if(d.isite==='login'&&typeof d.token==='string'&&/^[\w-]+\.[\w-]+$/.test(d.token)){ delete SUB.health; if(d.token!==tokGet()){tokSet(d.token);reloadOthers(e.source);} return; }
-  if(d.isite==='logout'){ admSet(false,0); delete SUB.health; delete SUB.license; if(tokGet()||!wasOut()){tokSet('');reloadOthers(e.source);} }
-  if(d.isite==='menu'&&(d.app==='health'||d.app==='license')&&Array.isArray(d.items)){
+  if(d.isite==='logout'){ admSet(false,0); delete SUB.health; delete SUB.license; delete SUB.returns; if(tokGet()||!wasOut()){tokSet('');reloadOthers(e.source);} }
+  if(d.isite==='menu'&&(d.app==='health'||d.app==='license'||d.app==='returns')&&Array.isArray(d.items)){
     var ap=d.app, f=frames[ap]; if(!f||!f.contentWindow) return;
     SUB[ap]={src:e.source,origin:e.origin,items:d.items.slice(0,20),cur:String(d.cur||'')};
     subRender(ap); if(ap==='health') admSet(!!d.admin,+d.pending||0); menuOk(ap);
@@ -466,7 +466,7 @@ if(SOLO&&APPS[SOLO]){
 .nav>*{flex-shrink:0}
 .app-bar #appIc,.app-bar #appNm{display:none}
 .nav a:focus,.nav .sub button:focus{outline:none}
-.nav a:focus-visible,.nav .sub button:focus-visible{outline:2px solid rgba(15,118,110,.4);outline-offset:-2px}
+.nav a:focus-visible,.nav .sub button:focus-visible{outline:none;background:#F1F5F9}
 .nav .sub{gap:0;margin:2px 0 6px 21px;padding-left:10px;border-left:1px solid #E5E7EB}
 .nav .sub button{min-height:34px;padding:5px 10px;border-radius:6px;font-size:13px;font-weight:500;color:#64748B}
 .nav .sub button:hover{background:#F1F5F9;color:#0F172A}
