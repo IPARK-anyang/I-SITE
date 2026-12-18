@@ -3,6 +3,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 속도: 홈 3D 자료를 화면 그리기 전에 미리 부탁해 둠 */(function(){try{var k=localStorage.getItem('build.token');if(k)window.__hmPre={k:k,p:fetch('https://script.google.com/macros/s/AKfycbx0d1rZZiEHLFc05T1YC1nVt3gAEJ3eFDjJKP4n9ufYfgINZP8nyUi7BGvyQgu-sjgwhA/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'home',token:k})}).then(function(r){return r.json()})};if(window.__hmPre)window.__hmPre.p.catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>스마트 현장관리 · 안양역 센트럴 아이파크 수자인</title>
 <link rel="manifest" href="manifest.webmanifest?v=7">
@@ -832,7 +833,8 @@ let busy=false,last=0;
 async function load(){if(busy)return;const k=tok();
  if(!k){D=null;paint();WF={};buildGlow();setTags();setMarks([]);note('로그인하면 동·층별 공정을 색으로 볼 수 있어요.','로그인','#progress');return}
  busy=true;if(!D)note('불러오는 중');
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'home',token:k})});const j=await r.json();
+ try{let j=null;const pre=window.__hmPre;window.__hmPre=null;if(pre&&pre.k===k)try{j=await pre.p}catch(_){j=null}
+  if(!j){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'home',token:k})});j=await r.json()}
   if(j.needLogin){note('로그인하면 동·층별 공정을 색으로 볼 수 있어요.','로그인','#progress')}
   else if(!j.ok){if(/협력회사/.test(j.error||''))note('');else note('불러오기 실패','다시 시도')}
   else{note('');render(j);last=Date.now()}}
