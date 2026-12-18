@@ -52,6 +52,7 @@ td{border-bottom-color:rgba(15,23,42,.05)}
 .isite-ld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#CCFBF1}
 .isite-ld::before{content:"";position:absolute;bottom:0;left:0;width:40%;height:3px;border-radius:3px;background:#0F766E;z-index:1;animation:isiteld 1.4s ease-in-out infinite alternate}
 @keyframes isiteld{from{left:0}to{left:60%}}
+.isite-ld::after{left:22px;right:22px}.isite-ld::before{left:22px;width:calc(40% - 17.6px);animation-name:isiteld2}@keyframes isiteld2{from{left:22px}to{left:calc(60% - 4.4px)}}
 .isite-ld-wrap{display:flex;justify-content:center;align-items:center;padding:40px 0}
 
 @media (max-width:640px){
