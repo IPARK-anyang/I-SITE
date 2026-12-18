@@ -178,7 +178,7 @@ function start(){
      '}'].join('\n');document.head.appendChild(cs);
     var curD=null;
     var pmTitle=function(){var e=document.getElementById('m2T');if(e)e.textContent='공정관리'+(curD?' · '+curD+'동':'')};
-    var pmIns=function(){if(!desk.matches){HM.inset({});return}HM.inset(PM==1?{r:496}:PM==3?{l:412}:{r:84,b:Math.round(hm.clientHeight*.42)+30})};
+    var pmIns=function(){if(!desk.matches){HM.inset({m:1});return}HM.inset(PM==1?{r:496}:PM==3?{l:412}:{r:84,b:Math.round(hm.clientHeight*.42)+30})};
     var placePm=function(){if(!F)return;if(desk.matches){F.style.cssText='';H.style.cssText='';return}
       var tb=document.getElementById('tabbar'),th=tb?tb.offsetHeight:0,hh=Math.round(innerHeight*.46);F.style.cssText='';H.style.cssText='';F.style.bottom=th+'px';F.style.height=(hh-52)+'px';F.style.top='auto';H.style.bottom=(th+hh-52)+'px'};
     var hooked=false;
