@@ -747,10 +747,10 @@ function glowTick(t){if(!GS||!GG.children.length)return;const w=p=>.5+.5*Math.si
  if(GS===4)GG.children[0].material.uniforms.k.value=1+.6*w(3)}/* 화면에 맞추기 · 돌리기 · 확대 */
 const Z0=()=>matchMedia('(min-width:821px)').matches?.74:.86;const SC=new THREE.Vector3(-15,40,-2),SR=118;let rad=600,blocks=[],ang=-0.75,el=0.5,zf=Z0(),zg=zf,drag=null,pinch=null,angG=ang,elG=el,syG=SC.y,elMin=0.25,elMax=1.2;const PT=new Map();
 function rel(e){const a=e.getBoundingClientRect(),b=stage.getBoundingClientRect();return{l:a.left-b.left,t:a.top-b.top,r:a.right-b.left,b:a.bottom-b.top}}
-function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
+const INS={l:0,r:0,b:0};function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
  const desk=matchMedia('(min-width:821px)').matches,lg=stage.querySelector('.hm-lg');
  let fl=16,fr=w-16,ft=44,fb=getComputedStyle(lg).display==='none'?h-16:rel(lg).t-6;
- if(desk){fl=24;fr=w-24;ft=Math.max(rel(hero.querySelector('.hm-top')).b,getComputedStyle(lg).display==='none'?0:rel(lg).b)+34;fb=rel(hero.querySelector('.hm-side')).t-10}
+ if(desk){fl=24+INS.l;fr=w-24-INS.r;ft=Math.max(rel(hero.querySelector('.hm-top')).b,getComputedStyle(lg).display==='none'?0:rel(lg).b)+34;fb=INS.b?h-INS.b-10:rel(hero.querySelector('.hm-side')).t-10}
  const fw=Math.max(80,fr-fl),fh=Math.max(80,fb-ft),tn=Math.tan(cam.fov*Math.PI/360);
  rad=SR*h/(Math.min(fw,fh)*tn);cam.setViewOffset(w,h,w/2-(fl+fw/2),h/2-(ft+fh/2),w,h);cam.updateProjectionMatrix();
  blocks=[...hero.querySelectorAll('.hm-c')].filter(e=>e.offsetWidth).map(rel)}
@@ -777,7 +777,7 @@ function loop(){requestAnimationFrame(loop);if(!homeOn())return;zf+=(zg-zf)*.2;i
 loop();
 /* 시점: bird 조감 · plan 평면 · section 단면(지하) */
 window.HM={onTag:null,view(v){const sec=v==='section';plate.material.transparent=sec;plate.material.opacity=sec?.22:1;plate.material.depthWrite=!sec;plate.material.needsUpdate=true;ground.visible=!sec;
- if(v==='plan'){elMin=0.25;elMax=1.5;elG=1.5;syG=40;zg=Z0()}else if(sec){elMin=-0.5;elMax=1.2;elG=-0.1;syG=8;zg=Z0()*.9}else{elMin=0.25;elMax=1.2;angG=-0.75;elG=0.5;syG=40;zg=Z0()}},refit(){size()},glow(n){GS=+n||0;buildGlow()}};
+ if(v==='plan'){elMin=0.25;elMax=1.5;elG=1.5;syG=40;zg=Z0()}else if(sec){elMin=-0.5;elMax=1.2;elG=-0.1;syG=8;zg=Z0()*.9}else{elMin=0.25;elMax=1.2;angG=-0.75;elG=0.5;syG=40;zg=Z0()}},refit(){size()},inset(o){INS.l=o.l||0;INS.r=o.r||0;INS.b=o.b||0;size()},glow(n){GS=+n||0;buildGlow()}};
 /* ---------- 자료 ---------- */
 const tok=()=>{try{return localStorage.getItem('build.token')||''}catch(_){return ''}};
 function note(t,b,href){const n=$('hmNote');n.classList.toggle('ld',t==='불러오는 중'&&!b);if(!t){n.hidden=true;size();return}$('hmNoteT').textContent=t;const a=$('hmNoteB');a.hidden=!b;if(b){a.textContent=b;a.href=href||'#progress';a.onclick=href?null:(e=>{e.preventDefault();load()})}n.hidden=false;size()}
@@ -861,6 +861,6 @@ html.pp2 .hm-pp{position:absolute;top:-10px;right:-12px;height:18px;padding:0 6p
 html.pp3 .hm-pp,html.pp4 .hm-pp{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);height:20px;border-radius:999px;font-size:11px;font-weight:700}
 html.pp3 .hm-pp{padding:0 8px;background:#F0FDFA;border:1px solid #99F6E4;color:#0F766E}html.pp3 .hm-pp .a{display:inline}html.pp3 .hm-pp .b{display:none}
 html.pp4 .hm-pp{padding:0 7px;background:rgba(15,23,42,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:10px}
-</style><script>if(/[?&]merge=\d/.test(location.search)){var mgS=document.createElement('script');mgS.src='mock/merge.js?v='+Date.now();document.body.appendChild(mgS)}var m2S=document.createElement('script');m2S.src='home_ctrl.js?v=1';document.body.appendChild(m2S);</script>
+</style><script>if(/[?&]merge=\d/.test(location.search)){var mgS=document.createElement('script');mgS.src='mock/merge.js?v='+Date.now();document.body.appendChild(mgS)}var m2S=document.createElement('script');m2S.src='home_ctrl.js?v=3';document.body.appendChild(m2S);</script>
 </body>
 </html>

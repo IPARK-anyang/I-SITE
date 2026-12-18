@@ -1,7 +1,7 @@
-/* 홈 3D 조작 묶음(세로 바) · 인원 이름표(색 바) · 작업 구역 반짝임(스캔) · 동 패널 · 공정관리 전환. ?m2=1 이면 반짝임 시안 고르기 줄 보임 */
+/* 홈 3D 조작 묶음(세로 바) · 인원 이름표(색 바) · 작업 구역 반짝임(숨결) · 동 패널 · 공정관리 전환. ?m2=1 이면 반짝임 시안 고르기 줄 보임 */
 (function(){
-var Q=new URLSearchParams(location.search),UI=+Q.get('ui')||1,TG=+Q.get('tag')||3,GL=Q.has('glow')?+Q.get('glow'):3;if(!(GL>=0&&GL<=4))GL=3;if(UI<1||UI>3)UI=1;if(TG<1||TG>3)TG=1;
-var R=document.documentElement;R.classList.add('m2','ui'+UI,'tg'+TG);
+var Q=new URLSearchParams(location.search),UI=+Q.get('ui')||1,TG=+Q.get('tag')||3,GL=Q.has('glow')?+Q.get('glow'):1;if(!(GL>=0&&GL<=4))GL=1;var PM=+Q.get('pm')||0;if(PM<0||PM>3)PM=0;if(UI<1||UI>3)UI=1;if(TG<1||TG>3)TG=1;
+var R=document.documentElement;R.classList.add('m2','ui'+UI,'tg'+TG);if(PM)R.classList.add('pm'+PM);
 var css=document.createElement('style');css.id='m2-css';css.textContent=[
 /* 이름표 인원 시안 */
 '.hm-p2{display:none;font-style:normal}',
@@ -93,7 +93,7 @@ var IC={eye:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-
  dots:'<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
  sl:'<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>'};
 var VW=[['bird','조감','cube'],['plan','평면','grid'],['section','단면','layers']];
-var TOOLS=[['asOf','기준일'],['tradeBtn','공종 관리'],['defBtn','불량 목록'],['csvOut','엑셀'],['png','이미지'],['outBtn','로그아웃']];
+var TOOLS=[['editBtn','편집 시작'],['asOf','기준일'],['tradeBtn','공종 관리'],['defBtn','불량 목록'],['csvOut','엑셀'],['png','이미지'],['outBtn','로그아웃']];
 var st={mode:'now',view:'bird'};
 
 function start(){
@@ -105,7 +105,8 @@ function start(){
   function lk(k,v){var u=new URL(location.href);u.searchParams.set(k,v);u.hash='#home';return u.toString()}
   B.innerHTML='<div><b>작업 구역</b>'+['없음','숨결','링광','스캔','윤곽'].map(function(t,i){return '<a href="'+lk('glow',i)+'"'+(GL==i?' class="on"':'')+'>'+(i?i+' ':'')+t+'</a>'}).join('')+'</div>'+
    '';
-  if(Q.has('m2')){if(desk.matches)document.body.appendChild(B);else hm.parentNode.insertBefore(B,hm)}
+  if(PM)B.innerHTML='<div><b>공정관리 화면</b>'+['오른쪽 패널','아래 판','왼쪽 패널'].map(function(t,i){return '<a href="'+lk('pm',i+1)+'"'+(PM==i+1?' class="on"':'')+'>'+(i+1)+' '+t+'</a>'}).join('')+'</div>';
+  if(Q.has('m2')||PM){if(desk.matches)document.body.appendChild(B);else hm.parentNode.insertBefore(B,hm)}
   /* 조작 묶음 */
   var C=document.createElement('div');C.id='m2c';C.className='hm-c';
   var md='<button type="button" data-m="now">'+IC.eye+'<span>현황</span></button><button type="button" data-m="pm">'+IC.gantt+'<span>공정관리</span></button>';
@@ -159,6 +160,42 @@ function start(){
     if(m==='pm'){frame().then(function(){F.contentDocument.documentElement.classList.remove('p');F.contentWindow.dispatchEvent(new Event('resize'));if(pend){var x=pend;pend=null;x()}});R.classList.remove('m2-panel');R.classList.add('m2-full');place()}
     else{R.classList.remove('m2-full');if(F&&F.contentDocument)F.contentDocument.documentElement.classList.add('p');HM.refit()}}
   function tool(t){setMode('pm');place();pend=function(){setTimeout(function(){var d=F.contentDocument,el=d.getElementById(t);if(!el)return;if(t==='asOf'){el.focus();try{el.showPicker()}catch(x){}}else el.click()},400)};if(F&&F.contentDocument&&F.contentDocument.readyState==='complete'){var x=pend;pend=null;x()}}
+  /* 공정관리 화면 시안 (?pm=1 오른쪽 패널 · 2 아래 판 · 3 왼쪽 패널) — 홈 3D와 세로 바는 그대로 두고 공정 패널만 붙임 */
+  if(PM){
+    var cs=document.createElement('style');cs.textContent=[
+     'html.m2-pm #m2H{display:flex}html.m2-pm #m2F{display:block}',
+     '@media (min-width:821px){',
+     ' html.m2-pm .hm-side{visibility:hidden}',
+     ' html.m2-pm #m2H,html.m2-pm #m2F{position:absolute;z-index:6;box-shadow:0 12px 32px rgba(15,23,42,.14)}',
+     ' html.m2-pm #m2H{border-radius:16px 16px 0 0}html.m2-pm #m2F{border-radius:0 0 16px 16px;height:auto}',
+     ' html.pm1.m2-pm #m2H{right:108px;top:120px;width:400px}html.pm1.m2-pm #m2F{right:108px;top:172px;height:calc(100% - 192px);width:400px}',
+     ' html.pm2.m2-pm #m2H{left:24px;width:calc(100% - 132px);box-sizing:border-box;bottom:calc(42% - 32px)}html.pm2.m2-pm #m2F{left:24px;bottom:20px;height:calc(42% - 52px);width:calc(100% - 132px)}',
+     ' html.pm3.m2-pm #m2H{left:24px;top:176px;width:400px}html.pm3.m2-pm #m2F{left:24px;top:228px;height:calc(100% - 248px);width:400px}',
+     '}',
+     '@media (max-width:820px){',
+     ' html.m2-pm #m2H{position:fixed;left:0;right:0;z-index:30;border-radius:18px 18px 0 0;box-shadow:0 -8px 28px rgba(15,23,42,.16)}',
+     ' html.m2-pm #m2F{position:fixed;left:0;right:0;z-index:30;width:100%}',
+     '}'].join('\n');document.head.appendChild(cs);
+    var curD=null;
+    var pmTitle=function(){var e=document.getElementById('m2T');if(e)e.textContent='공정관리'+(curD?' · '+curD+'동':'')};
+    var pmIns=function(){if(!desk.matches){HM.inset({});return}HM.inset(PM==1?{r:496}:PM==3?{l:412}:{r:84,b:Math.round(hm.clientHeight*.42)+30})};
+    var placePm=function(){if(!F)return;if(desk.matches){F.style.cssText='';H.style.cssText='';return}
+      var tb=document.getElementById('tabbar'),th=tb?tb.offsetHeight:0,hh=Math.round(innerHeight*.46);F.style.cssText='';H.style.cssText='';F.style.bottom=th+'px';F.style.height=(hh-52)+'px';F.style.top='auto';H.style.bottom=(th+hh-52)+'px'};
+    var hooked=false;
+    setMode=function(m){st.mode=m;paint();
+      if(m==='pm'){frame().then(function(){var d=F.contentDocument;d.documentElement.classList.add('p');
+          if(!hooked){hooked=true;var ds=d.getElementById('dongs');if(ds)ds.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b){curD=b.dataset.d;pmTitle()}})}
+          if(!curD){var b=d.querySelector('#dongs [data-d]');if(b){curD=b.dataset.d;b.click()}}else{var c=d.querySelector('#dongs [data-d="'+curD+'"]');if(c)c.click()}
+          d.scrollingElement.scrollTop=0;pmTitle();if(pend){var x=pend;pend=null;x()}});
+        R.classList.remove('m2-panel','m2-full');R.classList.add('m2-pm');H.classList.add('hm-c');F.classList.add('hm-c');pmTitle();placePm();pmIns()}
+      else{R.classList.remove('m2-pm','m2-full','m2-panel');HM.inset({});HM.refit()}};
+    closePanel=function(){if(R.classList.contains('m2-pm'))setMode('now');else R.classList.remove('m2-panel')};
+    openPanel=function(id){curD=id;if(st.mode!=='pm')setMode('pm');else frame().then(function(){var b=F.contentDocument.querySelector('#dongs [data-d="'+id+'"]');if(b)b.click();pmTitle()})};
+    tool=function(t){pend=function(){setTimeout(function(){var d=F.contentDocument,el=d.getElementById(t);if(!el)return;if(t==='asOf'){el.focus();try{el.showPicker()}catch(x){}}else el.click()},300)};
+      if(st.mode!=='pm')setMode('pm');else if(F&&F.contentDocument&&F.contentDocument.getElementById('dongs')){var x=pend;pend=null;x()}};
+    addEventListener('resize',function(){if(R.classList.contains('m2-pm')){placePm();pmIns()}});
+    setTimeout(function(){setMode('pm')},400);
+  }
   HM.onTag=openPanel;
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
