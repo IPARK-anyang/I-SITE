@@ -35,7 +35,7 @@ function setup(w,d){
   'html.mg:not(.full) header{display:none}'+
   'html.mg:not(.full) .stage{position:fixed;inset:0;background:transparent}'+
   'html.mg:not(.full) aside{display:none}'+
-  'html.mg.full header h1{display:none}'+
+  'html.mg.full header h1{display:none}html.mg.full header{overflow-x:auto;scrollbar-width:none}html.mg.full body{overflow-x:hidden}'+
   'html.mg:not(.full) .views{top:64px;left:24px;right:auto;border-radius:999px;padding:5px}'+
   'html.mg:not(.full) .views button{border-radius:999px;height:34px;padding:0 12px}'+
   'html.mg:not(.full) .dock{display:none}'+
@@ -72,7 +72,7 @@ function setup(w,d){
   function cur(){var b=d.querySelector('#dongs .on');return b?(b.dataset.d||''):''}
   function full(on){H.classList.toggle('full',on);R.classList.toggle('mg-full',on);if(on)close();setTimeout(function(){w.dispatchEvent(new Event('resize'))},30)}
   function open(){var id=cur();$('mgPT').textContent=id?(N==3?id+'동 · 층별 세대':id+'동'):'';H.classList.add('open');if(N==3&&id){var b=d.querySelector('#dongs [data-d="'+id+'"]');if(b)b.click()}}
-  function close(){H.classList.remove('open')}
+  function close(){if(!H.classList.contains('open'))return;H.classList.remove('open');var v=$('vAll');if(v)v.click()}
 
   if(N==1){
     var sw=d.createElement('div');sw.className='mgc';sw.innerHTML='<button type="button" data-v="0" class="on">현황</button><button type="button" data-v="1">공정관리</button>';
@@ -94,9 +94,10 @@ function setup(w,d){
     var back=d.createElement('div');back.className='mgc';back.innerHTML='<button type="button" class="on">홈 보기로</button>';
     var h=d.querySelector('header');h.insertBefore(back,h.firstChild);back.onclick=function(){full(false);$('vAll').click()};
     var all=d.createElement('button');all.type='button';all.className='btn';all.textContent='전체 보기';ph.appendChild(all);
-    all.onclick=function(){close();$('vAll').click()};
+    all.onclick=function(){close()};
   }
 
+  setTimeout(function(){var v=$('vAll');if(v)v.click()},900);
   /* 3D에서 동(이름표·건물·작업 표시)을 누르면 열기 */
   var before='',ub='';
   d.addEventListener('pointerdown',function(e){before=cur();ub=($('unit')||{}).innerHTML||''},true);
