@@ -209,7 +209,7 @@ var ICON = {
 var GROUPS = [
   {name:'보건', desc:'근로자 건강과 유해물질 관리', ids:['health','rest','msds','ledger']},
   {name:'안전', desc:'귀가조치 · 장비 운전 자격 관리', ids:['returns','license']},
-  {name:'건축', desc:'시공 현황 · 도면 · 양중 예약', ids:['progress','rebar','option','hoist']},
+  {name:'건축', desc:'시공 현황 · 도면 · 양중 예약', ids:['rebar','option','hoist']},
   {name:'관리', desc:'자재 반입 관리', ids:['steel']},
   {name:'품질', desc:'의뢰시험 성적서와 타설현황', ids:['quality','pour']},
   {name:'협력회사', desc:'서류 제출', ids:['docs']}
@@ -718,7 +718,7 @@ const tagEls=DONGS.map(d=>{const e=document.createElement('div');e.className='hm
 let MK=[],mkEls=[];
 function setMarks(list){mkEls.forEach(e=>e.remove());MK=list;mkEls=list.map(m=>{const e=document.createElement('div');e.className='hm-mk '+m.cls;const i=document.createElement('i');i.textContent=m.cls==='def'?'!':'●';e.append(i,document.createTextNode(m.t));tagsEl.appendChild(e);return e})}
 let PPL={},FLS={};
-function setTags(){DONGS.forEach((d,i)=>{const p=tagEls[i].firstChild;p.textContent=d.id+'동';if(D&&d.built!=null){const s=document.createElement('small');s.textContent=d.built+'/'+d.top+'층';p.appendChild(s)}const n=Math.round(PPL[d.id]||0);if(D&&n>0){p.style.position='relative';const fl=FLS[d.id]||'';const e2=document.createElement('em');e2.className='hm-p2';e2.innerHTML='<i></i><b>'+n+'명</b>'+(fl?'<span>'+fl+'</span>':'');p.appendChild(e2);const e=document.createElement('em');e.className='hm-pp';e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="a">출역 </span>'+n+'<span class="b">명</span>';p.appendChild(e)}})}
+function setTags(){DONGS.forEach((d,i)=>{const p=tagEls[i].firstChild;p.textContent=d.id+'동';if(D&&d.built!=null){const s=document.createElement('small');s.textContent=d.built+'/'+d.top+'층';p.appendChild(s)}const n=Math.round(PPL[d.id]||0);if(D&&n>0){p.style.position='relative';const fl=FLS[d.id]||'';const e2=document.createElement('em');e2.className='hm-p2';e2.innerHTML='<i></i><b>'+n+'명</b>';p.appendChild(e2);const e=document.createElement('em');e.className='hm-pp';e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="a">출역 </span>'+n+'<span class="b">명</span>';p.appendChild(e)}})}
 setTags();
 /* 작업 구역 반짝임 (1 숨결 · 2 링광 · 3 스캔 · 4 윤곽) */
 let WF={},GS=0,GB=[];const GG=new THREE.Group();scene.add(GG);
@@ -749,9 +749,9 @@ const Z0=()=>matchMedia('(min-width:821px)').matches?.74:.86;const SC=new THREE.
 function rel(e){const a=e.getBoundingClientRect(),b=stage.getBoundingClientRect();return{l:a.left-b.left,t:a.top-b.top,r:a.right-b.left,b:a.bottom-b.top}}
 const INS={l:0,r:0,b:0};function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
  const desk=matchMedia('(min-width:821px)').matches,lg=stage.querySelector('.hm-lg');
- let fl=16,fr=w-16,ft=44,fb=getComputedStyle(lg).display==='none'?h-16:rel(lg).t-6;
+ let fl=44,fr=w-8,ft=44,fb=getComputedStyle(lg).display==='none'?h-16:rel(lg).t-6;
  if(desk){fl=24+INS.l;fr=w-24-INS.r;ft=Math.max(rel(hero.querySelector('.hm-top')).b,getComputedStyle(lg).display==='none'?0:rel(lg).b)+34;fb=INS.b?h-INS.b-10:rel(hero.querySelector('.hm-side')).t-10}
- else if(INS.m){let t=44,b=h-16;[...hero.querySelectorAll('.hm-c,.hm-top')].filter(e=>e.offsetWidth).map(rel).forEach(r=>{if(r.b<h*.45)t=Math.max(t,r.b);else if(r.t>h*.35)b=Math.min(b,r.t)});ft=t+64;fb=b-12;fl=40;fr=w-64}
+ else if(INS.m){let t=44,b=h-16;[...hero.querySelectorAll('.hm-c,.hm-top')].filter(e=>e.offsetWidth).map(rel).forEach(r=>{if(r.b<h*.45)t=Math.max(t,r.b);else if(r.t>h*.35)b=Math.min(b,r.t)});ft=t+12;fb=b-8;fl=44;fr=w-8}
  const fw=Math.max(80,fr-fl),fh=Math.max(80,fb-ft),tn=Math.tan(cam.fov*Math.PI/360);
  rad=SR*h/(Math.min(fw,fh)*tn);cam.setViewOffset(w,h,w/2-(fl+fw/2),h/2-(ft+fh/2),w,h);cam.updateProjectionMatrix();
  blocks=[...hero.querySelectorAll('.hm-c')].filter(e=>e.offsetWidth).map(rel)}
@@ -862,6 +862,6 @@ html.pp2 .hm-pp{position:absolute;top:-10px;right:-12px;height:18px;padding:0 6p
 html.pp3 .hm-pp,html.pp4 .hm-pp{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);height:20px;border-radius:999px;font-size:11px;font-weight:700}
 html.pp3 .hm-pp{padding:0 8px;background:#F0FDFA;border:1px solid #99F6E4;color:#0F766E}html.pp3 .hm-pp .a{display:inline}html.pp3 .hm-pp .b{display:none}
 html.pp4 .hm-pp{padding:0 7px;background:rgba(15,23,42,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:10px}
-</style><script>if(/[?&]merge=\d/.test(location.search)){var mgS=document.createElement('script');mgS.src='mock/merge.js?v='+Date.now();document.body.appendChild(mgS)}var m2S=document.createElement('script');m2S.src='home_ctrl.js?v=5';document.body.appendChild(m2S);</script>
+</style><script>if(/[?&]merge=\d/.test(location.search)){var mgS=document.createElement('script');mgS.src='mock/merge.js?v='+Date.now();document.body.appendChild(mgS)}var m2S=document.createElement('script');m2S.src='home_ctrl.js?v=7';document.body.appendChild(m2S);</script>
 </body>
 </html>

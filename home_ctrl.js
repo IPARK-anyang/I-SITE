@@ -1,6 +1,6 @@
 /* 홈 3D 조작 묶음(세로 바) · 인원 이름표(색 바) · 작업 구역 반짝임(숨결) · 동 패널 · 공정관리 전환. ?m2=1 이면 반짝임 시안 고르기 줄 보임 */
 (function(){
-var Q=new URLSearchParams(location.search),UI=+Q.get('ui')||1,TG=+Q.get('tag')||3,GL=Q.has('glow')?+Q.get('glow'):1;if(!(GL>=0&&GL<=4))GL=1;var PM=+Q.get('pm')||0;if(PM<0||PM>3)PM=0;if(UI<1||UI>3)UI=1;if(TG<1||TG>3)TG=1;
+var Q=new URLSearchParams(location.search),UI=+Q.get('ui')||1,TG=+Q.get('tag')||3,GL=Q.has('glow')?+Q.get('glow'):1;if(!(GL>=0&&GL<=4))GL=1;var PM=+Q.get('pm')||1;if(PM<1||PM>3)PM=1;if(UI<1||UI>3)UI=1;if(TG<1||TG>3)TG=1;
 var R=document.documentElement;R.classList.add('m2','ui'+UI,'tg'+TG);if(PM)R.classList.add('pm'+PM);
 var css=document.createElement('style');css.id='m2-css';css.textContent=[
 /* 이름표 인원 시안 */
@@ -105,8 +105,8 @@ function start(){
   function lk(k,v){var u=new URL(location.href);u.searchParams.set(k,v);u.hash='#home';return u.toString()}
   B.innerHTML='<div><b>작업 구역</b>'+['없음','숨결','링광','스캔','윤곽'].map(function(t,i){return '<a href="'+lk('glow',i)+'"'+(GL==i?' class="on"':'')+'>'+(i?i+' ':'')+t+'</a>'}).join('')+'</div>'+
    '';
-  if(PM)B.innerHTML='<div><b>공정관리 화면</b>'+['오른쪽 패널','아래 판','왼쪽 패널'].map(function(t,i){return '<a href="'+lk('pm',i+1)+'"'+(PM==i+1?' class="on"':'')+'>'+(i+1)+' '+t+'</a>'}).join('')+'</div>';
-  if(Q.has('m2')||PM){if(desk.matches){B.className='hm-c';hm.appendChild(B)}else hm.parentNode.insertBefore(B,hm)}
+  if(Q.has('pm'))B.innerHTML='<div><b>공정관리 화면</b>'+['오른쪽 패널','아래 판','왼쪽 패널'].map(function(t,i){return '<a href="'+lk('pm',i+1)+'"'+(PM==i+1?' class="on"':'')+'>'+(i+1)+' '+t+'</a>'}).join('')+'</div>';
+  if(Q.has('m2')||Q.has('pm')){if(desk.matches){B.className='hm-c';hm.appendChild(B)}else hm.parentNode.insertBefore(B,hm)}
   /* 조작 묶음 */
   var C=document.createElement('div');C.id='m2c';C.className='hm-c';
   var md='<button type="button" data-m="now">'+IC.eye+'<span>현황</span></button><button type="button" data-m="pm">'+IC.gantt+'<span>공정관리</span></button>';
@@ -173,6 +173,7 @@ function start(){
      ' html.pm3.m2-pm #m2H{left:24px;top:176px;width:400px}html.pm3.m2-pm #m2F{left:24px;top:228px;height:calc(100% - 248px);width:400px}',
      '}',
      '@media (max-width:820px){',
+     ' html.m2-pm .hm-tg,html.m2-pm .hm-p2{display:none!important}',
      ' html.m2-pm #m2H{position:fixed;left:0;right:0;z-index:30;border-radius:18px 18px 0 0;box-shadow:0 -8px 28px rgba(15,23,42,.16)}',
      ' html.m2-pm #m2F{position:fixed;left:0;right:0;z-index:30;width:100%}',
      '}'].join('\n');document.head.appendChild(cs);
@@ -194,7 +195,7 @@ function start(){
     tool=function(t){pend=function(){setTimeout(function(){var d=F.contentDocument,el=d.getElementById(t);if(!el)return;if(t==='asOf'){el.focus();try{el.showPicker()}catch(x){}}else el.click()},300)};
       if(st.mode!=='pm')setMode('pm');else if(F&&F.contentDocument&&F.contentDocument.getElementById('dongs')){var x=pend;pend=null;x()}};
     addEventListener('resize',function(){if(R.classList.contains('m2-pm')){placePm();pmIns()}});
-    setTimeout(function(){setMode('pm')},400);
+    if(Q.has('pm'))setTimeout(function(){setMode('pm')},400);
   }
   HM.onTag=openPanel;
 }
