@@ -1,6 +1,6 @@
 /* 홈 + 3D 공정 합치기 시안 2 (?m2=1&ui=1~3&tag=1~3) — 시안 확인용, 고르면 정식으로 옮기고 지움 */
 (function(){
-var Q=new URLSearchParams(location.search),UI=+Q.get('ui')||1,TG=+Q.get('tag')||1;if(UI<1||UI>3)UI=1;if(TG<1||TG>3)TG=1;
+var Q=new URLSearchParams(location.search),UI=+Q.get('ui')||1,TG=+Q.get('tag')||3,GL=Q.has('glow')?+Q.get('glow'):1;if(!(GL>=0&&GL<=4))GL=1;if(UI<1||UI>3)UI=1;if(TG<1||TG>3)TG=1;
 var R=document.documentElement;R.classList.add('m2','ui'+UI,'tg'+TG);
 var css=document.createElement('style');css.id='m2-css';css.textContent=[
 /* 이름표 인원 시안 */
@@ -78,7 +78,7 @@ var css=document.createElement('style');css.id='m2-css';css.textContent=[
 '#m2c .fab,#m2c .mb3{display:none}',
 /* 시안 고르기 줄 */
 '#m2B{position:fixed;left:calc(50% + 116px);top:12px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.16);font-family:Pretendard,sans-serif}',
-'#m2B div{display:flex;align-items:center;gap:4px;white-space:nowrap}#m2B b{width:84px;font-size:12px;color:#475569;padding-left:8px}',
+'#m2B div{display:flex;align-items:center;gap:4px;white-space:nowrap}#m2B b{width:64px;font-size:12px;color:#475569;padding-left:8px}',
 '#m2B a{height:36px;padding:0 12px;border-radius:999px;background:#F1F5F9;font-size:12.5px;font-weight:600;color:#334155;display:inline-flex;align-items:center;text-decoration:none}#m2B a.on{background:#0F766E;color:#fff}',
 'html.m2-full #m2B,html.m2-panel #m2B{display:none}','html.m2-full #m2c,html.m2-full .hm-top,html.m2-full .hm-side{visibility:hidden}',
 '@media (max-width:820px){#m2B{position:static;transform:none;margin:10px 12px 0;border-radius:14px;box-shadow:0 2px 8px rgba(15,23,42,.06)}#m2B div{overflow-x:auto;scrollbar-width:none}#m2B a{height:40px;flex:none}#m2B b{width:auto;flex:none}}'
@@ -103,8 +103,8 @@ function start(){
   /* 시안 고르기 */
   var B=document.createElement('div');B.id='m2B';
   function lk(k,v){var u=new URL(location.href);u.searchParams.set(k,v);u.hash='#home';return u.toString()}
-  B.innerHTML='<div><b>조작 묶음</b>'+['세로 바','오른쪽 카드','아래 캡슐'].map(function(t,i){return '<a href="'+lk('ui',i+1)+'"'+(UI==i+1?' class="on"':'')+'>'+(i+1)+' '+t+'</a>'}).join('')+'</div>'+
-   '<div><b>인원 이름표</b>'+['한 줄','두 줄','색 바'].map(function(t,i){return '<a href="'+lk('tag',i+1)+'"'+(TG==i+1?' class="on"':'')+'>'+(i+1)+' '+t+'</a>'}).join('')+'</div>';
+  B.innerHTML='<div><b>작업 구역</b>'+['없음','숨결','링광','스캔','윤곽'].map(function(t,i){return '<a href="'+lk('glow',i)+'"'+(GL==i?' class="on"':'')+'>'+(i?i+' ':'')+t+'</a>'}).join('')+'</div>'+
+   '';
   if(desk.matches)document.body.appendChild(B);else hm.parentNode.insertBefore(B,hm);
   /* 조작 묶음 */
   var C=document.createElement('div');C.id='m2c';C.className='hm-c';
@@ -134,7 +134,7 @@ function start(){
     if(b.classList.contains('tb')||b.classList.contains('m3')){M.classList.toggle('on');return}
     if(b.dataset.t){M.classList.remove('on');tool(b.dataset.t)}});
   document.addEventListener('click',function(e){if(!e.target.closest('#m2c'))M.classList.remove('on')});
-  HM.refit();
+  HM.refit();if(HM.glow)HM.glow(GL);
   /* 공정 화면(3D 공정 현황) — 동 패널 · 공정관리 */
   var F=null,H=null,ready=null,pend=null;
   function frame(){if(F)return ready;
