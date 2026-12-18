@@ -78,7 +78,7 @@ var css=document.createElement('style');css.id='m2-css';css.textContent=[
 '#m2c .fab,#m2c .mb3{display:none}',
 /* 시안 고르기 줄 */
 '#m2B{position:fixed;left:calc(50% + 116px);top:12px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.16);font-family:Pretendard,sans-serif}',
-'#m2B div{display:flex;align-items:center;gap:4px;white-space:nowrap}#m2B b{width:64px;font-size:12px;color:#475569;padding-left:8px}',
+'#m2B div{display:flex;align-items:center;gap:4px;white-space:nowrap}#m2B b{width:auto;padding-right:6px;font-size:12px;color:#475569;padding-left:8px}',
 '#m2B a{height:36px;padding:0 12px;border-radius:999px;background:#F1F5F9;font-size:12.5px;font-weight:600;color:#334155;display:inline-flex;align-items:center;text-decoration:none}#m2B a.on{background:#0F766E;color:#fff}',
 'html.m2-full #m2B,html.m2-panel #m2B{display:none}','html.m2-full #m2c,html.m2-full .hm-top,html.m2-full .hm-side{visibility:hidden}',
 '@media (max-width:820px){#m2B{position:static;transform:none;margin:10px 12px 0;border-radius:14px;box-shadow:0 2px 8px rgba(15,23,42,.06)}#m2B div{overflow-x:auto;scrollbar-width:none}#m2B a{height:40px;flex:none}#m2B b{width:auto;flex:none}}'
@@ -106,7 +106,7 @@ function start(){
   B.innerHTML='<div><b>작업 구역</b>'+['없음','숨결','링광','스캔','윤곽'].map(function(t,i){return '<a href="'+lk('glow',i)+'"'+(GL==i?' class="on"':'')+'>'+(i?i+' ':'')+t+'</a>'}).join('')+'</div>'+
    '';
   if(PM)B.innerHTML='<div><b>공정관리 화면</b>'+['오른쪽 패널','아래 판','왼쪽 패널'].map(function(t,i){return '<a href="'+lk('pm',i+1)+'"'+(PM==i+1?' class="on"':'')+'>'+(i+1)+' '+t+'</a>'}).join('')+'</div>';
-  if(Q.has('m2')||PM){if(desk.matches)document.body.appendChild(B);else hm.parentNode.insertBefore(B,hm)}
+  if(Q.has('m2')||PM){if(desk.matches){B.className='hm-c';hm.appendChild(B)}else hm.parentNode.insertBefore(B,hm)}
   /* 조작 묶음 */
   var C=document.createElement('div');C.id='m2c';C.className='hm-c';
   var md='<button type="button" data-m="now">'+IC.eye+'<span>현황</span></button><button type="button" data-m="pm">'+IC.gantt+'<span>공정관리</span></button>';
