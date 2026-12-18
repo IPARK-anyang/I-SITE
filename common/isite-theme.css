@@ -11,9 +11,9 @@ body{color:#0F172A}
 @media (min-width:641px){
  .nav button{border-radius:6px;padding:8px 12px;color:#475569}
  .nav button:hover{background:#F1F5F9}
- .nav button.on{background:#fff;color:#0F766E;font-weight:700;box-shadow:inset 3px 0 0 #0F766E;border-radius:0 6px 6px 0}
+ .nav button.on{background:#fff;color:#1E3A5F;font-weight:700;box-shadow:inset 3px 0 0 #1E3A5F;border-radius:0 6px 6px 0}
 }
-@media (max-width:640px){.nav button.on{background:#0F766E;color:#fff}}
+@media (max-width:640px){.nav button.on{background:#1E3A5F;color:#fff}}
 
 /* 본문 (소프트) */
 main{padding-top:36px}
@@ -28,29 +28,29 @@ main{padding-top:36px}
 .btn{border-radius:999px;border:0;background:#F1F5F9;color:#0F172A;padding:9px 18px;min-height:40px}
 .btn:hover{background:#E2E8F0}
 .btn.sm{min-height:36px;padding:6px 14px}
-.btn.primary{background:#0F766E;color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.2)}
-.btn.primary:hover{background:#115E59}
+.btn.primary{background:#1E3A5F;color:#fff;box-shadow:0 4px 12px rgba(30,58,95,.2)}
+.btn.primary:hover{background:#172554}
 .btn.danger{background:#FEF2F2;color:#DC2626}
 th{background:#fff;color:#94A3B8;border-bottom:1px solid rgba(15,23,42,.05)}
 td{border-bottom-color:rgba(15,23,42,.05)}
-.chip.on:where(:not(.sp,.il)){background:#0F766E;border-color:#0F766E;color:#fff}
+.chip.on:where(:not(.sp,.il)){background:#1E3A5F;border-color:#1E3A5F;color:#fff}
 .pill{gap:6px;font-weight:600}.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
-.pill.free{background:#CCFBF1;color:#0F766E}.pill.busy{background:#FEE2E2;color:#DC2626}.pill.gray{background:#F1F5F9;color:#475569}
+.pill.free{background:#DCE4EE;color:#1E3A5F}.pill.busy{background:#FEE2E2;color:#DC2626}.pill.gray{background:#F1F5F9;color:#475569}
 .dnav input{border-radius:999px;border:0;background:#F1F5F9;padding:6px 14px;min-height:36px}
-.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:#0F766E;box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:#1E3A5F;box-shadow:0 0 0 3px rgba(30,58,95,.12)}
 .drawer{border:0;border-radius:20px 0 0 20px;box-shadow:-12px 0 40px rgba(15,23,42,.12)}
 .scrim{background:rgba(15,23,42,.3)}
 
 /* 호이스트 예약표 */
-.bar{background:#64748B;border-radius:10px}.bar.mine{background:#0F766E}
-.keyrow span:nth-child(1) i{background:#64748B!important}.keyrow span:nth-child(2) i{background:#0F766E!important}
+.bar{background:#64748B;border-radius:10px}.bar.mine{background:#1E3A5F}
+.keyrow span:nth-child(1) i{background:#64748B!important}.keyrow span:nth-child(2) i{background:#1E3A5F!important}
 .tl-row{border-bottom-color:rgba(15,23,42,.05)}
-.slot{border:0;background:#F8FAFC;border-radius:14px}.slot.mine .t{color:#0F766E}
+.slot{border:0;background:#F8FAFC;border-radius:14px}.slot.mine .t{color:#1E3A5F}
 
 /* 불러오는 중 (홈과 같은 알약 모양) — <span class="isite-ld">불러오는 중</span> */
 .isite-ld{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 26px;border-radius:999px;font-size:13.5px;font-weight:600;color:#475569;white-space:nowrap;overflow:hidden;background:rgba(255,255,255,.92);border:1px solid rgba(15,23,42,.06);box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06)}
-.isite-ld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#CCFBF1}
-.isite-ld::before{content:"";position:absolute;bottom:0;left:0;width:40%;height:3px;border-radius:3px;background:#0F766E;z-index:1;animation:isiteld 1.4s ease-in-out infinite alternate}
+.isite-ld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#DCE4EE}
+.isite-ld::before{content:"";position:absolute;bottom:0;left:0;width:40%;height:3px;border-radius:3px;background:#1E3A5F;z-index:1;animation:isiteld 1.4s ease-in-out infinite alternate}
 @keyframes isiteld{from{left:0}to{left:60%}}
 .isite-ld::after{left:22px;right:22px}.isite-ld::before{left:22px;width:calc(40% - 17.6px);animation-name:isiteld2}@keyframes isiteld2{from{left:22px}to{left:calc(60% - 4.4px)}}
 .isite-ld-wrap{display:flex;justify-content:center;align-items:center;padding:40px 0}
