@@ -743,7 +743,7 @@ function buildGlow(){GG.children.slice().forEach(c=>{GG.remove(c);if(c.geometry!
 function glowTick(t){if(!GS||!GG.children.length)return;const w=p=>.5+.5*Math.sin(t*2*Math.PI/p);
  if(GS===1)GG.children[0].material.opacity=.22+.4*w(2.8);
  if(GS===2){GG.children[0].material.opacity=.35+.55*w(2.2);GG.children[1].material.opacity=.06+.14*w(2.2)}
- if(GS===3&&GG.userData.band){const m=GG.userData.band,p=(t%3.8)/3.2;GB.forEach((c,i)=>{const y=p>1?-9999:c.y0+(c.y1-c.y0)*p;m.setMatrixAt(i,gMx(c.o,1.08,0.6,y))});m.instanceMatrix.needsUpdate=true}
+ if(GS===3&&GG.userData.band){const m=GG.userData.band,p=(t%3.6)/3.6,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;m.material.opacity=.9*Math.pow(Math.sin(Math.PI*p),.8);GB.forEach((c,i)=>{const M=c.M||(c.M=gMx(c.o,1.08,1.2,0));M.elements[13]=c.y0+(c.y1-c.y0)*e;m.setMatrixAt(i,M)});m.instanceMatrix.needsUpdate=true}
  if(GS===4)GG.children[0].material.uniforms.k.value=1+.6*w(3)}/* 화면에 맞추기 · 돌리기 · 확대 */
 const Z0=()=>matchMedia('(min-width:821px)').matches?.74:.86;const SC=new THREE.Vector3(-15,40,-2),SR=118;let rad=600,blocks=[],ang=-0.75,el=0.5,zf=Z0(),zg=zf,drag=null,pinch=null,angG=ang,elG=el,syG=SC.y,elMin=0.25,elMax=1.2;const PT=new Map();
 function rel(e){const a=e.getBoundingClientRect(),b=stage.getBoundingClientRect();return{l:a.left-b.left,t:a.top-b.top,r:a.right-b.left,b:a.bottom-b.top}}
@@ -861,6 +861,6 @@ html.pp2 .hm-pp{position:absolute;top:-10px;right:-12px;height:18px;padding:0 6p
 html.pp3 .hm-pp,html.pp4 .hm-pp{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);height:20px;border-radius:999px;font-size:11px;font-weight:700}
 html.pp3 .hm-pp{padding:0 8px;background:#F0FDFA;border:1px solid #99F6E4;color:#0F766E}html.pp3 .hm-pp .a{display:inline}html.pp3 .hm-pp .b{display:none}
 html.pp4 .hm-pp{padding:0 7px;background:rgba(15,23,42,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:10px}
-</style><script>if(/[?&]merge=\d/.test(location.search)){var mgS=document.createElement('script');mgS.src='mock/merge.js?v='+Date.now();document.body.appendChild(mgS)}if(/[?&]m2=/.test(location.search)){var m2S=document.createElement('script');m2S.src='mock/merge2.js?v='+Date.now();document.body.appendChild(m2S)}</script>
+</style><script>if(/[?&]merge=\d/.test(location.search)){var mgS=document.createElement('script');mgS.src='mock/merge.js?v='+Date.now();document.body.appendChild(mgS)}var m2S=document.createElement('script');m2S.src='home_ctrl.js?v=1';document.body.appendChild(m2S);</script>
 </body>
 </html>
