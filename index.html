@@ -121,8 +121,19 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   .app-bar{padding:0 8px 0 14px}
   .app-bar .lbl{display:none}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);z-index:10}
-  .tabbar{overflow-x:auto;scrollbar-width:none}.tabbar::-webkit-scrollbar{display:none}
-  .tabbar a{flex:1 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:var(--faint)}
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tabbar a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--faint);text-align:center;line-height:1.15;word-break:keep-all}
+  .tabbar a:nth-child(n+5):not(#tbMore){display:none}
+  .tabbar:has(a.on:nth-child(n+5):not(#tbMore)) a:nth-child(4){display:none}
+  .tabbar a.on:nth-child(n+5):not(#tbMore){display:flex!important;order:3}
+  #tbMore{order:9}
+  .tbsheet{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:11;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(15,23,42,.14);padding:16px;display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .tbsheet.on{display:grid}
+  .tbsheet a{min-height:68px;border-radius:14px;background:#F8FAFC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 2px;font-size:12.5px;font-weight:700;color:#334155;text-align:center;line-height:1.2;word-break:keep-all}
+  .tbsheet a svg{width:22px;height:22px}
+  .tbsheet a.on{background:#ECFDF5;color:#065F46}
+  .app-bar #appNm{display:block}
+  .app-bar button,.app-bar a.btn{height:44px;min-width:44px;justify-content:center}
   .tabbar a svg{width:22px;height:22px}
   .tabbar a.on{color:var(--text)}
 }
@@ -186,6 +197,7 @@ html.nv3.hasSub .main{margin-left:calc(var(--side) + 168px)}
   </section>
 </div>
 
+<div class="tbsheet" id="tbSheet"></div>
 <nav class="tabbar" id="tabbar"></nav>
 
 <script>
@@ -285,7 +297,11 @@ GROUPS.forEach(function(g){
 if(row) secs+='<div class="sec-row">'+row+'</div>';
 document.getElementById('nav').innerHTML=nav;
 document.getElementById('secs').innerHTML=secs;
-document.getElementById('tabbar').innerHTML=tabs;
+var sheet=tabs.replace(/^<a href="#home"[^]*?<\/a>/,'');
+document.getElementById('tabbar').innerHTML=tabs+'<a href="#" id="tbMore"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>전체</a>';
+document.getElementById('tbSheet').innerHTML=sheet;
+document.getElementById('tbMore').onclick=function(e){e.preventDefault();document.getElementById('tbSheet').classList.toggle('on');};
+document.getElementById('tbSheet').onclick=function(){this.classList.remove('on');};
 
 /* 화면 바꾸기 (한 번 연 프로그램은 다시 불러오지 않고 그대로 유지) */
 var frames={}, box=document.getElementById('frames'), loading=document.getElementById('loading');
