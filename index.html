@@ -729,7 +729,7 @@ const gFres=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,unif
  vertexShader:'varying vec3 vN;varying vec3 vV;void main(){vec4 w=modelMatrix*instanceMatrix*vec4(position,1.0);vN=normalize(mat3(modelMatrix*instanceMatrix)*normal);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'uniform float k;uniform vec3 c;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.0-abs(dot(normalize(vN),vV)),1.6);gl_FragColor=vec4(c,clamp(0.10+f*k,0.0,0.95));}'});
 function buildGlow(){GG.children.slice().forEach(c=>{GG.remove(c);if(c.geometry!==box)c.geometry.dispose();(Array.isArray(c.material)?c.material:[c.material]).forEach(m=>m.dispose())});GB=[];
- if(!GS)return;const L=[];Object.keys(WF).forEach(id=>WF[id].forEach(f=>gUnits(id,f).forEach(o=>L.push(o))));if(!L.length)return;
+ if(!GS)return;const L=[];Object.keys(WF).forEach(id=>WF[id].forEach(f=>gUnits(id,f).forEach(o=>L.push(o))));Object.keys(WF).forEach(id=>{if([...WF[id]].some(f=>f<0))inst.filter(o=>o.id===id&&o.f===1).forEach(o=>L.push(Object.assign({},o,{y:.45,h:.7,w:o.w+1.2,d:o.d+1.2})))});if(!L.length)return;
  if(GS===1)gIM(new THREE.MeshBasicMaterial({color:0x14B8A6,transparent:true,opacity:.3,depthWrite:false}),L,1.06,1.02);
  if(GS===2){const eg=new THREE.EdgesGeometry(box),pa=eg.attributes.position,arr=[],v=new THREE.Vector3();
   L.forEach(o=>{const M=gMx(o,1.05,o.h);for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(M);arr.push(v.x,v.y,v.z)}});eg.dispose();
