@@ -1,6 +1,6 @@
 /* 홈 + 3D 공정 현황 합치기 시안 (?merge=1~3) — 시안 확인용, 고르면 지움 */
 (function(){
-var N=+(new URLSearchParams(location.search).get('merge'))||1;if(N<1||N>3)N=1;
+if(innerWidth<821)return;var N=+(new URLSearchParams(location.search).get('merge'))||1;if(N<1||N>3)N=1;
 var R=document.documentElement;R.classList.add('mg');
 var NM=['모드전환','드로어형','포커스형'];
 var hs=document.createElement('style');hs.id='mg-hub';hs.textContent=
