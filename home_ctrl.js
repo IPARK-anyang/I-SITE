@@ -7,14 +7,14 @@ var css=document.createElement('style');css.id='m2-css';css.textContent=[
 '.hm-p2{display:none;font-style:normal}',
 'html.tg1 .hm-tg .p{display:inline-flex;align-items:center}',
 'html.tg1 .hm-p2{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding-left:8px;border-left:1px solid #CBD5E1;font-size:12px;font-weight:700;color:#475569}',
-'html.tg1 .hm-p2 i{width:6px;height:6px;border-radius:50%;background:#0F766E}html.tg1 .hm-p2 b{color:#0F766E;font-weight:800}',
-'html.tg2 .hm-tg .p{display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;padding:5px 8px;min-width:96px;border-color:rgba(15,118,110,.22)}',
+'html.tg1 .hm-p2 i{width:6px;height:6px;border-radius:50%;background:#1E3A5F}html.tg1 .hm-p2 b{color:#1E3A5F;font-weight:800}',
+'html.tg2 .hm-tg .p{display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;padding:5px 8px;min-width:96px;border-color:rgba(30,58,95,.22)}',
 'html.tg2 .hm-tg .p:not(:has(.hm-p2)){border-color:#E2E8F0;min-width:0}',
-'html.tg2 .hm-p2{display:inline-flex;align-items:center;gap:5px;background:#F0FDFA;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;color:#0F766E}',
+'html.tg2 .hm-p2{display:inline-flex;align-items:center;gap:5px;background:#F0F4F8;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;color:#1E3A5F}',
 'html.tg2 .hm-p2 i{display:none}html.tg2 .hm-p2 span{color:#475569;font-weight:600}',
-'html.tg3 .hm-tg .p{display:inline-flex;align-items:center;border-radius:8px;border-left:3px solid #0F766E;padding:3px 6px 3px 8px}',
+'html.tg3 .hm-tg .p{display:inline-flex;align-items:center;border-radius:8px;border-left:3px solid #1E3A5F;padding:3px 6px 3px 8px}',
 'html.tg3 .hm-tg .p:not(:has(.hm-p2)){border-left-color:#CBD5E1}',
-'html.tg3 .hm-p2{display:inline-flex;align-items:center;gap:4px;margin-left:6px;background:#CCFBF1;color:#0F766E;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:800}',
+'html.tg3 .hm-p2{display:inline-flex;align-items:center;gap:4px;margin-left:6px;background:#DCE4EE;color:#1E3A5F;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:800}',
 'html.tg3 .hm-p2 i{display:none}html.tg3 .hm-p2 span{font-weight:600}html.tg3 .hm-p2 span::before{content:"· "}',
 /* 조작 묶음 공통 */
 '#m2c{font-family:Pretendard,sans-serif;z-index:3}#m2c button{font:inherit;border:0;background:none;cursor:pointer;color:#475569}',
@@ -25,7 +25,7 @@ var css=document.createElement('style');css.id='m2-css';css.textContent=[
 'html.ui1 #m2c{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:64px;padding:6px;border-radius:32px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(15,23,42,.08);display:flex;flex-direction:column;align-items:center}',
 'html.ui1 #m2c .g{display:flex;flex-direction:column;gap:2px;padding:4px 0}html.ui1 #m2c .g+.g{border-top:1px solid #E2E8F0}',
 'html.ui1 #m2c .g button{width:52px;height:50px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:700}',
-'html.ui1 #m2c .g button:hover{background:#F0FDFA}html.ui1 #m2c .g button.on{background:#0F766E;color:#fff}',
+'html.ui1 #m2c .g button:hover{background:#F0F4F8}html.ui1 #m2c .g button.on{background:#1E3A5F;color:#fff}',
 'html.ui1 #m2c .m2menu{right:72px;bottom:0}',
 /* ② 오른쪽 위 카드 */
 'html.ui2 #m2c{position:absolute;right:20px;top:84px;width:180px;padding:10px;border-radius:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(15,23,42,.08)}',
@@ -34,7 +34,7 @@ var css=document.createElement('style');css.id='m2-css';css.textContent=[
 'html.ui2 #m2c .tr{display:flex;background:#F1F5F9;border-radius:10px;padding:3px;gap:2px}',
 'html.ui2 #m2c .tr button{flex:1;height:40px;border-radius:8px;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;white-space:nowrap}',
 'html.ui2 #m2c .tr.v button{height:48px}html.ui2 #m2c .tr.v svg{width:17px;height:17px}',
-'html.ui2 #m2c .tr button.on{background:#0F766E;color:#fff;box-shadow:0 2px 6px rgba(15,118,110,.25)}',
+'html.ui2 #m2c .tr button.on{background:#1E3A5F;color:#fff;box-shadow:0 2px 6px rgba(30,58,95,.25)}',
 'html.ui2 #m2c .tl{width:100%;height:40px;border-radius:10px;background:#F1F5F9;font-size:13px;font-weight:700;color:#334155!important}',
 'html.ui2 #m2c .m2menu{right:0;top:calc(100% + 8px)}',
 /* ③ 오른쪽 아래 캡슐 3개 */
@@ -42,7 +42,7 @@ var css=document.createElement('style');css.id='m2-css';css.textContent=[
 'html.ui3 #m2c .g{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(15,23,42,.08)}',
 'html.ui3 #m2c .g button{height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1.5px solid transparent}',
 'html.ui3 #m2c .g button svg{width:16px;height:16px}',
-'html.ui3 #m2c .g button.on{border-color:#0F766E;background:#F0FDFA;color:#0F766E;font-weight:800}',
+'html.ui3 #m2c .g button.on{border-color:#1E3A5F;background:#F0F4F8;color:#1E3A5F;font-weight:800}',
 'html.ui3 #m2c .m2menu{right:0;bottom:calc(100% + 8px)}',
 /* 동 패널 · 공정관리 화면 */
 '#m2F{border:0;background:#fff;display:none}',
@@ -61,7 +61,7 @@ var css=document.createElement('style');css.id='m2-css';css.textContent=[
 /* 모바일 ① 접는 동그라미 */
 ' html.ui1 #m2c{position:absolute;right:12px;top:8px;transform:none;width:auto;padding:0;border-radius:24px}',
 ' html.ui1 #m2c .fab{display:flex!important;width:44px;height:44px;align-items:center;justify-content:center;border-radius:22px}',
-' html.ui1 #m2c:not(.open) .g{display:none}html.ui1 #m2c.open{padding:6px}html.ui1 #m2c.open .fab{background:#0F766E;color:#fff}',
+' html.ui1 #m2c:not(.open) .g{display:none}html.ui1 #m2c.open{padding:6px}html.ui1 #m2c.open .fab{background:#1E3A5F;color:#fff}',
 ' html.ui1 #m2c .g button{width:48px;height:46px}',
 ' html.ui1 #m2c .m2menu{right:60px;top:0;bottom:auto}',
 /* 모바일 ② 날씨 아래 한 줄 */
@@ -79,7 +79,7 @@ var css=document.createElement('style');css.id='m2-css';css.textContent=[
 /* 시안 고르기 줄 */
 '#m2B{position:fixed;left:calc(50% + 116px);top:12px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.16);font-family:Pretendard,sans-serif}',
 '#m2B div{display:flex;align-items:center;gap:4px;white-space:nowrap}#m2B b{width:auto;padding-right:6px;font-size:12px;color:#475569;padding-left:8px}',
-'#m2B a{height:36px;padding:0 12px;border-radius:999px;background:#F1F5F9;font-size:12.5px;font-weight:600;color:#334155;display:inline-flex;align-items:center;text-decoration:none}#m2B a.on{background:#0F766E;color:#fff}',
+'#m2B a{height:36px;padding:0 12px;border-radius:999px;background:#F1F5F9;font-size:12.5px;font-weight:600;color:#334155;display:inline-flex;align-items:center;text-decoration:none}#m2B a.on{background:#1E3A5F;color:#fff}',
 'html.m2-full #m2B,html.m2-panel #m2B{display:none}','html.m2-full #m2c,html.m2-full .hm-top,html.m2-full .hm-side{visibility:hidden}',
 '@media (max-width:820px){#m2B{position:static;transform:none;margin:10px 12px 0;border-radius:14px;box-shadow:0 2px 8px rgba(15,23,42,.06)}#m2B div{overflow-x:auto;scrollbar-width:none}#m2B a{height:40px;flex:none}#m2B b{width:auto;flex:none}}'
 ].join('\n');
@@ -126,7 +126,7 @@ function start(){
   if(UI==3){var vs=document.createElement('div');vs.style.cssText='display:flex;gap:4px;padding:4px 4px 8px;border-bottom:1px solid #F1F5F9;margin-bottom:4px';vs.className='m3v';
     vs.innerHTML=VW.map(function(v){return '<button type="button" data-v="'+v[0]+'" style="flex:1;justify-content:center;height:44px">'+v[1]+'</button>'}).join('');M.insertBefore(vs,M.firstChild)}
   function paint(){C.querySelectorAll('[data-m]').forEach(function(b){b.classList.toggle('on',b.dataset.m===st.mode)});
-    C.querySelectorAll('[data-v]').forEach(function(b){var on=b.dataset.v===st.view;b.classList.toggle('on',on);if(b.closest('.m3v')){b.style.background=on?'#0F766E':'';b.style.color=on?'#fff':''}})}
+    C.querySelectorAll('[data-v]').forEach(function(b){var on=b.dataset.v===st.view;b.classList.toggle('on',on);if(b.closest('.m3v')){b.style.background=on?'#1E3A5F':'';b.style.color=on?'#fff':''}})}
   paint();
   C.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();
     if(b.classList.contains('fab')){C.classList.toggle('open');return}
@@ -145,7 +145,7 @@ function start(){
     ready=new Promise(function(res){F.addEventListener('load',function(){try{inner(F.contentDocument)}catch(x){}res()})});return ready}
   function inner(d){var s=d.createElement('style');s.textContent=
     'html.p{background:#fff}html.p body{overflow:auto}html.p .app{display:block!important;height:auto!important}html.p header,html.p .stage,html.p #mBot{display:none!important}html.p aside{display:flex!important;border:0!important;min-height:100vh}'+
-    'header h1{display:none!important}header{overflow-x:auto!important;scrollbar-width:none}html.p #mTop{display:block!important}.m2back{flex:none;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#F1F5F9}.m2back button{height:36px;padding:0 14px;border-radius:999px;border:0;background:none;font:600 13px Pretendard,sans-serif;color:#475569;cursor:pointer}.m2back button.on{background:#0F766E;color:#fff}';
+    'header h1{display:none!important}header{overflow-x:auto!important;scrollbar-width:none}html.p #mTop{display:block!important}.m2back{flex:none;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#F1F5F9}.m2back button{height:36px;padding:0 14px;border-radius:999px;border:0;background:none;font:600 13px Pretendard,sans-serif;color:#475569;cursor:pointer}.m2back button.on{background:#1E3A5F;color:#fff}';
     d.head.appendChild(s);var h=d.querySelector('header');if(h){var bk=d.createElement('div');bk.className='m2back';bk.innerHTML='<button type="button">현황</button><button type="button" class="on">공정관리</button>';bk.firstChild.onclick=function(){setMode('now')};h.insertBefore(bk,h.firstChild)}}
   function place(){if(!F)return;var desk2=desk.matches;
     if(R.classList.contains('m2-panel')){
