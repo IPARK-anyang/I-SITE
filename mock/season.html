@@ -373,7 +373,7 @@ window.addEventListener('message',function(e){
    프로그램이 자기 메뉴를 알려 주면 왼쪽 메뉴의 그 프로그램 아래에 펼치고, 누르면 그 화면으로 옮겨요.
    허브 왼쪽 메뉴가 보이는 넓은 화면에서는 프로그램 안의 메뉴를 숨겨요(menuOk.side). */
 var SUB={}, PEND={};
-var SUBAPPS=['health','license','returns','option','hoist','steel','quality','pour'];
+var SUBAPPS=['health','license','returns','option','hoist','steel','quality','pour','season'];
 /* 메시지를 보낸 창이 어느 프로그램 화면 안에 있는지 찾기 (Apps Script는 여러 겹) */
 function whoSent(w){ for(var n=0;n<6&&w;n++){ for(var k in frames){ try{ if(frames[k].contentWindow===w) return k; }catch(e){} } if(w===w.parent) break; try{ w=w.parent; }catch(e){ break; } } return ''; }
 function sideOn(){return window.matchMedia('(min-width:821px)').matches;}
