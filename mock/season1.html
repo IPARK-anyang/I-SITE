@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>한파·폭염 관리 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0}html{scrollbar-gutter:stable;overflow-y:scroll}
+body{background:#F3F4F6;color:#0F172A;font:400 14px/24px "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.01em;word-break:keep-all;padding-bottom:96px}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}[hidden]{display:none!important}
+main{max-width:1200px;margin:0 auto;padding:32px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}h1{margin:0;font-size:22px;line-height:32px;font-weight:800}
+h2{margin:0;font-size:16px;line-height:24px;font-weight:700;color:#334155}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:56px;padding:4px;border-radius:16px;background:#E2E8F0}
+.seg button{min-width:88px;height:48px;border-radius:12px;font-weight:700;color:#475569;white-space:nowrap}.seg button.on{background:#1E3A5F;color:#fff}
+.box{background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.05);padding:24px}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;min-height:48px;margin-bottom:16px}
+.btn{min-height:48px;padding:0 24px;border-radius:24px;background:#F1F5F9;font-weight:700;white-space:nowrap}.btn.p{background:#1E3A5F;color:#fff}.btn:hover{filter:brightness(.97)}
+.bs{display:flex;gap:8px}
+/* 현재 특보 */
+.al{display:grid;grid-template-columns:136px minmax(0,1fr) auto;align-items:center;gap:24px;margin-bottom:16px;padding:16px 24px}
+.lv{height:40px;border-radius:12px;font-size:16px;font-weight:800;line-height:40px;text-align:center;white-space:nowrap;background:#F1F5F9;color:#475569}.lv.l1{background:#FEF3C7;color:#92400E}.lv.l2,.lv.l3{background:#FEE2E2;color:#B91C1C}
+.al p{margin:0;font-size:16px;font-weight:600}
+/* 요약 */
+.sm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px;text-align:center}.sm .box{padding:16px}.sm span{display:block;color:#64748B;font-weight:600}.sm b{display:block;font-size:24px;line-height:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.tb{margin-bottom:16px}
+/* 할 일 */
+.tk{margin:0;padding:0;list-style:none}.tk li+li{border-top:1px solid #EEF1F5}
+.tk button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:16px;align-items:center;width:100%;min-height:56px;padding:8px 0;text-align:left;font-size:15px;font-weight:600}
+.tk i{width:24px;height:24px;border-radius:8px;border:2px solid #CBD5E1;display:grid;place-items:center}.tk .on i{background:#1E3A5F;border-color:#1E3A5F}.tk .on i::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg)}.tk .on{color:#64748B}
+/* 표 */
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}th,td{text-align:center;padding:8px 4px;vertical-align:middle}th{position:sticky;top:0;z-index:1;background:#F8FAFC;height:40px;color:#64748B;font-weight:600}td{height:64px;border-top:1px solid #EEF1F5}td b{font-weight:700}
+.co span{display:inline-block}.co span+span::before{content:"·";margin:0 4px}
+.st{width:88px;max-width:100%;min-height:44px;border-radius:12px;font-weight:700;background:#F1F5F9;color:#475569}.st.ok{background:#E6EDF5;color:#1E3A5F}.st.no{background:#FEE2E2;color:#B91C1C}
+/* 시간 */
+.hr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.one .hr{grid-template-columns:repeat(10,minmax(0,1fr))}.hr button{height:72px;border-radius:12px;background:#F1F5F9;color:#64748B;font-weight:700;line-height:20px}.hr small{display:block;font-size:12px;font-weight:600}.hr .on{background:#1E3A5F;color:#fff}
+.nt{margin:0 0 16px;font-weight:600;color:#475569}
+/* 자가진단표 종이 */
+.pw{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;background:#EEF1F5;border-radius:12px;padding:24px}
+.pp{width:100%;max-width:640px;background:#fff;padding:32px;color:#000;line-height:20px;box-shadow:0 2px 8px rgba(15,23,42,.1)}.pp h3{margin:0 0 16px;text-align:center;font-size:20px;line-height:32px}
+.pp th,.pp td{position:static;border:1px solid #333;height:40px;padding:4px 8px;font-size:13px;color:#000}.pp th{background:#F1F3F5;font-weight:700}.pp table+table{margin-top:16px}.pp .q td:nth-child(2){text-align:left}
+/* 배치 */
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.stk{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.g3{display:grid;grid-template-columns:224px minmax(0,1fr);gap:16px;align-items:start}
+.sp{display:grid;gap:8px;padding:16px}.sp button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px;align-items:center;min-height:72px;padding:8px 16px;border-radius:12px;text-align:left;font-weight:700}.sp em{width:32px;height:32px;border-radius:50%;background:#E2E8F0;color:#475569;font-style:normal;line-height:32px;text-align:center}.sp small{display:block;font-size:13px;line-height:16px;font-weight:600;color:#64748B}.sp .on{background:#E6EDF5}.sp .on em,.sp .ok em{background:#1E3A5F;color:#fff}
+.rs div{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-top:1px solid #EEF1F5;font-weight:600}.rs b{font-size:18px}
+/* 창 */
+dialog{width:560px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);border:0;border-radius:16px;padding:0;color:inherit}dialog::backdrop{background:rgba(15,23,42,.45)}
+.dh{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid #EEF1F5}.db{padding:0 24px}.df{position:sticky;bottom:0;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 24px}
+.qq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:8px 0;border-bottom:1px solid #EEF1F5}.yn{display:flex;gap:8px}.yn button{width:64px;height:44px;border-radius:12px;background:#F1F5F9;font-weight:700}.yn .on{background:#1E3A5F;color:#fff}.yn .on.y{background:#B91C1C}
+/* 시안 조작 */
+#mk{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;background:#0F172A;color:#fff}#mk button{height:44px;padding:0 16px;border-radius:12px;background:#334155;font-weight:700;white-space:nowrap}#mk .on{background:#fff;color:#0F172A}#mk span{width:1px;height:24px;background:#475569;margin:0 8px}
+@media (max-width:960px){.g2{grid-template-columns:minmax(0,1fr)}.hr{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media (max-width:820px){main{padding:16px}.hd{margin-bottom:16px}h1{font-size:20px}.hd .seg button{min-width:64px}.box{padding:16px}
+ .al{grid-template-columns:136px auto;justify-content:space-between;gap:8px 16px;padding:16px}.al p{grid-column:1/3;grid-row:2;font-size:15px}.al .btn{padding:0 16px}
+ .sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}.sm b{font-size:20px}
+ .g3{grid-template-columns:minmax(0,1fr)}.hr,.one .hr{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .bh .bs{width:100%}.bh .bs .btn{flex:1;padding:0 8px}
+ .tb button{min-width:0;white-space:normal;line-height:18px;font-size:13px}
+ .sp{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px}.sp button{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:8px;padding:8px 0}
+ .co span{display:block}.co span+span::before{content:none}td,th{font-size:13px;line-height:20px}.st{font-size:13px}
+ .pw{padding:8px}.pp{padding:16px 8px}.pp th,.pp td{font-size:12px;line-height:18px;padding:4px}
+ .db,.dh,.df{padding-left:16px;padding-right:16px}.yn button{width:52px}
+ #mk{display:grid;grid-template-columns:repeat(3,1fr)}#mk span{display:none}#mk button{padding:0;font-size:13px}#mk .w{grid-column:1/4}body{padding-bottom:144px}}
+#prt{display:none}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;padding:0}body>*:not(#prt){display:none!important}#prt{display:block}#prt .pp{max-width:none;box-shadow:none;padding:0;break-after:page}#prt .pp:last-child{break-after:auto}#prt .pp th,#prt .pp td{height:44px;font-size:14px;line-height:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<main><div class="hd"><h1>한파·폭염 관리</h1><div class="seg" id="ss"><button type="button" data-s="c">한파</button><button type="button" data-s="h">폭염</button></div></div>
+<section class="box al" id="al"></section><section class="sm" id="sm"></section><div id="bd"></div></main>
+<dialog id="dg"></dialog><div id="prt"></div>
+<div id="mk"><button type="button" data-n="1">1 탭</button><button type="button" data-n="2">2 한 화면</button><button type="button" data-n="3">3 시간 순서</button><span></span><button type="button" class="w">특보 바꿔 보기</button></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},Q=new URLSearchParams(location.search),S=Q.get('s')==='h'?'h':'c',N=+Q.get('n')||1,L=Q.has('l')?+Q.get('l'):1,T=0,P=0;
+var LV={c:['특보 없음','한파주의보','한파경보'],h:['특보 없음','폭염주의보','폭염경보','폭염중대경보']};
+var MSG={c:['기본 수칙 유지','방한구 착용 및 따뜻한 쉼터 이용','실외 작업 조정 및 건강 수시 확인'],h:['기본 수칙 유지','물 섭취, 그늘 휴식, 무더위 쉼터 이용','야외 작업 조정 및 온열질환 징후 확인','옥외작업 중지 및 온열질환 징후 확인']};
+var RS={c:['시간당 휴식 권장','시간당 10분 이상 휴식','시간당 15분 이상 휴식'],h:['휴식 권장','2시간마다 20분 이상 휴식','2시간마다 20분 이상 휴식','2시간마다 20분 이상 휴식']};
+/* [할 일, 0 작업 전 · 1 작업 중] — 한파는 사내 지침 HDCH-WI-16 체크리스트, 폭염은 초안 */
+var A0=['기상상황 및 예방조치 사항 근로자에게 제공',0];
+var HT=[A0,['민감군 작업 전 건강상태 확인',0],['보냉장구 지급',0],['시원한 물 제공',1],['냉방장치와 그늘이 있는 쉼터 운영',1],['2시간마다 20분 이상 휴식 제공',1]];
+var TK={c:[[A0,['업무담당자 지정 후 한랭질환 민감군 확인',0],['한랭질환 위험·증상·응급조치, 응급신고 교육',0],['비상연락망 관리',0],['응급처치 용품 구비 (체온계, 핫팩, 보온담요)',0],['외풍이 차단되고 난방이 가능한 휴게공간 확보',1]],
+ [A0,['따뜻한 옷과 방한장구 지급 및 착용 지도',0],['핫팩 등 방한용품 지급',0],['작업 시작 전 체온 유지 활동 후 투입',0],['따뜻한 물과 따뜻한 쉼터 제공',1],['매시간 휴식시간 제공 (10분 이상)',1],['옥외작업 단축 및 작업시간대 조정 (추운 시간대 민감군 옥외작업 금지)',1]],
+ [A0,['따뜻한 옷과 방한장구 지급 및 착용 지도',0],['핫팩 등 방한용품 지급',0],['작업 전 건강상태 철저히 점검, 체온 유지 활동 후 투입',0],['따뜻한 물과 따뜻한 쉼터 제공',1],['매시간 휴식시간 제공 (15분 이상)',1],['옥외작업 단축 및 작업시간대 조정 (추운 시간대 민감군 옥외작업, 난방기구 없는 실내작업 금지)',1]]],
+ h:[[A0,['온열질환 민감군 확인',0],['온열질환 증상·응급조치, 응급신고 교육',0],['비상연락망 관리',0],['보냉장구 구비',0],['시원한 물과 그늘 쉼터 준비',1]],HT.concat([['작업시간대 조정 및 옥외작업 단축',1]]),HT.concat([['오후 2~5시 옥외작업 중지',1]]),HT.concat([['옥외작업 중지',1]])]};
+var QS={c:['오늘 아침 체온이 평소보다 낮거나, 심한 오한을 느꼈다.','최근(지난 3일 이내) 감기, 독감, 발열 등 감염 증상이 있었다.','고혈압, 심장질환(협심증, 부정맥 등), 뇌혈관질환 등의 병력이 있다.','당뇨병, 갑상선 기능 저하, 레이노병(혈관 수축 질환) 등을 앓고 있다.','최근 수면 부족(6시간 이하) 또는 과도한 피로감을 느낀다.','작업 중 현기증, 실신, 극심한 손발 저림 또는 감각 이상을 경험한 적이 있다.','신규 배치자이거나, 올 겨울 첫 저온작업에 투입된다.','현재 복용 중인 약물이 체온조절에 영향을 줄 수 있다. (항고혈압제, 갑상선호르몬제 등)','과거에 저체온증, 동상 등 한랭질환을 경험한 적이 있다.'],
+ h:['오늘 아침 체온이 평소보다 높거나, 어지럼·두통을 느꼈다.','최근(지난 3일 이내) 감기, 독감, 발열 등 감염 증상이 있었다.','고혈압, 심장질환(협심증, 부정맥 등), 뇌혈관질환 등의 병력이 있다.','당뇨병, 갑상선질환, 신장질환 등을 앓고 있다.','최근 수면 부족(6시간 이하) 또는 과도한 피로감을 느낀다.','작업 중 어지럼, 실신, 근육경련을 경험한 적이 있다.','신규 배치자이거나, 올 여름 첫 더위 작업에 투입된다.','현재 복용 중인 약물이 체온조절에 영향을 줄 수 있다. (이뇨제, 항고혈압제 등)','과거에 열사병, 열탈진 등 온열질환을 경험한 적이 있다.']};
+/* 가짜 이름 */
+var PL=[['김가나','가나건설','철근','고혈압'],['이다라','가나건설','형틀','만 65세 이상'],['박마바','다라건설','미장','당뇨'],['최사아','다라건설','전기','신규 배치'],['정자차','가나건설','타설','고혈압'],['강카타','마바산업','배관','만 65세 이상'],['조파하','마바산업','비계','고소작업']];
+function mk(){return{t:{},r:{8:1,9:1,10:1},a:PL.map(function(_,i){return i<3?[0,0,i===2?1:0,0,0,0,0,0,0]:null})}}
+var D={c:mk(),h:mk()};
+function tk(){return TK[S][L]}
+function on(i){return !!D[S].t[L+'-'+i]}
+function done(p){var n=0,m=0;tk().forEach(function(x,i){if(p==null||x[1]===p){m++;if(on(i))n++}});return[n,m]}
+function sd(){return D[S].a.filter(Boolean).length}
+function rc(){return Object.keys(D[S].r).length}
+function DZ(){return S==='c'?'한랭질환':'온열질환'}
+function tasks(p){return '<ul class="tk">'+tk().map(function(x,i){return p!=null&&x[1]!==p?'':'<li><button type="button" class="'+(on(i)?'on':'')+'" data-t="'+i+'" aria-pressed="'+on(i)+'"><i></i><span>'+x[0]+'</span></button></li>'}).join('')+'</ul>'}
+function bh(t,b){return '<div class="bh"><h2>'+t+'</h2>'+(b?'<div class="bs">'+b+'</div>':'')+'</div>'}
+function ppl(){return '<table><thead><tr><th>이름</th><th>회사 · 공종</th><th>사유</th><th>자가진단</th></tr></thead><tbody>'+PL.map(function(x,i){var a=D[S].a[i],y=a&&a.indexOf(1)>=0;return '<tr><td><b>'+x[0]+'</b></td><td class="co"><span>'+x[1]+'</span><span>'+x[2]+'</span></td><td>'+x[3]+'</td><td><button type="button" class="st '+(a?y?'no':'ok':'')+'" data-p="'+i+'">'+(a?y?'확인 필요':'이상 없음':'미작성')+'</button></td></tr>'}).join('')+'</tbody></table>'}
+function rest(){var h='';for(var i=8;i<18;i++)h+='<button type="button" class="'+(D[S].r[i]?'on':'')+'" data-h="'+i+'">'+i+'시<small>'+(D[S].r[i]?'방송':'-')+'</small></button>';return '<p class="nt">'+RS[S][L]+'</p><div class="hr">'+h+'</div>'}
+function paper(x){var v=function(i){return x?x[i]:''};return '<div class="pp"><h3>작업 전 건강상태 자가진단표</h3><table><tr><th>이름</th><td>'+v(0)+'</td><th>소속</th><td>'+v(1)+'</td></tr><tr><th>생년월일</th><td></td><th>공종</th><td>'+v(2)+'</td></tr><tr><th>개인지병</th><td></td><th>기상특보</th><td>'+LV[S].slice(1).map(function(l,i){return (L===i+1?'☑ ':'☐ ')+l}).join('<br>')+'</td></tr></table><table class="q"><colgroup><col style="width:10%"><col style="width:58%"><col style="width:16%"><col style="width:16%"></colgroup><tr><th>No</th><th>점검항목</th><th>예</th><th>아니오</th></tr>'+QS[S].map(function(q,i){return '<tr><td>'+(i+1)+'</td><td>'+q+'</td><td>☐</td><td>☐</td></tr>'}).join('')+'</table></div>'}
+var B1='<button type="button" class="btn" data-x="ex">명단 내려받기</button>',B2='<button type="button" class="btn p" data-x="pr">자가진단표 출력</button>',B3='<button type="button" class="btn p" data-x="ad">방송 기록 추가</button>';
+function box(h,c){return '<section class="box '+(c||'')+'">'+h+'</section>'}
+function draw(){
+ document.querySelectorAll('#ss button').forEach(function(b){b.classList.toggle('on',b.dataset.s===S)});
+ document.querySelectorAll('#mk [data-n]').forEach(function(b){b.classList.toggle('on',+b.dataset.n===N)});
+ $('al').innerHTML='<div class="lv l'+L+'">'+LV[S][L]+'</div><p>'+MSG[S][L]+'</p><button type="button" class="btn" data-x="rf">특보 새로고침</button>';
+ var d=done(),K=[['할 일 이행',d[0]+' / '+d[1]],['민감군 인원',PL.length+'명'],['자가진단',sd()+' / '+PL.length],['휴식 방송',rc()+'회']],h='';
+ $('sm').hidden=N===3;$('sm').innerHTML=K.map(function(k){return '<div class="box"><span>'+k[0]+'</span><b>'+k[1]+'</b></div>'}).join('');
+ if(N===1){h='<div class="seg tb">'+['할 일 체크','민감군 명단','자가진단표','휴식 방송 기록'].map(function(t,i){return '<button type="button" class="'+(i===T?'on':'')+'" data-tb="'+i+'">'+t+'</button>'}).join('')+'</div>'+box([bh(LV[S][L]+' 할 일')+tasks(),bh(DZ()+' 민감군 '+PL.length+'명',B1)+ppl(),bh('자가진단표',B2)+'<div class="pw">'+paper()+'</div>',bh('휴식 방송 기록',B3)+rest()][T],'one')}
+ if(N===2)h='<div class="g2">'+box(bh(LV[S][L]+' 할 일')+tasks())+'<div class="stk">'+box(bh('휴식 방송 기록',B3)+rest())+box(bh(DZ()+' 민감군 '+PL.length+'명',B1+B2)+ppl())+'</div></div>';
+ if(N===3){var a=done(0),b=done(1),ST=[['작업 전','할 일 '+a[0]+'/'+a[1],a[0]===a[1]&&sd()===PL.length],['작업 중','할 일 '+b[0]+'/'+b[1],b[0]===b[1]],['작업 후','오늘 정리',0]];
+  h='<div class="g3"><nav class="box sp">'+ST.map(function(s,i){return '<button type="button" class="'+(i===P?'on ':'')+(s[2]?'ok':'')+'" data-st="'+i+'"><em>'+(i+1)+'</em><span>'+s[0]+'<small>'+s[1]+'</small></span></button>'}).join('')+'</nav><div class="stk">'+[box(bh('작업 전 할 일')+tasks(0))+box(bh(DZ()+' 민감군 자가진단 '+sd()+' / '+PL.length,B1+B2)+ppl()),box(bh('작업 중 할 일')+tasks(1))+box(bh('휴식 방송 기록',B3)+rest(),'one'),box(bh('오늘 정리',B1+B2)+'<div class="rs">'+[['현재 특보',LV[S][L]]].concat(K).map(function(k){return '<div>'+k[0]+'<b>'+k[1]+'</b></div>'}).join('')+'</div>')][P]+'</div></div>'}
+ $('bd').innerHTML=h;
+}
+var cur,an;
+function dlg(){var full=an.every(function(v){return v!=null});$('dg').innerHTML='<div class="dh"><h2>'+PL[cur][0]+' 자가진단</h2><button type="button" class="btn" data-x="cl">닫기</button></div><div class="db">'+QS[S].map(function(q,i){return '<div class="qq"><span>'+(i+1)+'. '+q+'</span><div class="yn"><button type="button" class="y '+(an[i]===1?'on':'')+'" data-q="'+i+'" data-v="1">예</button><button type="button" class="'+(an[i]===0?'on':'')+'" data-q="'+i+'" data-v="0">아니오</button></div></div>'}).join('')+'</div><div class="df"><button type="button" class="btn" data-x="no">모두 아니오</button><button type="button" class="btn p" data-x="sv" '+(full?'':'disabled style="opacity:.4"')+'>체크 저장</button></div>'}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset,i;
+ if(d.s){S=d.s;L=Math.min(L,LV[S].length-1);draw()}
+ else if(d.n){N=+d.n;draw();scrollTo(0,0)}
+ else if(b.className==='w'){L=(L+1)%LV[S].length;draw()}
+ else if(d.t){var k=L+'-'+d.t;D[S].t[k]=!D[S].t[k];draw()}
+ else if(d.tb){T=+d.tb;draw()}
+ else if(d.st){P=+d.st;draw()}
+ else if(d.h){if(D[S].r[d.h])delete D[S].r[d.h];else D[S].r[d.h]=1;draw()}
+ else if(d.p){cur=+d.p;an=(D[S].a[cur]||QS[S].map(function(){return null})).slice();dlg();$('dg').showModal();$('dg').scrollTop=0}
+ else if(d.q){var y=$('dg').scrollTop;an[d.q]=+d.v;dlg();$('dg').scrollTop=y}
+ else if(d.x==='cl')$('dg').close();
+ else if(d.x==='no'){an=an.map(function(){return 0});dlg()}
+ else if(d.x==='sv'){D[S].a[cur]=an.slice();$('dg').close();draw()}
+ else if(d.x==='ad'){for(i=8;i<18;i++)if(!D[S].r[i]){D[S].r[i]=1;break}draw()}
+ else if(d.x==='pr'){$('prt').innerHTML=PL.map(paper).join('');print()}
+ else if(d.x==='ex'||d.x==='rf'){var t=b.textContent;b.textContent='시안이에요';setTimeout(function(){b.textContent=t},1200)}});
+draw();
+})();
+</script></body></html>
