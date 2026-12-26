@@ -71,7 +71,7 @@ function start(){
  /* 칸 너비를 16의 배수로 */
  function snap(){var PC=MQ.matches;[wxb,lg,side].forEach(function(e){e.style.minWidth='';if(e===side)e.style.width=e.style.transform=e.style.left='';if(!e.offsetWidth||(e===side&&!PC))return;
    if(e===side){e.style.transform='none';e.style.left='0'}var w=Math.ceil(e.getBoundingClientRect().width/16-.01)*16;if(e===side){var W=hm.clientWidth;w=Math.min(w,Math.floor((W-32)/16)*16);e.style.width=w+'px';e.style.left='calc(50% - '+(W/2-Math.round((W-w)/32)*16)+'px)'}else e.style.minWidth=w+'px'})}
- function lay(){snap();HM.base=MQ.matches?{b:128}:{};if(R.classList.contains('m2-pm'))HM.refit();else HM.inset(HM.base);KEY=''}
+ function lay(){snap();HM.base=MQ.matches?{b:128}:{};if(R.classList.contains('m2-pm'))HM.refit();else HM.inset(HM.base);KEY=''}window.HVLAY=lay;
  new MutationObserver(lay).observe(document.getElementById('hmWv'),{childList:true});new MutationObserver(lay).observe(document.getElementById('hmAtt'),{childList:true});
  addEventListener('resize',lay);if(document.fonts)document.fonts.ready.then(lay);setTimeout(lay,1500);addEventListener('hashchange',function(){setTimeout(lay,60)});
  /* 매 화면마다: 작업자 자리 · 이름표가 양옆으로 잘리지 않게 */
