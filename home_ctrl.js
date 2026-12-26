@@ -46,7 +46,7 @@ var css=document.createElement('style');css.id='m2-css';css.textContent=[
 'html.ui3 #m2c .m2menu{right:0;bottom:calc(100% + 8px)}',
 /* 동 패널 · 공정관리 화면 */
 '#m2F{border:0;background:#fff;display:none}',
-'#m2H{display:none;align-items:center;gap:8px;padding:0 10px 0 16px;height:52px;background:#fff;border-bottom:1px solid #F1F5F9;font-family:Pretendard,sans-serif}',
+'#m2H{display:none;align-items:center;gap:8px;padding:0 10px 0 16px;height:48px;background:#fff;border-bottom:1px solid #F1F5F9;font-family:Pretendard,sans-serif}',
 '#m2H b{font-size:16px;font-weight:800}#m2H span{flex:1}#m2H button{min-width:44px;height:44px;border-radius:999px;border:0;background:#F1F5F9;cursor:pointer;font-size:15px;color:#475569}',
 'html.m2-panel #m2H{display:flex}html.m2-panel #m2F,html.m2-full #m2F{display:block}',
 '@media (min-width:821px){',
@@ -135,6 +135,8 @@ function start(){
     if(b.classList.contains('tb')||b.classList.contains('m3')){M.classList.toggle('on');return}
     if(b.dataset.t){M.classList.remove('on');tool(b.dataset.t)}});
   document.addEventListener('click',function(e){if(!e.target.closest('#m2c'))M.classList.remove('on')});
+  /* 창 너비가 바뀌어 PC ↔ 휴대폰 배치가 될 때 조작 버튼 자리도 옮김 */
+  if(UI==1)desk.addEventListener('change',function(){C.classList.remove('open');(desk.matches?hm:stg).appendChild(C);HM.refit()});
   HM.refit();if(HM.glow)HM.glow(GL);
   /* 공정 화면(3D 공정 현황) — 동 패널 · 공정관리 */
   var F=null,H=null,ready=null,pend=null;
@@ -150,7 +152,7 @@ function start(){
   function place(){if(!F)return;var desk2=desk.matches;
     if(R.classList.contains('m2-panel')){
       if(desk2){var w=C.offsetWidth||0,r=20+(UI==3?0:w+12);H.style.right=F.style.right=r+'px';H.style.left=F.style.left='auto';F.style.height=UI==3?'calc(100% - '+(236+C.offsetHeight+16)+'px)':''}
-      else{var tb=document.getElementById('tabbar'),th=tb?tb.offsetHeight:0,hh=Math.round(innerHeight*.72);F.style.bottom=th+'px';F.style.height=(hh-52)+'px';H.style.bottom=(th+hh-52)+'px';F.style.top='auto'}}
+      else{var tb=document.getElementById('tabbar'),th=tb?tb.offsetHeight:0,hh=Math.round(innerHeight*.72);F.style.bottom=th+'px';F.style.height=(hh-48)+'px';H.style.bottom=(th+hh-48)+'px';F.style.top='auto'}}
     if(R.classList.contains('m2-full')&&!desk2){var tb2=document.getElementById('tabbar');var h2=tb2?tb2.offsetHeight:0;F.style.top='0';F.style.bottom=h2+'px';F.style.height=(innerHeight-h2)+'px'}if(R.classList.contains('m2-full')&&desk2){F.style.height='';F.style.left=F.style.right=F.style.bottom=F.style.top=''}}
   addEventListener('resize',place);
   function openPanel(id){frame().then(function(){var d=F.contentDocument;d.documentElement.classList.add('p');var b=d.querySelector('#dongs [data-d="'+id+'"]');if(b)b.click();d.scrollingElement.scrollTop=0});
@@ -181,7 +183,7 @@ function start(){
     var pmTitle=function(){var e=document.getElementById('m2T');if(e)e.textContent='공정관리'+(curD?' · '+curD+'동':'')};
     var pmIns=function(){if(!desk.matches){HM.inset({m:1});return}HM.inset(PM==1?{r:496,l:110}:PM==3?{l:412}:{r:84,b:Math.round(hm.clientHeight*.42)+30})};
     var placePm=function(){if(!F)return;if(desk.matches){F.style.cssText='';H.style.cssText='';return}
-      var tb=document.getElementById('tabbar'),th=tb?tb.offsetHeight:0,hh=Math.round(innerHeight*.46);F.style.cssText='';H.style.cssText='';F.style.bottom=th+'px';F.style.height=(hh-52)+'px';F.style.top='auto';H.style.bottom=(th+hh-52)+'px'};
+      var tb=document.getElementById('tabbar'),th=tb?tb.offsetHeight:0,hh=Math.round(innerHeight*.46);F.style.cssText='';H.style.cssText='';F.style.bottom=th+'px';F.style.height=(hh-48)+'px';F.style.top='auto';H.style.bottom=(th+hh-48)+'px'};
     var hooked=false;
     setMode=function(m){st.mode=m;paint();
       if(m==='pm'){frame().then(function(){var d=F.contentDocument;d.documentElement.classList.add('p');
@@ -189,7 +191,7 @@ function start(){
           if(!curD){var b=d.querySelector('#dongs [data-d]');if(b){curD=b.dataset.d;b.click()}}else{var c=d.querySelector('#dongs [data-d="'+curD+'"]');if(c)c.click()}
           d.scrollingElement.scrollTop=0;pmTitle();if(pend){var x=pend;pend=null;x()}});
         R.classList.remove('m2-panel','m2-full');R.classList.add('m2-pm');H.classList.add('hm-c');F.classList.add('hm-c');pmTitle();placePm();pmIns()}
-      else{R.classList.remove('m2-pm','m2-full','m2-panel');HM.inset({});HM.refit()}};
+      else{R.classList.remove('m2-pm','m2-full','m2-panel');HM.inset(HM.base||{});HM.refit()}};
     closePanel=function(){if(R.classList.contains('m2-pm'))setMode('now');else R.classList.remove('m2-panel')};
     openPanel=function(id){curD=id;if(st.mode!=='pm')setMode('pm');else frame().then(function(){var b=F.contentDocument.querySelector('#dongs [data-d="'+id+'"]');if(b)b.click();pmTitle()})};
     tool=function(t){pend=function(){setTimeout(function(){var d=F.contentDocument,el=d.getElementById(t);if(!el)return;if(t==='asOf'){el.focus();try{el.showPicker()}catch(x){}}else el.click()},300)};
