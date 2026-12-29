@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>I-SITE 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="c.css?4"></head><body>
+<div class="app" id="app">
+<header class="top"><img src="logo.png" alt="IPARK 현대산업개발"><nav><button id="nHome" class="on">오늘</button><button id="nProg">프로그램</button></nav>
+<input class="find" id="find" placeholder="사람, 회사, 프로그램 찾기" autocomplete="off"><span class="wx"><i>12.30 수 · </i>영하 6도 맑음<i> · 풍속 2.5m/s</i></span></header>
+<main class="body" id="body"></main>
+<section class="prog" id="prog"><div class="ph"><button id="pBack">← 오늘로</button><span id="pNm"></span></div><iframe id="pf" title="프로그램"></iframe></section>
+</div>
+<div class="menu" id="menu"></div><div class="hits" id="hits"></div>
+<nav class="tab"><button id="tHome" class="on">오늘</button><button id="tFind">찾기</button><button id="tProg">프로그램</button></nav>
+<div class="toast" id="toast" role="status"><span></span><button>되돌리기</button></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const N=+(new URLSearchParams(location.search).get('n')||1),app=$('#app');app.classList.add('v'+N);
+const small=()=>innerWidth<=820;
+/* 연습 자료: 이름과 회사는 모두 지어낸 것 */
+const ORG=['가람건설','누리철근','다온형틀','라온전기','마루설비','바른도장'],JOB=['비계공','철근공','형틀공','전기공','배관공','도장공'];
+const KIND=['배치전·특수 진단서','일반 진단서','검진 기한 지남','상담 밀림','보호구 교육'];
+const M=[[9,12,4,2,6],[5,8,3,1,0],[14,11,2,3,9],[0,4,1,0,2],[3,2,0,1,0],[0,1,2,0,0]];
+const SN='김이박최정강조윤장임한오서신권황안송류홍'.split(''),GN='민준 서윤 도현 지우 현우 태경 성민 재훈 상철 영호 기태 동욱 수빈 진석 병찬 용식 해린 규호 창민 은재 우진 승환 덕수 경태'.split(' ');
+let P=[],k=0;M.forEach((r,o)=>r.forEach((n,d)=>{for(let i=0;i<n;i++,k++)P.push({id:k,nm:SN[(k*7)%20]+GN[(k*5+o)%24],o,d,late:d===4?0:Math.max(0,((k*13)%31)-6),st:0})}));
+const day=n=>{const x=new Date(2026,11,30-n);return String(x.getMonth()+1).padStart(2,'0')+'.'+String(x.getDate()).padStart(2,'0')};
+const PRG=[['보건',[['health','근로자 건강관리'],['rest','휴식시간 기록'],['msds','MSDS']]],['안전',[['returns','귀가조치'],['license','고소작업대 면허증']]],['건축',[['rebar','벽체 배근도'],['option','세대별 옵션 현황'],['hoist','호이스트 양중예약']]],['품질',[['quality','공인기관 의뢰시험 대장'],['mat','자재 공급원 승인 현황'],['pour','콘크리트 타설현황']]],['관리',[['steel','철근 계근 현황']]],['협력회사',[['docs','서류 제출함']]]];
+/* 되돌리기 */
+let undo=null,tt;function toast(m,u){undo=u;$('#toast span').textContent=m;$('#toast button').style.display=u?'':'none';$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),6000)}
+$('#toast button').onclick=()=>{if(undo)undo();$('#toast').classList.remove('on')};
+/* 프로그램 */
+$('#menu').innerHTML='<div class="in">'+PRG.map(g=>`<div><h3>${g[0]}</h3>${g[1].map(p=>`<a tabindex="0" data-p="${p[0]}">${p[1]}</a>`).join('')}</div>`).join('')+'</div>';
+function nav(t){$('#menu').classList.toggle('on',t==='prog');['Home','Prog'].forEach(x=>{const on=(x==='Prog')===(t==='prog'||t==='open');$('#n'+x).classList.toggle('on',on);$('#t'+x).classList.toggle('on',on)});if(t!=='prog'){$('#prog').style.display=t==='open'?'flex':'none';$('#body').style.display=t==='open'?'none':''}}
+function openP(id){const nm=PRG.flatMap(g=>g[1]).find(p=>p[0]===id)[1];$('#pNm').textContent=nm;const u='../new/'+id+'.html?embed=1&v=0';if($('#pf').getAttribute('src')!==u)$('#pf').src=u;app.classList.remove('dt');nav('open')}
+$('#menu').onclick=e=>{const a=e.target.closest('[data-p]');if(a)openP(a.dataset.p)};$('#menu').onkeydown=e=>{if(e.key==='Enter')e.target.click()};
+$('#nProg').onclick=$('#tProg').onclick=()=>nav($('#menu').classList.contains('on')?'home':'prog');
+$('#nHome').onclick=$('#tHome').onclick=$('#pBack').onclick=()=>{app.classList.remove('dt');nav('home');scrollTo(0,0)};
+/* 찾기 */
+function search(q,inp){const h=$('#hits');q=q.trim();if(!q){h.classList.remove('on');return}
+const a=P.filter(p=>p.nm.includes(q)||ORG[p.o].includes(q)).slice(0,8).map(p=>`<button data-w="${p.id}"><b>${p.nm}</b><span class="mut">${ORG[p.o]}</span></button>`),b=PRG.flatMap(g=>g[1]).filter(p=>p[1].includes(q)).map(p=>`<button data-p="${p[0]}"><b>${p[1]}</b><span class="mut">프로그램</span></button>`);
+h.innerHTML=b.concat(a).join('')||'<button disabled class="mut">찾는 이름이 없어요</button>';const r=inp.getBoundingClientRect();h.style.cssText=`left:${r.left}px;top:${r.bottom+4+scrollY}px;width:${r.width}px`;h.classList.add('on')}
+$('#find').oninput=e=>search(e.target.value,e.target);
+$('#hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#hits').classList.remove('on');$('#find').value='';if(b.dataset.p)openP(b.dataset.p);else if(b.dataset.w){nav('home');go(+b.dataset.w)}};
+document.addEventListener('click',e=>{if(!e.target.closest('#hits,.find,.q'))$('#hits').classList.remove('on')});
+$('#tFind').onclick=()=>{app.classList.remove('dt');nav('home');const i=$('.q input');if(i){i.focus();return}$('#body').insertAdjacentHTML('afterbegin','<div class="q" style="padding:16px 16px 0"><input class="find" style="display:block;width:100%;margin:0" placeholder="사람, 회사, 프로그램 찾기"></div>');const j=$('.q input');j.oninput=()=>search(j.value,j);scrollTo(0,0);j.focus()};
+let go=()=>{};
+const FACT='<div>출역<b>223명</b><span class="mut">어제보다 5명 많음</span></div><div>취약근로자 출근<b>4명</b><span class="mut">어제와 같음</span></div><div>타설<b>102동 18층</b><span class="mut">09시부터</span></div><div>호이스트<b>4건</b><span class="mut">어제 3건</span></div>';
+
+/* ───── 1 묶어서 처리 ───── */
+if(N===1){let so=2,sd=0,off=new Set();
+const grp=(o,d)=>P.filter(p=>!p.st&&(o<0||p.o===o)&&(d<0||p.d===d));
+const msg=l=>{const d=[...new Set(l.map(p=>KIND[p.d]))];return `[${so<0?'협력회사':ORG[so]}] 아래 ${l.length}명 ${d.length>2?'서류와 일정':d.join(', ')} 확인 부탁드립니다. 1월 6일까지 회신해 주세요.\n${l.map(p=>p.nm).join(', ')}`};
+go=id=>{const p=P[id];so=p.o;sd=p.d;off.clear();app.classList.add('dt');draw()};
+function draw(){const all=grp(-1,-1),late=all.filter(p=>p.late>0).length,l=grp(so,sd),on=l.filter(p=>!off.has(p.id));
+const cell=(o,d)=>{const g=grp(o,d),n=g.filter(p=>p.late>14).length;return `<td data-k="${KIND[d]}"><button data-c="${o},${d}" class="${o===so&&d===sd?'on':''} ${g.length?'':'z'}" ${g.length?'':'disabled'} aria-label="${ORG[o]} ${KIND[d]} ${g.length}명">${g.length||'0'}${n?`<small>2주 넘음 ${n}</small>`:''}</button></td>`};
+$('#body').innerHTML=`<section class="l scr"><h1>${all.length?`${new Set(all.map(p=>p.o)).size}개 회사에 요청할 일이 ${all.length}건 남았어요`:'오늘 요청할 일을 모두 끝냈어요'}</h1><p class="lead"><span class="r">기한 지남 ${late}건</span> · 오늘 요청함 ${P.filter(p=>p.st).length}건 · 어제 끝낸 일 23건</p>
+<div class="facts">${FACT}</div>
+<table class="mx"><tbody><tr><th>회사</th>${KIND.map(x=>`<th>${x}</th>`).join('')}</tr>${ORG.map((x,o)=>`<tr><td><button data-c="${o},-1" class="${o===so&&sd<0?'on':''}">${x}</button></td>${KIND.map((_,d)=>cell(o,d)).join('')}</tr>`).join('')}<tr class="sum"><td>합계</td>${KIND.map((_,d)=>`<td>${grp(-1,d).length}</td>`).join('')}</tr></tbody></table></section>
+<aside class="side"><div class="sh"><button class="back">← 목록</button><h2>${ORG[so]} · ${sd<0?'전체':KIND[sd]}</h2><p>${l.length?`${l.length}명에게 한 번에 요청해요`:'남은 사람이 없어요'}</p></div>
+<label class="allck"><input type="checkbox" id="ca" ${on.length===l.length&&l.length?'checked':''}>전체 고르기<span style="margin-left:auto">${on.length}명 고름</span></label>
+<div class="pp">${l.map(p=>`<label><input type="checkbox" data-i="${p.id}" ${off.has(p.id)?'':'checked'}><b>${p.nm}</b><span class="mut">${sd<0?KIND[p.d]:JOB[p.o]}</span><span class="${p.late?'r':'mut'}">${p.late?p.late+'일 지남':'예정'}</span></label>`).join('')}</div>
+<div class="msg"><textarea aria-label="보낼 문구">${on.length?msg(on):''}</textarea><div class="two"><button class="btn" id="cp" ${on.length?'':'disabled'}>문구 복사</button><button class="btn p" id="ok" ${on.length?'':'disabled'}>${on.length}명 요청함</button></div></div></aside>`;
+$$('[data-c]').forEach(b=>b.onclick=()=>{const y=$('.l').scrollTop;[so,sd]=b.dataset.c.split(',').map(Number);off.clear();app.classList.add('dt');draw();$('.l').scrollTop=y});
+$('#ca').onchange=e=>{off=new Set(e.target.checked?[]:l.map(p=>p.id));draw()};
+$$('[data-i]').forEach(c=>c.onchange=()=>{const y=$('.pp').scrollTop;c.checked?off.delete(+c.dataset.i):off.add(+c.dataset.i);draw();$('.pp').scrollTop=y});
+$('.back').onclick=()=>{app.classList.remove('dt')};
+$('#cp').onclick=()=>{const t=$('.msg textarea');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}toast('문구를 복사했어요')};
+$('#ok').onclick=()=>{const ids=on.map(p=>p.id),a=so,b=sd;ids.forEach(i=>P[i].st=1);
+if(!grp(so,sd).length){const nx=P.filter(p=>!p.st);if(nx.length){const c={};nx.forEach(p=>c[p.o+','+p.d]=(c[p.o+','+p.d]||0)+1);const same=Object.keys(c).filter(x=>x.startsWith(so+',')),pool=same.length?same:Object.keys(c);[so,sd]=pool.sort((x,y)=>c[y]-c[x])[0].split(',').map(Number)}}
+off.clear();draw();toast(`${ORG[a]} ${ids.length}명을 요청함으로 바꿨어요`,()=>{ids.forEach(i=>P[i].st=0);so=a;sd=b;draw()})}}
+draw()}
+
+/* ───── 2 사람 한 장 ───── */
+if(N===2){const W=[],seen={};P.slice().sort((a,b)=>(a.id*37)%105-(b.id*37)%105).forEach(p=>{if(!seen[p.nm]&&W.length<26){seen[p.nm]=1;W.push({...p,todo:[{t:KIND[p.d]+(p.d<2?' 받기':p.d===3?' 상담하기':p.d===4?' 하기':''),l:p.late,ok:0},...(p.id%3===0?[{t:'혈압 다시 재기',l:0,ok:0}]:[])],memo:[],age:38+p.id%27})}});
+W.forEach(w=>w.todo.forEach(t=>t.t=t.t.replace('검진 기한 지남','특수검진 받게 하기').replace('상담 밀림 상담하기','건강상담 하기')));
+W.sort((a,b)=>b.late-a.late);let cur=W[0].id,q='';
+go=id=>{const nm=P[id].nm,w=W.find(x=>x.nm===nm);cur=w?w.id:cur;app.classList.add('dt');draw()};
+const left=()=>W.filter(w=>w.todo.some(t=>!t.ok));
+function list(){const L=W.filter(w=>q?(w.nm.includes(q)||ORG[w.o].includes(q)):(w.todo.some(t=>!t.ok)||w.id===cur));
+$('.cap').innerHTML=`<span>${q?'찾은 사람':'오늘 챙길 사람'}</span><span>${L.length}명</span>`;
+$('.ls').innerHTML=L.map(w=>{const t=w.todo.find(t=>!t.ok);return `<button data-w="${w.id}" class="${w.id===cur?'on':''}"><b>${w.nm}</b><span class="mut">${ORG[w.o]}</span><span class="${!t?'g':t.l?'r':'mut'}">${!t?'끝남':t.l?t.l+'일 지남':'예정'}</span></button>`}).join('')||'<p class="cap">찾는 사람이 없어요</p>'}
+function draw(){const w=W.find(x=>x.id===cur),bp=[142,138,145,136,133,131].map(x=>x-(w.id*7)%18),pts=bp.map((v,i)=>[14+i*62,70-(v-105)*1.25]);
+if(!$('.ls')){$('#body').innerHTML='<section class="l"><div class="q"><input placeholder="이름이나 회사로 찾기" aria-label="이름이나 회사로 찾기"></div><div class="cap"></div><div class="ls"></div></section><section class="m scr"></section>';$('.q input').oninput=e=>{q=e.target.value.trim();list()};$('.ls').onclick=e=>{const b=e.target.closest('[data-w]');if(b){cur=+b.dataset.w;app.classList.add('dt');draw();$('.m').scrollTop=0}}}
+const y=$('.ls').scrollTop;list();$('.ls').scrollTop=y;
+$('.m').innerHTML=`<button class="back">← 목록</button><div class="hd"><div><h1>${w.nm}</h1><p class="lead">${ORG[w.o]} · ${JOB[w.o]} · 만 ${w.age}세 · 오늘 06:${40+w.id%19} 출근</p></div><div class="acts"><button class="btn" id="pv">이전 사람</button><button class="btn" id="nx">다음 사람</button></div></div>
+<div class="need"><ul>${w.todo.map((t,i)=>`<li class="${t.ok?'done':''}"><span>${t.t}</span><span class="${t.ok?'g':t.l?'r':'mut'}">${t.ok?'오늘 끝냄':t.l?`기한 ${day(t.l)} · ${t.l}일 지남`:'오늘까지'}</span><button class="btn ${t.ok?'':'p'}" data-t="${i}">${t.ok?'되돌리기':'끝냄'}</button></li>`).join('')}</ul></div>
+<div class="cols"><section><h2>건강진단</h2><table class="kv"><tr><td>배치전·특수</td><td>${w.d===0?'<span class="r">아직 안 냄</span>':'2026.07.14 · 소음 · 정상A'}</td></tr><tr><td>일반</td><td>${w.d===1?'<span class="r">아직 안 냄</span>':'2026.03.09 · 정상B'}</td></tr><tr><td>다음 검진</td><td>${w.d===2?`<span class="r">${day(w.late)} 지남</span>`:'2027.01.14 특수검진'}</td></tr></table></section>
+<section><h2>혈압<span>최근 6번</span></h2><svg viewBox="0 0 340 100" width="100%" style="max-width:380px;margin-top:10px" role="img" aria-label="최근 혈압 ${bp.join(', ')}"><path d="M14 ${70-35*1.25}H324" stroke="#CBD5E1" stroke-dasharray="3 4"/><text x="338" y="${74-35*1.25}" font-size="11" fill="#475569" text-anchor="end">140</text><polyline points="${pts.map(p=>p.join()).join(' ')}" fill="none" stroke="#1E3A5F" stroke-width="2"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#1E3A5F"/><text x="${p[0]}" y="${p[1]+19}" font-size="12" font-weight="600" text-anchor="middle" fill="#0F172A">${bp[i]}</text>`).join('')}</svg></section>
+<section><h2>안전<span>보호구 · 자격 · 귀가조치</span></h2><table class="kv"><tr><td>보호구 교육</td><td>${w.d===4?'<span class="r">아직 안 함</span>':'2026.11.02 교육과 지급'}</td></tr><tr><td>고소작업대 면허</td><td>${w.id%2?'있음 · 2027.05까지':'없음'}</td></tr><tr><td>귀가조치</td><td>${w.id%5?'없음':'1회 · 2026.10.21 안전고리 미체결'}</td></tr></table></section>
+<section><h2>출근<span>최근 2주</span></h2><div class="days">${[...Array(14)].map((_,i)=>{const n=13-i,dw=new Date(2026,11,30-n).getDay();return `<span><i class="${dw===0||(n+w.id)%9===4?'x':''}"></i>${30-n}</span>`}).join('')}</div></section>
+<section style="grid-column:1/-1"><h2>메모</h2>${w.memo.map(m=>`<p style="padding:11px 0;border-bottom:1px solid var(--line)"></p>`).join('')}<div class="memo"><input placeholder="상담 내용이나 다음에 볼 것" aria-label="메모"><button class="btn" id="mm">남기기</button></div></section></div>`;
+$$('.m section p').forEach((e,i)=>e.textContent='12.30 '+w.memo[i]);
+$('.back').onclick=()=>app.classList.remove('dt');
+const step=d=>{const L=$$('.ls [data-w]').map(b=>+b.dataset.w),i=L.indexOf(cur);cur=L[(i+d+L.length)%L.length];draw();$('.m').scrollTop=0;const o=$('.ls .on');if(o)o.scrollIntoView({block:'nearest'})};$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
+$$('[data-t]').forEach(b=>b.onclick=()=>{const t=w.todo[b.dataset.t];t.ok=t.ok?0:1;draw();if(t.ok)toast(`${w.nm} · ${t.t} 끝냈어요`,()=>{t.ok=0;cur=w.id;draw()})});
+const add=()=>{const v=$('.memo input').value.trim();if(v){w.memo.unshift(v);draw()}};$('#mm').onclick=add;$('.memo input').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)add()}}
+draw();app.classList.remove('dt')}
+
+/* ───── 3 하루 시간표 ───── */
+if(N===3){const D=['101동','102동','103동','104동','201동','202동','203동','204동'],XY=[[58,4],[78,13],[72,24],[42,7],[33,17],[55,20],[20,31],[9,22]];
+const E=[['me',7,8,'안전조회','전체 223명 · 정문'],['me',9,10,'취약근로자 상담','한도현 · 가람건설 · 혈압 152'],['me',11,12,'진단서 독촉','다온형틀 14명'],['me',13.5,15,'보호구 교육','가람건설 6명 · 교육장'],['me',16,17,'휴게실 온도','3곳 · 어제 18도'],
+[0,7,11,'철근 배근','15층 · 12명','w'],[0,13,14,'호이스트','철근 2톤 · 누리철근','h'],[1,9,14,'콘크리트 타설','18층 · 320㎥ · 24명','c'],[2,8,10,'호이스트','석고보드 · 라온전기','h'],[2,10,17,'내부 마감','9층 · 18명','w'],[3,7,12,'형틀 해체','12층 · 9명','w'],[4,9,12,'콘크리트 타설','7층 · 180㎥ · 16명','c'],[4,13,15,'호이스트','유로폼 · 다온형틀','h'],[5,7,16,'형틀 조립','21층 · 21명','w'],[6,14,17,'콘크리트 타설','5층 · 210㎥ · 18명','c'],[7,8,12,'설비 배관','3층 · 7명','w'],[7,13,14.5,'호이스트','배관재 · 마루설비','h']].map((e,i)=>({i,r:e[0],a:e[1],b:e[2],t:e[3],s:e[4],c:e[5]||'c',ok:e[0]==='me'&&e[1]===7}));
+const DUE=[14,0,0,6,9,12,3,4,2,7],NOW=10+20/60;let sel={e:1},dg=null;
+const hm=x=>String(Math.floor(x)).padStart(2,'0')+':'+(x%1?'30':'00'),nm=e=>e.r==='me'?'보건':D[e.r];
+go=id=>{const p=P[id];sel={w:p};app.classList.add('dt');draw()};
+function side(){const back='<button class="back">← 시간표</button>',site=o=>`<div class="site"><img src="site3d.webp" alt="단지 모습">${D.map((d,i)=>`<button data-d="${i}" class="${i===o?'on':''}" style="left:${Math.max(8,Math.min(92,XY[i][0]))}%;top:${XY[i][1]+2}%">${d}</button>`).join('')}</div>`;
+if(sel.d!=null){const l=E.filter(e=>e.r===sel.d);return back+site(sel.d)+`<h2>${D[sel.d]}</h2><table class="kv">${l.map(e=>`<tr><td>${hm(e.a)}~${hm(e.b)}</td><td><b>${e.t}</b><br><span class="mut">${e.s}</span></td></tr>`).join('')}</table>`}
+if(sel.w)return back+`<h2>${sel.w.nm}</h2><p class="mut">${ORG[sel.w.o]} · ${JOB[sel.w.o]}</p><table class="kv"><tr><td>챙길 것</td><td>${KIND[sel.w.d]}</td></tr><tr><td>기한</td><td>${sel.w.late?`<span class="r">${sel.w.late}일 지남</span>`:'예정'}</td></tr></table>`;
+if(sel.k!=null){const l=P.filter(p=>p.id%10===sel.k).slice(0,DUE[sel.k]);return back+`<h2>${lab(sel.k)} 기한 ${DUE[sel.k]}명</h2><table class="kv">${l.map(p=>`<tr><td>${p.nm}</td><td>${KIND[p.d]}<br><span class="mut">${ORG[p.o]}</span></td></tr>`).join('')||'<tr><td colspan="2">이날 기한인 사람이 없어요</td></tr>'}</table>`}
+const e=E[sel.e];return back+`<div><p class="mut">${hm(e.a)}~${hm(e.b)} · ${nm(e)}</p><h2>${e.t}</h2><p style="margin-top:6px">${e.s}</p></div>${e.r==='me'?`<div class="two" style="margin:0"><button class="btn" id="mv" ${e.ok||e.b>=18?'disabled':''}>1시간 미루기</button><button class="btn p" id="dn">${e.ok?'되돌리기':'끝냄'}</button></div>`:''}${site(e.r==='me'?-1:e.r)}`}
+const lab=i=>{const x=new Date(2026,11,30+i);return `${x.getMonth()+1}.${x.getDate()} ${'일월화수목금토'[x.getDay()]}`};
+function draw(){const mine=E.filter(e=>e.r==='me'),nx=mine.filter(e=>!e.ok).sort((a,b)=>a.a-b.a)[0],bar=e=>`<button class="bar ${e.c} ${sel.e===e.i?'on':''} ${e.ok?'done':''}" data-e="${e.i}" style="left:${(e.a-6)/12*100}%;width:calc(${(e.b-e.a)/12*100}% - 3px)" title="${e.t} · ${e.s}">${e.t.replace("취약근로자 상담","건강 상담")}</button>`;
+$('#body').innerHTML=`<section class="l scr"><h1>${nx?`${nx.a<NOW?'지금 할 일':'다음은 '+hm(nx.a)}, ${nx.t}`:'오늘 내 일을 모두 끝냈어요'}</h1><p class="lead">출역 223명, 어제보다 5명 많음 · 타설 3곳 · 호이스트 4건 · 남은 내 일 ${mine.filter(e=>!e.ok).length}건</p>
+<div class="gt"><div class="gr gh"><span></span><div class="gl">${[...Array(12)].map((_,i)=>`<span>${i+6}시</span>`).join('')}</div></div>
+<div class="gr me"><span>내 일</span><div class="gl">${mine.map(bar).join('')}</div></div>
+${D.map((d,i)=>`<div class="gr ${sel.d===i?'on':''}"><button data-d="${i}">${d}</button><div class="gl">${E.filter(e=>e.r===i).map(bar).join('')}</div></div>`).join('')}
+<div class="now" style="left:calc(76px + (100% - 76px) * ${(NOW-6)/12})"><span>10:20</span></div></div>
+<div class="key"><span><i style="background:#1E3A5F"></i>타설 · 내 일</span><span><i style="border:1px solid #1E3A5F"></i>호이스트</span><span><i style="background:#CBD5E1"></i>작업</span></div>
+<div class="ag">${E.slice().sort((a,b)=>a.a-b.a).map((e,i,A)=>`${e.a>NOW&&A[i-1]&&A[i-1].a<=NOW?'<div class="n">지금 10:20</div>':''}<button data-e="${e.i}" class="${e.r==='me'?'me':''}"><span class="mut">${hm(e.a)}</span><span><b style="${e.ok?'text-decoration:line-through;font-weight:500':''}">${e.r==='me'?'':D[e.r]+' '}${e.t}</b><br><span class="mut">${e.s}</span></span></button>`).join('')}</div>
+<div class="wk"><h2>기한이 돌아오는 사람</h2><div class="wd">${DUE.map((n,i)=>`<button data-k="${i}" class="${sel.k===i?'on':''}">${i?lab(i):'오늘'}<b>${n}</b></button>`).join('')}</div></div></section><aside class="side scr">${side()}</aside>`;
+const keep=f=>()=>{const y=$('.l').scrollTop;f();draw();$('.l').scrollTop=y};
+$$('[data-e]').forEach(b=>b.onclick=keep(()=>{sel={e:+b.dataset.e};app.classList.add('dt')}));$$('[data-d]').forEach(b=>b.onclick=keep(()=>{sel={d:+b.dataset.d};app.classList.add('dt')}));$$('[data-k]').forEach(b=>b.onclick=keep(()=>{sel={k:+b.dataset.k};app.classList.add('dt')}));
+$('.back').onclick=()=>app.classList.remove('dt');
+if($('#dn'))$('#dn').onclick=keep(()=>{const e=E[sel.e];e.ok=!e.ok;if(e.ok){const n=mine.filter(x=>!x.ok).sort((a,b)=>a.a-b.a)[0];toast(e.t+' 끝냈어요',()=>{e.ok=false;sel={e:e.i};draw()});if(n)sel={e:n.i}}});
+if($('#mv'))$('#mv').onclick=keep(()=>{const e=E[sel.e];e.a++;e.b++;toast(`${hm(e.a)}로 미뤘어요`,()=>{e.a--;e.b--;draw()})})}
+draw()}
+</script></body></html>

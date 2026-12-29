@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>보건관리 업무 홈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root {
+  --ink: #0F172A;
+  --sub: #475569;
+  --line: #E2E8F0;
+  --bg: #F3F4F6;
+  --white: #FFFFFF;
+  --navy: #1E3A5F;
+  --red: #E5484D;
+  --amber: #F5A524;
+  --green: #2BA672;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Pretendard', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+button, input { font-family: inherit; font-size: 14px; color: var(--ink); }
+button {
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+button:focus-visible, input:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.topbar-in {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.brand-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.meta-line { font-size: 13px; color: var(--sub); }
+.top-tools { display: flex; align-items: center; gap: 8px; }
+.search-box {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  min-height: 44px;
+  padding: 0 12px;
+  width: 240px;
+}
+.search-box:focus { background: var(--white); border-color: var(--navy); }
+.btn-outline { border-color: var(--line); background: var(--white); }
+.btn-outline:hover { border-color: var(--navy); }
+.btn-primary { background: var(--navy); color: var(--white); font-weight: 600; }
+.btn-primary:hover { opacity: 0.92; }
+.btn-ghost { color: var(--sub); }
+.btn-ghost:hover { color: var(--ink); background: var(--bg); }
+.mob-only { display: none; }
+
+.nav-strip {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.nav-in {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.core-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.core-btn {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.core-btn.active { color: var(--ink); border-bottom-color: var(--navy); }
+.core-btn:hover { color: var(--ink); }
+
+.all-drawer {
+  display: none;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.all-drawer.open { display: block; }
+.all-drawer-in {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 24px 20px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.prog-group h3 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.prog-link {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 8px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--ink);
+  text-align: left;
+}
+.prog-link:hover, .prog-link.active { background: var(--bg); font-weight: 600; }
+
+.wrap { max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; }
+
+.kpi-bar {
+  background: var(--white);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+.kpi-cell {
+  padding: 14px 18px;
+  border-right: 1px solid var(--line);
+}
+.kpi-cell:last-child { border-right: 0; }
+.kpi-label { font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+.kpi-val { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.kpi-diff { font-size: 12px; color: var(--sub); margin-top: 2px; }
+.kpi-diff.warn { color: var(--red); font-weight: 600; }
+
+.focus-bench {
+  background: var(--white);
+  border: 1px solid var(--navy);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.focus-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.focus-kicker { font-size: 12px; font-weight: 700; color: var(--navy); }
+.focus-progress { font-size: 13px; color: var(--sub); }
+.focus-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: end;
+}
+.focus-title { font-size: 22px; font-weight: 700; margin: 6px 0; letter-spacing: -0.02em; }
+.focus-meta { font-size: 14px; color: var(--sub); display: flex; gap: 16px; flex-wrap: wrap; }
+.focus-meta strong { color: var(--ink); font-weight: 600; }
+.focus-actions { display: flex; flex-direction: column; gap: 10px; }
+.memo-input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  padding: 0 12px;
+  background: var(--bg);
+}
+.memo-input:focus { background: var(--white); border-color: var(--navy); }
+.action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.action-row .btn-primary { flex: 1; }
+
+.undo-bar {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 8px 16px;
+  margin-bottom: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.undo-bar.show { display: flex; }
+
+.status-txt { font-size: 12px; font-weight: 700; }
+.st-overdue { color: var(--red); }
+.st-soon { color: var(--amber); }
+.st-normal { color: var(--sub); }
+.st-done { color: var(--green); }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.panel { background: var(--white); border: 1px solid var(--line); }
+.panel-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.panel-title { font-size: 16px; font-weight: 700; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--sub);
+  font-size: 13px;
+}
+.tab-btn.active { color: var(--ink); border-bottom-color: var(--navy); font-weight: 700; }
+
+.task-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1.3fr) 120px 88px 96px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.task-row:last-child { border-bottom: 0; }
+.task-row:hover { background: var(--bg); }
+.task-row.selected { background: var(--bg); outline: 1px solid var(--navy); outline-offset: -1px; }
+.task-row.done-row { opacity: 0.62; }
+.t-name { font-weight: 600; }
+.t-sub { font-size: 12px; color: var(--sub); }
+.t-due { font-size: 13px; color: var(--sub); text-align: right; }
+.row-act { justify-self: end; border: 1px solid var(--line); background: var(--white); font-size: 13px; padding: 0 10px; }
+.row-act:hover { border-color: var(--navy); }
+
+.map-wrap { padding: 14px 18px 18px; }
+.map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1150 / 920;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.map-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bldg-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-height: 36px;
+  padding: 4px 8px;
+  background: var(--white);
+  border: 1px solid var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  flex-direction: column;
+  gap: 1px;
+}
+.bldg-pin.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.bldg-pin.has-alert { border-color: var(--red); }
+.bldg-sub { font-size: 11px; font-weight: 500; opacity: 0.85; }
+.map-legend {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sub);
+  flex-wrap: wrap;
+}
+
+.prog-view { background: var(--white); border: 1px solid var(--line); }
+.prog-table { width: 100%; border-collapse: collapse; }
+.prog-table th, .prog-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.prog-table th { font-size: 12px; color: var(--sub); background: var(--bg); font-weight: 600; }
+
+.empty-box { padding: 32px 18px; text-align: center; color: var(--sub); }
+
+@media (max-width: 1024px) {
+  .all-drawer-in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi-cell { border-bottom: 1px solid var(--line); }
+  .focus-grid { grid-template-columns: 1fr; gap: 14px; }
+  .work-grid { grid-template-columns: 1fr; }
+  .task-row { grid-template-columns: 72px minmax(0, 1fr) 110px 84px 92px; }
+}
+
+@media (max-width: 640px) {
+  .topbar-in { padding: 8px 14px; }
+  .nav-strip { display: none; }
+  .mob-only { display: inline-flex; }
+  .desk-only { display: none; }
+  .brand-title { font-size: 16px; }
+  .meta-line { width: 100%; font-size: 12px; }
+  .search-box { width: 100%; }
+  .wrap { padding: 12px 14px 36px; }
+  .all-drawer-in { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 14px 18px; }
+  .kpi-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell { padding: 12px; }
+  .kpi-val { font-size: 17px; }
+  .focus-bench { padding: 16px 14px; }
+  .focus-title { font-size: 18px; }
+  .task-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+    padding: 14px;
+  }
+  .t-col-co, .t-due { text-align: left; }
+  .row-act { grid-column: 2; grid-row: 1 / span 2; }
+  .bldg-pin { padding: 3px 6px; font-size: 11px; }
+  .prog-table th:nth-child(3), .prog-table td:nth-child(3) { display: none; }
+}
+.bldg-pin{transform:translate(-50%,-15%)!important}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <button class="brand-title" style="padding:0;min-height:44px" onclick="openProgram('home')">보건관리 업무</button>
+      <span class="meta-line">2026년 12월 30일 수요일 · 영하 6도 맑음 · 풍속 2.5m/s</span>
+    </div>
+    <div class="top-tools">
+      <input id="searchInput" class="search-box desk-only" type="search" placeholder="이름, 회사, 프로그램 찾기">
+      <button class="btn-outline desk-only" id="drawerBtn" onclick="toggleDrawer()">전체 프로그램 14</button>
+      <button class="btn-outline mob-only" id="mobMenuBtn" onclick="toggleDrawer()">메뉴</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-strip" aria-label="자주 쓰는 프로그램">
+  <div class="nav-in">
+    <div class="core-nav" id="coreNav"></div>
+    <span class="meta-line" id="pendingSummary"></span>
+  </div>
+</nav>
+
+<section class="all-drawer" id="allDrawer" aria-label="전체 프로그램 목록">
+  <div class="wrap" style="padding:12px 14px 0" id="mobSearchWrap">
+    <input id="mobSearchInput" class="search-box mob-only" type="search" placeholder="이름, 회사, 프로그램 찾기">
+  </div>
+  <div class="all-drawer-in" id="drawerGrid"></div>
+</section>
+
+<main class="wrap">
+  <div id="homeView">
+    <section class="kpi-bar" aria-label="오늘 현장 현황">
+      <div class="kpi-cell">
+        <div class="kpi-label">출역 인원</div>
+        <div class="kpi-val">312명</div>
+        <div class="kpi-diff">어제 298명 (+14)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">취약근로자 출근</div>
+        <div class="kpi-val">4명</div>
+        <div class="kpi-diff warn">상담 밀림 2건</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">오늘 타설</div>
+        <div class="kpi-val">102동 18층 외 2곳</div>
+        <div class="kpi-diff">102동 · 201동 · 203동</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">호이스트 예약</div>
+        <div class="kpi-val">14건</div>
+        <div class="kpi-diff">전일 12건 (+2)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">미조치 불량</div>
+        <div class="kpi-val">3건</div>
+        <div class="kpi-diff warn">목표 0건</div>
+      </div>
+    </section>
+
+    <div class="undo-bar" id="undoBar">
+      <span id="undoMsg"></span>
+      <button class="btn-outline" onclick="undoLast()">되돌리기</button>
+    </div>
+
+    <section class="focus-bench" id="focusBench" aria-label="지금 처리할 일"></section>
+
+    <section class="work-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" id="listTitle">오늘 할 일 11건</h2>
+          <div class="tabs" id="filterTabs"></div>
+        </div>
+        <div id="taskList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">동별 현황</h2>
+          <button class="btn-ghost" id="clearBldgBtn" style="display:none" onclick="selectBldg(null)">전체 동 보기</button>
+        </div>
+        <div class="map-wrap">
+          <div class="map-stage" id="mapStage">
+            <img src="site3d.webp" alt="단지 3D 배치도" onerror="this.style.visibility='hidden'">
+          </div>
+          <div class="map-legend">
+            <span>동을 누르면 해당 동 할 일만 봅니다.</span>
+            <span id="mapStatus">전체 8개 동</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="progView" class="prog-view" style="display:none"></div>
+</main>
+
+<script>
+const PROGRAMS = [
+  { id: 'home', cat: '보건', name: '오늘 업무 홈', core: true },
+  { id: 'health', cat: '보건', name: '근로자 건강관리', core: true },
+  { id: 'rest', cat: '보건', name: '휴식시간 기록', core: true },
+  { id: 'msds', cat: '보건', name: 'MSDS', core: true },
+  { id: 'sendhome', cat: '안전', name: '귀가조치' },
+  { id: 'awp', cat: '안전', name: '고소작업대 면허증' },
+  { id: 'rebar_map', cat: '건축', name: '벽체 배근도' },
+  { id: 'option', cat: '건축', name: '세대별 옵션' },
+  { id: 'hoist', cat: '건축', name: '호이스트 예약' },
+  { id: 'scale', cat: '관리', name: '철근 계근' },
+  { id: 'lab', cat: '품질', name: '의뢰시험 대장' },
+  { id: 'mat', cat: '품질', name: '자재 승인' },
+  { id: 'pour', cat: '품질', name: '콘크리트 타설' },
+  { id: 'subdoc', cat: '협력회사', name: '서류 제출함' }
+];
+
+const PROG_DATA = {
+  health: [['박철수', '한빛건설', '특수검진 기한 지남', '102동'], ['김영호', '태성토건', '고혈압 추적상담 필요', '101동'], ['최성민', '세진기전', '청력 유소견 사후관리', '202동']],
+  rest: [['102동 18층 타설팀', '대원철근', '한파 휴식 20분 완료', '09:30'], ['201동 형틀팀', '한빛건설', '휴식 기록 대기', '10:00']],
+  msds: [['우레탄 방수제 A', '신화방수', '경고표지 부착 완료', '104동'], ['에폭시 프라이머', '미래도장', '갱신본 확인 필요', '203동']],
+  sendhome: [['오정훈', '태성토건', '혈압 168/102 귀가 권고', '12.29'], ['강민수', '대원철근', '발열 38.1도 귀가 완료', '12.28']],
+  awp: [['이도현', '세진기전', '고소작업대 이수증 유효', '2027.06'], ['장기철', '신화방수', '갱신 예정', '2027.01']],
+  rebar_map: [['102동 18층 코어벽', '대원철근', '검측 승인', '12.30'], ['201동 12층 세대벽', '한빛건설', '검토 중', '12.30']],
+  option: [['101동 1204호', '건축팀', '중문 및 붙박이장 확정', '확인'], ['204동 802호', '건축팀', '주방 상판 변경', '대기']],
+  hoist: [['102동 1호기', '대원철근', '철근 양중 08:30~10:00', '예약'], ['203동 2호기', '미래도장', '자재 반입 10:30~11:30', '예약']],
+  scale: [['차량 84머 2910', '대한철강', 'SD500 D16 · 24.8톤', '입고'], ['차량 91고 4412', '대한철강', 'SD400 D13 · 22.1톤', '입고']],
+  lab: [['레미콘 28일 압축강도', '한강시험원', '102동 17층 시료 의뢰', '진행'], ['철근 인장강도 시험', '한국건설시험', '성적서 수령 완료', '완료']],
+  mat: [['고강도 철근 SD500', '대한철강', '공급원 승인 완료', '승인'], ['단열재 비드법 2종', '우진단열', '시험성적서 보완 요청', '검토 중']],
+  pour: [['102동 18층 슬래브', '한빛건설', '타설 진행 중 185m³', '진행'], ['201동 11층 벽체', '대원철근', '13:00 타설 예정', '예정'], ['203동 9층 계단실', '태성토건', '15:00 타설 예정', '예정']],
+  subdoc: [['한빛건설', '보건서류', '신규자 배치전 진단서 3건', '미확인'], ['신화방수', '안전서류', 'MSDS 목록 갱신본', '확인 완료']]
+};
+
+const BUILDINGS = [
+  { id: '101동', x: 58, y: 4, note: '' },
+  { id: '102동', x: 78, y: 13, note: '타설' },
+  { id: '103동', x: 72, y: 24, note: '' },
+  { id: '104동', x: 42, y: 7, note: '' },
+  { id: '201동', x: 33, y: 17, note: '타설' },
+  { id: '202동', x: 55, y: 20, note: '' },
+  { id: '203동', x: 20, y: 31, note: '타설' },
+  { id: '204동', x: 9, y: 22, note: '' }
+];
+
+let tasks = [
+  { id: 1, status: 'overdue', title: '특수검진 기한 지남', name: '박철수', company: '한빛건설', bldg: '102동', due: '12.26 마감', done: false, memo: '' },
+  { id: 2, status: 'overdue', title: '취약근로자 상담 밀림', name: '김영호', company: '태성토건', bldg: '101동', due: '12.28 마감', done: false, memo: '' },
+  { id: 3, status: 'overdue', title: '배치전 진단서 미제출', name: '윤재석', company: '대원철근', bldg: '201동', due: '12.29 마감', done: false, memo: '' },
+  { id: 4, status: 'soon', title: '취약근로자 상담 밀림', name: '서동현', company: '신화방수', bldg: '104동', due: '오늘 마감', done: false, memo: '' },
+  { id: 5, status: 'soon', title: '일반 진단서 제출 임박', name: '정우진', company: '세진기전', bldg: '102동', due: '오늘 마감', done: false, memo: '' },
+  { id: 6, status: 'soon', title: '유소견 사후관리 면담', name: '최성민', company: '세진기전', bldg: '202동', due: '오늘 마감', done: false, memo: '' },
+  { id: 7, status: 'soon', title: '배치전 진단서 미제출', name: '조현수', company: '미래도장', bldg: '203동', due: '12.31 마감', done: false, memo: '' },
+  { id: 8, status: 'normal', title: '일반 진단서 제출 임박', name: '임태훈', company: '한빛건설', bldg: '103동', due: '01.02 마감', done: false, memo: '' },
+  { id: 9, status: 'normal', title: '유소견 사후관리 확인', name: '강대식', company: '태성토건', bldg: '204동', due: '01.03 마감', done: false, memo: '' },
+  { id: 10, status: 'normal', title: '고령근로자 혈압 재측정', name: '신상호', company: '대원철근', bldg: '102동', due: '01.03 마감', done: false, memo: '' },
+  { id: 11, status: 'normal', title: '특수검진 대상자 안내', name: '권오성', company: '신화방수', bldg: '201동', due: '01.05 마감', done: false, memo: '' }
+];
+
+const STATUS_LABEL = { overdue: '기한 지남', soon: '임박', normal: '예정', done: '완료' };
+let state = { prog: 'home', filter: 'pending', bldg: null, query: '', selectedId: 1, history: [] };
+
+function getFilteredTasks() {
+  const q = state.query.trim().toLowerCase();
+  return tasks.filter(t => {
+    if (state.filter === 'pending' && t.done) return false;
+    if (state.filter === 'overdue' && (t.done || t.status !== 'overdue')) return false;
+    if (state.filter === 'soon' && (t.done || t.status !== 'soon')) return false;
+    if (state.filter === 'done' && !t.done) return false;
+    if (state.bldg && t.bldg !== state.bldg) return false;
+    if (q && !(t.name + t.company + t.title + t.bldg).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function renderNav() {
+  const core = PROGRAMS.filter(p => p.core);
+  document.getElementById('coreNav').innerHTML = core.map(p =>
+    `<button class="core-btn ${state.prog === p.id ? 'active' : ''}" onclick="openProgram('${p.id}')">${p.name}</button>`
+  ).join('');
+  const pending = tasks.filter(t => !t.done).length;
+  document.getElementById('pendingSummary').textContent = `남은 할 일 ${pending}건 / 전체 ${tasks.length}건`;
+
+  const q = state.query.trim().toLowerCase();
+  const cats = ['보건', '안전', '건축', '관리', '품질', '협력회사'];
+  document.getElementById('drawerGrid').innerHTML = cats.map(c => {
+    const items = PROGRAMS.filter(p => p.cat === c && (!q || p.name.toLowerCase().includes(q) || c.includes(q)));
+    if (!items.length) return '';
+    return `<div class="prog-group"><h3>${c}</h3>${items.map(p =>
+      `<button class="prog-link ${state.prog === p.id ? 'active' : ''}" onclick="openProgram('${p.id}', true)">${p.name}</button>`
+    ).join('')}</div>`;
+  }).join('');
+}
+
+function renderFocus() {
+  const bench = document.getElementById('focusBench');
+  const pending = tasks.filter(t => !t.done);
+  let cur = tasks.find(t => t.id === state.selectedId);
+  if (!cur || (cur.done && pending.length)) {
+    cur = pending[0] || tasks[0];
+    state.selectedId = cur.id;
+  }
+  const doneCnt = tasks.length - pending.length;
+  if (!pending.length) {
+    bench.innerHTML = `<div class="focus-top"><span class="focus-kicker">오늘 할 일 모두 완료</span><span class="focus-progress">${doneCnt} / ${tasks.length} 완료</span></div>
+      <div class="focus-title">남은 보건 관리 항목이 없습니다.</div>`;
+    return;
+  }
+  const stClass = cur.done ? 'st-done' : 'st-' + cur.status;
+  const stText = cur.done ? '완료' : STATUS_LABEL[cur.status];
+  bench.innerHTML = `
+    <div class="focus-top">
+      <span class="focus-kicker">지금 바로 처리</span>
+      <span class="focus-progress">진행 ${doneCnt} / ${tasks.length} · 남은 ${pending.length}건</span>
+    </div>
+    <div class="focus-grid">
+      <div>
+        <span class="status-txt ${stClass}">${stText} · ${cur.due}</span>
+        <div class="focus-title">${cur.title}</div>
+        <div class="focus-meta">
+          <span>근로자 <strong>${cur.name}</strong></span>
+          <span>소속 <strong>${cur.company}</strong></span>
+          <span>위치 <strong>${cur.bldg}</strong></span>
+        </div>
+      </div>
+      <div class="focus-actions">
+        <input id="focusMemo" class="memo-input" type="text" value="${cur.memo}" placeholder="처리 내용 한 줄 기록 (예: 유선 안내 완료)">
+        <div class="action-row">
+          <button class="btn-primary" onclick="completeTask(${cur.id}, true)">처리 완료 후 다음으로</button>
+          <button class="btn-outline" onclick="skipToNext(${cur.id})">다음 사람</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderList() {
+  const counts = {
+    pending: tasks.filter(t => !t.done).length,
+    overdue: tasks.filter(t => !t.done && t.status === 'overdue').length,
+    soon: tasks.filter(t => !t.done && t.status === 'soon').length,
+    done: tasks.filter(t => t.done).length
+  };
+  const tabDefs = [
+    ['pending', `할 일 ${counts.pending}`],
+    ['overdue', `기한 지남 ${counts.overdue}`],
+    ['soon', `임박 ${counts.soon}`],
+    ['done', `완료 ${counts.done}`]
+  ];
+  document.getElementById('filterTabs').innerHTML = tabDefs.map(([k, lbl]) =>
+    `<button class="tab-btn ${state.filter === k ? 'active' : ''}" onclick="setFilter('${k}')">${lbl}</button>`
+  ).join('');
+
+  const list = getFilteredTasks();
+  document.getElementById('listTitle').textContent = state.bldg ? `${state.bldg} 할 일 ${list.length}건` : `오늘 할 일 ${list.length}건`;
+  const box = document.getElementById('taskList');
+  if (!list.length) {
+    box.innerHTML = `<div class="empty-box">조건에 맞는 항목이 없습니다.</div>`;
+    return;
+  }
+  box.innerHTML = list.map(t => {
+    const stClass = t.done ? 'st-done' : 'st-' + t.status;
+    const stText = t.done ? '완료' : STATUS_LABEL[t.status];
+    return `<div class="task-row ${t.id === state.selectedId ? 'selected' : ''} ${t.done ? 'done-row' : ''}" onclick="selectTask(${t.id})">
+      <span class="status-txt ${stClass}">${stText}</span>
+      <div><div class="t-name">${t.title}</div><div class="t-sub">${t.name} · ${t.bldg}${t.memo ? ' · ' + t.memo : ''}</div></div>
+      <div class="t-sub t-col-co">${t.company}</div>
+      <div class="t-due">${t.due}</div>
+      <button class="row-act" onclick="event.stopPropagation();${t.done ? `reopenTask(${t.id})` : `completeTask(${t.id}, false)`}">${t.done ? '되돌리기' : '완료'}</button>
+    </div>`;
+  }).join('');
+}
+
+function renderMap() {
+  const stage = document.getElementById('mapStage');
+  stage.querySelectorAll('.bldg-pin').forEach(el => el.remove());
+  BUILDINGS.forEach(b => {
+    const cnt = tasks.filter(t => !t.done && t.bldg === b.id).length;
+    const hasOverdue = tasks.some(t => !t.done && t.bldg === b.id && t.status === 'overdue');
+    const btn = document.createElement('button');
+    btn.className = `bldg-pin ${state.bldg === b.id ? 'active' : ''} ${hasOverdue ? 'has-alert' : ''}`;
+    btn.style.left = b.x + '%';
+    btn.style.top = b.y + '%';
+    btn.onclick = () => selectBldg(state.bldg === b.id ? null : b.id);
+    btn.innerHTML = `<span>${b.id}</span><span class="bldg-sub">${cnt ? cnt + '건' : ''}${b.note ? (cnt ? '·' : '') + b.note : (cnt ? '' : '-')}</span>`;
+    stage.appendChild(btn);
+  });
+  document.getElementById('clearBldgBtn').style.display = state.bldg ? 'inline-flex' : 'none';
+  document.getElementById('mapStatus').textContent = state.bldg ? `${state.bldg} 선택됨` : '전체 8개 동';
+}
+
+function renderProgramView() {
+  const homeEl = document.getElementById('homeView');
+  const progEl = document.getElementById('progView');
+  if (state.prog === 'home') {
+    homeEl.style.display = 'block';
+    progEl.style.display = 'none';
+    return;
+  }
+  homeEl.style.display = 'none';
+  progEl.style.display = 'block';
+  const p = PROGRAMS.find(x => x.id === state.prog);
+  const rows = (PROG_DATA[p.id] || []).filter(r => !state.query.trim() || r.join(' ').toLowerCase().includes(state.query.trim().toLowerCase()));
+  progEl.innerHTML = `
+    <div class="panel-head">
+      <div><span class="meta-line">${p.cat}</span><h2 class="panel-title">${p.name}</h2></div>
+      <button class="btn-outline" onclick="openProgram('home')">오늘 업무 홈으로</button>
+    </div>
+    ${rows.length ? `<table class="prog-table"><thead><tr><th>대상</th><th>소속</th><th>내용</th><th>상태/위치</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}
+    </tbody></table>` : `<div class="empty-box">검색 결과가 없습니다.</div>`}`;
+}
+
+function renderUndo() {
+  const bar = document.getElementById('undoBar');
+  if (!state.history.length) { bar.classList.remove('show'); return; }
+  const last = state.history[state.history.length - 1];
+  document.getElementById('undoMsg').textContent = `${last.name} (${last.title}) 처리 완료`;
+  bar.classList.add('show');
+}
+
+function renderAll() {
+  renderNav();
+  renderProgramView();
+  if (state.prog === 'home') {
+    renderUndo();
+    renderFocus();
+    renderList();
+    renderMap();
+  }
+}
+
+function selectTask(id) { state.selectedId = id; renderFocus(); renderList(); }
+function setFilter(f) { state.filter = f; renderList(); }
+function selectBldg(b) { state.bldg = b; renderList(); renderMap(); }
+function openProgram(id, closeMenu) {
+  state.prog = id;
+  if (closeMenu) document.getElementById('allDrawer').classList.remove('open');
+  renderAll();
+}
+function toggleDrawer() { document.getElementById('allDrawer').classList.toggle('open'); }
+
+function completeTask(id, fromBench) {
+  const t = tasks.find(x => x.id === id);
+  if (!t || t.done) return;
+  const prevMemo = t.memo;
+  if (fromBench) {
+    const inp = document.getElementById('focusMemo');
+    if (inp) t.memo = inp.value.trim();
+  }
+  t.done = true;
+  state.history.push({ id: t.id, name: t.name, title: t.title, prevMemo });
+  const next = tasks.find(x => !x.done && (!state.bldg || x.bldg === state.bldg)) || tasks.find(x => !x.done);
+  if (next) state.selectedId = next.id;
+  renderAll();
+}
+
+function reopenTask(id) {
+  const t = tasks.find(x => x.id === id);
+  if (!t) return;
+  t.done = false;
+  state.selectedId = t.id;
+  renderAll();
+}
+
+function undoLast() {
+  const last = state.history.pop();
+  if (!last) return;
+  const t = tasks.find(x => x.id === last.id);
+  if (t) { t.done = false; t.memo = last.prevMemo; state.selectedId = t.id; }
+  renderAll();
+}
+
+function skipToNext(curId) {
+  const pending = tasks.filter(t => !t.done);
+  if (pending.length < 2) return;
+  const idx = pending.findIndex(t => t.id === curId);
+  state.selectedId = pending[(idx + 1) % pending.length].id;
+  renderFocus();
+  renderList();
+}
+
+function onSearch(val) {
+  state.query = val;
+  document.getElementById('searchInput').value = val;
+  document.getElementById('mobSearchInput').value = val;
+  renderAll();
+}
+
+document.getElementById('searchInput').addEventListener('input', e => onSearch(e.target.value));
+document.getElementById('mobSearchInput').addEventListener('input', e => onSearch(e.target.value));
+renderAll();
+</script>
+</body>
+</html>

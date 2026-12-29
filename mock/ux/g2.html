@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>현장 보건관리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root {
+  --ink: #0F172A;
+  --sub: #475569;
+  --line: #E2E8F0;
+  --bg: #F3F4F6;
+  --white: #FFFFFF;
+  --navy: #1E3A5F;
+  --red: #E5484D;
+  --orange: #F5A524;
+  --green: #2BA672;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.45;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font-family: inherit; font-size: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+
+/* Header */
+.topbar {
+  height: 56px;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.brand-wrap { display: flex; align-items: center; gap: 16px; }
+.brand {
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+}
+.meta { font-size: 13px; color: var(--sub); display: flex; gap: 12px; }
+.meta strong { color: var(--ink); font-weight: 600; }
+.top-right { display: flex; align-items: center; gap: 8px; }
+.search-box { position: relative; width: 260px; }
+.search-box input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  outline: none;
+}
+.search-box input:focus { background: var(--white); border-color: var(--navy); }
+.search-drop {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 0;
+  max-height: 360px;
+  overflow-y: auto;
+  display: none;
+  z-index: 40;
+}
+.search-drop.open { display: block; }
+.search-item {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.search-item:hover { background: var(--bg); }
+.search-tag { font-size: 12px; color: var(--sub); white-space: nowrap; }
+.btn-outline {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn-outline:hover, .btn-outline.active { border-color: var(--navy); color: var(--navy); }
+.btn-primary {
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn-primary:disabled { opacity: 0.4; cursor: default; }
+
+/* Main Layout */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(380px, 1fr);
+  min-height: calc(100vh - 56px);
+}
+.left-col {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+}
+
+/* KPI Bar */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.kpi {
+  padding: 14px 16px;
+  border-right: 1px solid var(--line);
+  text-align: left;
+  min-height: 76px;
+}
+.kpi:last-child { border-right: 0; }
+.kpi-label { font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+.kpi-val { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.kpi-val.sm { font-size: 15px; line-height: 1.35; }
+.kpi-sub { font-size: 12px; color: var(--sub); margin-top: 2px; }
+.kpi-sub .warn { color: var(--red); font-weight: 600; }
+
+/* Site Map Stage */
+.stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  gap: 12px;
+}
+.stage-title { font-size: 14px; font-weight: 700; }
+.stage-hint { font-size: 12px; color: var(--sub); }
+.stage-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  position: relative;
+}
+.map-box {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  aspect-ratio: 1150 / 920;
+  background: var(--bg);
+}
+.map-box img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.bldg-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 3px 6px;
+  background: var(--white);
+  border: 1px solid var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 5;
+}
+.bldg-pin::after {
+  content: '';
+  position: absolute;
+  inset: -11px -6px;
+}
+.bldg-pin:hover { border-color: var(--navy); color: var(--navy); z-index: 10; }
+.bldg-pin.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+  z-index: 12;
+}
+.pin-dot { width: 6px; height: 6px; background: var(--red); display: inline-block; }
+.pin-dot.imminent { background: var(--orange); }
+.bldg-pin.active .pin-dot { background: var(--white); }
+
+/* Quick Programs Footer */
+.quick-bar {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.quick-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.quick-label { font-size: 12px; color: var(--sub); font-weight: 600; margin-right: 4px; }
+.quick-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+}
+.quick-btn:hover { border-color: var(--navy); background: var(--white); }
+
+/* Right Panel: Tasks & Inline Action */
+.right-col {
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 56px);
+  position: sticky;
+  top: 56px;
+}
+.panel-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.panel-title { font-size: 18px; font-weight: 700; }
+.panel-meta {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--sub);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.panel-meta strong { color: var(--ink); font-weight: 600; }
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  padding: 0 20px;
+  gap: 16px;
+}
+.tab {
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
+  border-bottom: 2px solid transparent;
+}
+.tab.active { color: var(--ink); border-bottom-color: var(--navy); }
+
+.task-list { flex: 1; overflow-y: auto; }
+.task-row {
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+}
+.task-row:hover { background: var(--bg); }
+.task-row.selected { background: var(--bg); outline: 1px solid var(--navy); outline-offset: -1px; }
+.task-main { font-size: 14px; font-weight: 600; color: var(--ink); }
+.task-sub { font-size: 12px; color: var(--sub); }
+.task-due { font-size: 12px; font-weight: 600; text-align: right; white-space: nowrap; }
+.st-over { color: var(--red); }
+.st-soon { color: var(--orange); }
+.st-done { color: var(--green); }
+.empty-msg { padding: 36px 20px; color: var(--sub); text-align: center; }
+
+/* Inline Action Dock */
+.action-dock {
+  border-top: 1px solid var(--line);
+  padding: 16px 20px;
+  background: var(--white);
+}
+.dock-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.dock-title { font-size: 15px; font-weight: 700; }
+.dock-info { font-size: 13px; color: var(--sub); margin-bottom: 12px; }
+.dock-controls { display: flex; gap: 8px; }
+.dock-input {
+  flex: 1;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.dock-input:focus { background: var(--white); border-color: var(--navy); outline: none; }
+
+/* Undo Bar */
+.undo-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 13px;
+}
+.undo-bar.show { display: flex; }
+.undo-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Program Drawer & View */
+.drawer-bg {
+  position: fixed;
+  inset: 56px 0 0 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: none;
+  z-index: 35;
+}
+.drawer-bg.open { display: block; }
+.drawer {
+  position: fixed;
+  top: 56px;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  max-width: 100%;
+  background: var(--white);
+  border-left: 1px solid var(--line);
+  overflow-y: auto;
+  padding: 16px 20px;
+  z-index: 36;
+  display: none;
+}
+.drawer.open { display: block; }
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.cat-block { border-top: 1px solid var(--line); padding: 10px 0; }
+.cat-toggle {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--sub);
+}
+.cat-items { display: grid; gap: 4px; padding-bottom: 6px; }
+.cat-items.collapsed { display: none; }
+.prog-link {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.prog-link:hover { background: var(--bg); color: var(--navy); font-weight: 600; }
+
+/* Program Subpage */
+.prog-view { display: none; padding: 20px; max-width: 1200px; margin: 0 auto; }
+.prog-view.open { display: block; }
+.prog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.prog-table-wrap { background: var(--white); border: 1px solid var(--line); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 13px;
+}
+th { background: var(--bg); color: var(--sub); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+
+/* Mobile Building Bar */
+.bldg-bar { display: none; }
+
+/* 1024px */
+@media (max-width: 1120px) {
+  .workspace { grid-template-columns: 1fr 380px; }
+  .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+  .kpi { border-bottom: 1px solid var(--line); }
+  .search-box { width: 200px; }
+}
+
+/* 390px Mobile Dedicated */
+@media (max-width: 820px) {
+  .topbar { padding: 0 12px; gap: 8px; }
+  .meta { display: none; }
+  .search-box { flex: 1; width: auto; }
+  .workspace { display: block; }
+  .left-col { border-right: 0; }
+  .kpi-strip {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .kpi { min-width: 148px; flex: 0 0 auto; border-bottom: 0; }
+  .stage-head { padding: 10px 14px; }
+  .stage-wrap { padding: 10px 12px; }
+  .bldg-pin { font-size: 10px; padding: 2px 4px; }
+  .bldg-bar {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 8px 12px;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .bldg-chip {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .bldg-chip.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .quick-bar { display: none; }
+  .right-col { height: auto; position: static; }
+  .panel-head { padding: 14px; }
+  .tabs { padding: 0 14px; }
+  .task-row { padding: 12px 14px; }
+  .action-dock { position: sticky; bottom: 0; z-index: 20; padding: 12px 14px; }
+  .dock-controls { flex-direction: column; }
+  .drawer { width: 100%; }
+}
+@media (max-width:820px){.topbar{flex-wrap:nowrap}.brand-wrap{display:none}.top-right{flex:1;display:flex}.kpi-strip{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}.kpi{min-width:0;border-bottom:1px solid var(--line)}.kpi:last-child{grid-column:1/-1}.stage-hint{display:none}.bldg-bar{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.bldg-chip{padding:0 4px;text-align:center}.action-dock{position:static}.dock-controls{align-items:stretch}.dock-controls input{min-height:44px;flex:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-wrap">
+    <button class="brand" id="homeBtn">현장 보건관리</button>
+    <div class="meta">
+      <span><strong>2026.12.30 (수)</strong></span>
+      <span>-6℃ 맑음 · 풍속 2.5m/s</span>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="이름, 동, 프로그램 찾기" autocomplete="off">
+      <div class="search-drop" id="searchDrop"></div>
+    </div>
+    <button class="btn-outline" id="menuBtn">프로그램 14</button>
+  </div>
+</header>
+
+<main class="workspace" id="homeView">
+  <section class="left-col">
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi-label">출역 인원</div>
+        <div class="kpi-val">312명</div>
+        <div class="kpi-sub">어제 298명 (+14)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">취약근로자 출근</div>
+        <div class="kpi-val">4명</div>
+        <div class="kpi-sub">어제 3명 (+1)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">오늘 타설</div>
+        <div class="kpi-val sm">102동 18층 외 2곳</div>
+        <div class="kpi-sub">계획 3곳 진행</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">호이스트 예약</div>
+        <div class="kpi-val">14건</div>
+        <div class="kpi-sub">일일 가용 18건</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">미조치 불량</div>
+        <div class="kpi-val">3건</div>
+        <div class="kpi-sub"><span class="warn">어제 5건 (-2)</span></div>
+      </div>
+    </div>
+
+    <div class="stage-head">
+      <div>
+        <span class="stage-title">단지 현황</span>
+        <span class="stage-hint" id="stageHint">동을 누르면 해당 동 작업과 할 일이 오른쪽에 열립니다</span>
+      </div>
+      <button class="btn-outline" id="allBldgBtn">전체 단지</button>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="map-box" id="mapBox">
+        <img src="site3d.webp" alt="아파트 건설현장 3D 단지 배치도" onerror="this.style.opacity='0.15'">
+      </div>
+    </div>
+
+    <div class="bldg-bar" id="bldgBar"></div>
+
+    <div class="quick-bar">
+      <div class="quick-group">
+        <span class="quick-label">자주 쓰는 기능</span>
+        <button class="quick-btn" data-prog="근로자 건강관리">근로자 건강관리</button>
+        <button class="quick-btn" data-prog="휴식시간 기록">휴식시간 기록</button>
+        <button class="quick-btn" data-prog="MSDS">MSDS</button>
+        <button class="quick-btn" data-prog="귀가조치">귀가조치</button>
+      </div>
+      <button class="btn-outline" id="moreProgBtn">전체 14개 보기</button>
+    </div>
+  </section>
+
+  <aside class="right-col">
+    <div class="undo-bar" id="undoBar">
+      <span id="undoText">완료 처리됨</span>
+      <button class="undo-btn" id="undoBtn">되돌리기</button>
+    </div>
+    <div class="panel-head">
+      <div class="panel-top">
+        <h1 class="panel-title" id="panelTitle">전체 단지 할 일</h1>
+        <span class="search-tag" id="panelCount">11건 남음</span>
+      </div>
+      <div class="panel-meta" id="panelMeta"></div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="todo">미처리 (<span id="todoCnt">11</span>)</button>
+      <button class="tab" data-tab="done">완료 (<span id="doneCnt">0</span>)</button>
+    </div>
+    <div class="task-list" id="taskList"></div>
+    <div class="action-dock" id="actionDock"></div>
+  </aside>
+</main>
+
+<section class="prog-view" id="progView">
+  <div class="prog-head">
+    <div>
+      <div class="search-tag" id="progCat"></div>
+      <h2 class="panel-title" id="progTitle"></h2>
+    </div>
+    <button class="btn-outline" id="backHomeBtn">현장 홈으로</button>
+  </div>
+  <div class="prog-table-wrap">
+    <table id="progTable"></table>
+  </div>
+</section>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<nav class="drawer" id="drawer">
+  <div class="drawer-head">
+    <strong style="font-size:16px">프로그램 (14)</strong>
+    <button class="btn-outline" id="closeDrawerBtn">닫기</button>
+  </div>
+  <div id="drawerBody"></div>
+</nav>
+
+<script>
+const BUILDINGS = [
+  { id:'101동', x:58, y:4, workers:42, vuln:1, work:'외벽 거푸집 설치 (15층)', defect:0 },
+  { id:'102동', x:78, y:13, workers:54, vuln:1, work:'콘크리트 타설 (18층)', defect:1 },
+  { id:'103동', x:72, y:24, workers:46, vuln:0, work:'철근 배근 (16층)', defect:0 },
+  { id:'104동', x:42, y:7, workers:38, vuln:1, work:'내부 조적 (9층)', defect:1 },
+  { id:'201동', x:33, y:17, workers:34, vuln:0, work:'콘크리트 타설 (12층)', defect:0 },
+  { id:'202동', x:55, y:20, workers:41, vuln:1, work:'설비 배관 (11층)', defect:1 },
+  { id:'203동', x:20, y:31, workers:29, vuln:0, work:'콘크리트 타설 (10층)', defect:0 },
+  { id:'204동', x:9, y:22, workers:28, vuln:0, work:'창호 설치 (8층)', defect:0 }
+];
+
+const TASKS = [
+  { id:1, bldg:'101동', type:'취약근로자 상담 밀림', name:'박종수', co:'대원철근', due:'3일 지남', status:'over', note:'고혈압 관리 대상, 아침 혈압 재측정 필요', done:false, log:'' },
+  { id:2, bldg:'102동', type:'특수검진 기한 지남', name:'김태호', co:'성진형틀', due:'5일 지남', status:'over', note:'분진·소음 특수검진 미수검', done:false, log:'' },
+  { id:3, bldg:'202동', type:'배치전 진단서 미제출', name:'이영철', co:'한빛설비', due:'2일 지남', status:'over', note:'신규 투입 전 건강진단서 확인 필요', done:false, log:'' },
+  { id:4, bldg:'104동', type:'취약근로자 상담 밀림', name:'최병국', co:'태양조적', due:'1일 지남', status:'over', note:'65세 이상 고령자 정기 면담', done:false, log:'' },
+  { id:5, bldg:'102동', type:'일반 진단서 제출 임박', name:'정민석', co:'성진형틀', due:'오늘 마감', status:'soon', note:'연간 일반건강진단 결과표 제출', done:false, log:'' },
+  { id:6, bldg:'103동', type:'유소견 사후관리', name:'윤재훈', co:'대원철근', due:'오늘 마감', status:'soon', note:'혈당 유소견자 병원 진료 확인', done:false, log:'' },
+  { id:7, bldg:'201동', type:'배치전 진단서 미제출', name:'강동우', co:'서부콘크리트', due:'내일 마감', status:'soon', note:'야간 타설 투입 예정 인원', done:false, log:'' },
+  { id:8, bldg:'202동', type:'특수검진 기한 임박', name:'오승환', co:'한빛설비', due:'2일 남음', status:'soon', note:'용접 흄 특수검진 예약 확인', done:false, log:'' },
+  { id:9, bldg:'101동', type:'유소견 사후관리', name:'임성규', co:'남양가설', due:'3일 남음', status:'norm', note:'청력 유소견 보호구 착용 점검', done:false, log:'' },
+  { id:10, bldg:'203동', type:'일반 진단서 제출 임박', name:'서현우', co:'서부콘크리트', due:'4일 남음', status:'norm', note:'신규 협력사 근로자 서류 취합', done:false, log:'' },
+  { id:11, bldg:'204동', type:'취약근로자 상담 예정', name:'조기현', co:'명성창호', due:'5일 남음', status:'norm', note:'한랭질환 예방 건강상태 확인', done:false, log:'' }
+];
+
+const PROGRAMS = [
+  { cat:'보건', open:true, items:['근로자 건강관리','휴식시간 기록','MSDS'] },
+  { cat:'안전', open:true, items:['귀가조치','고소작업대 면허증'] },
+  { cat:'건축', open:false, items:['벽체 배근도','세대별 옵션','호이스트 예약'] },
+  { cat:'관리', open:false, items:['철근 계근','출역 현황'] },
+  { cat:'품질', open:false, items:['의뢰시험 대장','자재 승인','콘크리트 타설'] },
+  { cat:'협력회사', open:false, items:['서류 제출함'] }
+];
+
+const PROG_DATA = {
+  '근로자 건강관리': { cols:['이름','소속','동','구분','상태'], rows:[['박종수','대원철근','101동','취약근로자','상담 밀림'],['김태호','성진형틀','102동','특수검진','기한 지남'],['윤재훈','대원철근','103동','유소견','사후관리']] },
+  '휴식시간 기록': { cols:['이름','소속','동','휴식 시작','비고'], rows:[['박종수','대원철근','101동','09:30','한파 휴게실 이용'],['최병국','태양조적','104동','10:00','혈압 정상 복귀']] },
+  'MSDS': { cols:['자재명','제조사','사용 동','비치 여부'], rows:[['우레탄 방수재','노루페인트','104동','비치 완료'],['에폭시 접착제','KCC','202동','경고표지 점검']] },
+  '귀가조치': { cols:['일시','이름','소속','사유','조치'], rows:[['12.29 08:15','한상철','성진형틀','혈압 172/104','당일 귀가 및 병원 안내']] },
+  '고소작업대 면허증': { cols:['이름','소속','자격번호','만료일'], rows:[['오승환','한빛설비','AWP-24-1182','2027.06.30'],['조기현','명성창호','AWP-25-0419','2028.02.15']] },
+  '벽체 배근도': { cols:['동','층','도면번호','갱신일'], rows:[['103동','16층','S-103-16F','2026.12.28'],['102동','18층','S-102-18F','2026.12.29']] },
+  '세대별 옵션': { cols:['동/호','옵션 항목','시공 상태'], rows:[['104동 902호','중문·시스템에어컨','자재 반입 완료'],['204동 801호','주방 팬트리','시공 예정']] },
+  '호이스트 예약': { cols:['동','시간','업체','품목'], rows:[['102동','08:30','성진형틀','거푸집 자재'],['104동','09:00','태양조적','시멘트 벽돌'],['202동','10:00','한빛설비','배관 자재']] },
+  '철근 계근': { cols:['반입 시간','차량번호','규격','중량(t)'], rows:[['07:40','경기82아4912','HD16','24.8'],['08:20','인천91바1024','HD13','18.2']] },
+  '출역 현황': { cols:['업체명','금일(명)','전일(명)','증감'], rows:[['성진형틀','68','64','+4'],['대원철근','54','50','+4'],['한빛설비','42','41','+1']] },
+  '의뢰시험 대장': { cols:['시료명','의뢰기관','의뢰일','결과'], rows:[['콘크리트 공시체 28일','한국건설시험원','12.26','적합'],['철근 인장강도','KCL','12.28','시험 중']] },
+  '자재 승인': { cols:['품목','제조사','구분','상태'], rows:[['단열재 120T','LG하우시스','건축','승인'],['PVC 배관','동양파이프','설비','검토 중']] },
+  '콘크리트 타설': { cols:['동','층','물량(m³)','상태'], rows:[['102동','18층','185','진행 중'],['201동','12층','140','진행 중'],['203동','10층','120','오후 예정']] },
+  '서류 제출함': { cols:['업체명','서류명','제출일','확인'], rows:[['대원철근','12월 안전보건교육 일지','12.29','확인 완료'],['한빛설비','신규자 건강진단서','12.30','미제출 1명']] }
+};
+
+let state = { bldg: null, tab: 'todo', selectedId: 1, lastDoneId: null };
+const $ = id => document.getElementById(id);
+
+function getVisibleTasks() {
+  return TASKS.filter(t => (!state.bldg || t.bldg === state.bldg) && (state.tab === 'todo' ? !t.done : t.done));
+}
+
+function renderMap() {
+  const box = $('mapBox');
+  box.querySelectorAll('.bldg-pin').forEach(el => el.remove());
+  const bar = $('bldgBar');
+  bar.innerHTML = `<button class="bldg-chip ${!state.bldg ? 'active' : ''}" data-bldg="">전체</button>`;
+
+  BUILDINGS.forEach(b => {
+    const pend = TASKS.filter(t => t.bldg === b.id && !t.done);
+    const hasOver = pend.some(t => t.status === 'over');
+    const pin = document.createElement('button');
+    pin.className = 'bldg-pin' + (state.bldg === b.id ? ' active' : '');
+    pin.style.left = b.x + '%';
+    pin.style.top = b.y + '%';
+    pin.innerHTML = `${b.id}${pend.length ? `<span class="pin-dot ${hasOver ? '' : 'imminent'}"></span><span>${pend.length}</span>` : ''}`;
+    pin.onclick = () => selectBldg(b.id);
+    box.appendChild(pin);
+
+    const chip = document.createElement('button');
+    chip.className = 'bldg-chip' + (state.bldg === b.id ? ' active' : '');
+    chip.textContent = `${b.id} (${pend.length})`;
+    chip.onclick = () => selectBldg(b.id);
+    bar.appendChild(chip);
+  });
+  bar.firstChild.onclick = () => selectBldg(null);
+  $('allBldgBtn').classList.toggle('active', !state.bldg);
+}
+
+function renderPanel() {
+  const scopeTasks = TASKS.filter(t => !state.bldg || t.bldg === state.bldg);
+  const todo = scopeTasks.filter(t => !t.done);
+  const done = scopeTasks.filter(t => t.done);
+  $('todoCnt').textContent = todo.length;
+  $('doneCnt').textContent = done.length;
+  $('panelCount').textContent = `${todo.length}건 남음`;
+
+  if (state.bldg) {
+    const b = BUILDINGS.find(x => x.id === state.bldg);
+    $('panelTitle').textContent = `${b.id} 현황·할 일`;
+    $('panelMeta').innerHTML = `<span>작업 <strong>${b.work}</strong></span><span>출역 <strong>${b.workers}명</strong></span><span>취약 <strong>${b.vuln}명</strong></span><span>불량 <strong>${b.defect}건</strong></span>`;
+  } else {
+    $('panelTitle').textContent = '전체 단지 할 일';
+    $('panelMeta').innerHTML = `<span>기한 지남 <strong>${todo.filter(t=>t.status==='over').length}건</strong></span><span>임박 <strong>${todo.filter(t=>t.status==='soon').length}건</strong></span><span>우선순위로 정렬됨</span>`;
+  }
+
+  document.querySelectorAll('.tab').forEach(el => el.classList.toggle('active', el.dataset.tab === state.tab));
+
+  const list = getVisibleTasks();
+  if (!list.some(t => t.id === state.selectedId)) {
+    state.selectedId = list.length ? list[0].id : null;
+  }
+
+  const listEl = $('taskList');
+  if (!list.length) {
+    listEl.innerHTML = `<div class="empty-msg">${state.tab === 'todo' ? '남은 할 일이 없습니다.' : '완료한 항목이 없습니다.'}</div>`;
+  } else {
+    listEl.innerHTML = list.map(t => {
+      const cls = t.done ? 'st-done' : t.status === 'over' ? 'st-over' : t.status === 'soon' ? 'st-soon' : '';
+      return `<button class="task-row ${t.id === state.selectedId ? 'selected' : ''}" data-id="${t.id}">
+        <div>
+          <div class="task-main">${t.type}</div>
+          <div class="task-sub">${t.name} · ${t.co} · ${t.bldg}</div>
+        </div>
+        <div class="task-due ${cls}">${t.done ? '완료' : t.due}</div>
+      </button>`;
+    }).join('');
+    listEl.querySelectorAll('.task-row').forEach(el => {
+      el.onclick = () => { state.selectedId = Number(el.dataset.id); renderPanel(); };
+    });
+  }
+  renderDock();
+}
+
+function renderDock() {
+  const dock = $('actionDock');
+  const t = TASKS.find(x => x.id === state.selectedId);
+  if (!t) {
+    dock.innerHTML = `<div class="dock-info" style="margin:0">목록에서 처리할 항목을 선택하세요.</div>`;
+    return;
+  }
+  const cls = t.done ? 'st-done' : t.status === 'over' ? 'st-over' : t.status === 'soon' ? 'st-soon' : '';
+  dock.innerHTML = `
+    <div class="dock-head">
+      <div class="dock-title">${t.name} (${t.co} · ${t.bldg})</div>
+      <span class="task-due ${cls}">${t.done ? '완료됨' : t.due}</span>
+    </div>
+    <div class="dock-info">${t.type} — ${t.note}${t.log ? ` / 처리: ${t.log}` : ''}</div>
+    <div class="dock-controls">
+      <input class="dock-input" id="memoInput" type="text" placeholder="조치 내용 입력 (예: 혈압 측정 완료, 서류 수령)" value="${t.log}">
+      ${t.done
+        ? `<button class="btn-outline" id="revertBtn">미처리로 돌리기</button>`
+        : `<button class="btn-primary" id="completeBtn">완료 후 다음</button>`}
+    </div>`;
+
+  if ($('completeBtn')) {
+    $('completeBtn').onclick = () => completeTask(t.id, $('memoInput').value.trim());
+  }
+  if ($('revertBtn')) {
+    $('revertBtn').onclick = () => { t.done = false; state.tab = 'todo'; state.selectedId = t.id; renderAll(); };
+  }
+}
+
+function completeTask(id, memo) {
+  const t = TASKS.find(x => x.id === id);
+  if (!t) return;
+  t.done = true;
+  t.log = memo || '현장 확인 완료';
+  state.lastDoneId = id;
+  $('undoText').textContent = `${t.name} (${t.type}) 완료 처리됨`;
+  $('undoBar').classList.add('show');
+  const next = getVisibleTasks();
+  state.selectedId = next.length ? next[0].id : null;
+  renderAll();
+}
+
+function selectBldg(id) {
+  state.bldg = id;
+  state.tab = 'todo';
+  renderAll();
+}
+
+function renderDrawer() {
+  $('drawerBody').innerHTML = PROGRAMS.map((g, idx) => `
+    <div class="cat-block">
+      <button class="cat-toggle" data-idx="${idx}">
+        <span>${g.cat} (${g.items.length})</span>
+        <span>${g.open ? '접기' : '열기'}</span>
+      </button>
+      <div class="cat-items ${g.open ? '' : 'collapsed'}">
+        ${g.items.map(name => `<button class="prog-link" data-prog="${name}"><span>${name}</span><span class="search-tag">열기</span></button>`).join('')}
+      </div>
+    </div>`).join('');
+
+  $('drawerBody').querySelectorAll('.cat-toggle').forEach(btn => {
+    btn.onclick = () => { PROGRAMS[btn.dataset.idx].open = !PROGRAMS[btn.dataset.idx].open; renderDrawer(); };
+  });
+  $('drawerBody').querySelectorAll('.prog-link').forEach(btn => {
+    btn.onclick = () => openProgram(btn.dataset.prog);
+  });
+}
+
+function openProgram(name) {
+  const cat = PROGRAMS.find(g => g.items.includes(name))?.cat || '';
+  const data = PROG_DATA[name] || { cols:['항목','상태'], rows:[['등록된 자료가 있습니다.','정상']] };
+  $('progCat').textContent = cat;
+  $('progTitle').textContent = name;
+  $('progTable').innerHTML = `<thead><tr>${data.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead>
+    <tbody>${data.rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('homeView').style.display = 'none';
+  $('progView').classList.add('open');
+  toggleDrawer(false);
+}
+
+function closeProgram() {
+  $('progView').classList.remove('open');
+  $('homeView').style.display = '';
+}
+
+function toggleDrawer(open) {
+  $('drawer').classList.toggle('open', open);
+  $('drawerBg').classList.toggle('open', open);
+}
+
+function handleSearch(q) {
+  const drop = $('searchDrop');
+  const term = q.trim();
+  if (!term) { drop.classList.remove('open'); return; }
+  const tHits = TASKS.filter(t => `${t.name}${t.co}${t.bldg}${t.type}`.includes(term));
+  const pHits = PROGRAMS.flatMap(g => g.items).filter(p => p.includes(term));
+  const rows = [
+    ...tHits.map(t => `<button class="search-item" data-tid="${t.id}"><span><strong>${t.name}</strong> · ${t.type} (${t.bldg})</span><span class="search-tag">할 일</span></button>`),
+    ...pHits.map(p => `<button class="search-item" data-prog="${p}"><span><strong>${p}</strong></span><span class="search-tag">프로그램</span></button>`)
+  ];
+  drop.innerHTML = rows.length ? rows.join('') : `<div class="search-item">검색 결과가 없습니다.</div>`;
+  drop.classList.add('open');
+  drop.querySelectorAll('[data-tid]').forEach(el => {
+    el.onclick = () => {
+      const t = TASKS.find(x => x.id === Number(el.dataset.tid));
+      closeProgram();
+      state.bldg = t.bldg;
+      state.tab = t.done ? 'done' : 'todo';
+      state.selectedId = t.id;
+      drop.classList.remove('open');
+      $('searchInput').value = '';
+      renderAll();
+    };
+  });
+  drop.querySelectorAll('[data-prog]').forEach(el => {
+    el.onclick = () => { openProgram(el.dataset.prog); drop.classList.remove('open'); $('searchInput').value = ''; };
+  });
+}
+
+function renderAll() { renderMap(); renderPanel(); }
+
+$('allBldgBtn').onclick = () => selectBldg(null);
+$('homeBtn').onclick = () => { closeProgram(); selectBldg(null); };
+$('backHomeBtn').onclick = closeProgram;
+$('menuBtn').onclick = () => toggleDrawer(!$('drawer').classList.contains('open'));
+$('moreProgBtn').onclick = () => toggleDrawer(true);
+$('closeDrawerBtn').onclick = () => toggleDrawer(false);
+$('drawerBg').onclick = () => toggleDrawer(false);
+$('undoBtn').onclick = () => {
+  const t = TASKS.find(x => x.id === state.lastDoneId);
+  if (t) { t.done = false; state.tab = 'todo'; state.selectedId = t.id; }
+  $('undoBar').classList.remove('show');
+  renderAll();
+};
+$('searchInput').oninput = e => handleSearch(e.target.value);
+document.addEventListener('click', e => { if (!e.target.closest('.search-box')) $('searchDrop').classList.remove('open'); });
+document.querySelectorAll('.tab').forEach(el => el.onclick = () => { state.tab = el.dataset.tab; renderPanel(); });
+document.querySelectorAll('.quick-btn').forEach(el => el.onclick = () => openProgram(el.dataset.prog));
+
+renderDrawer();
+renderAll();
+</script>
+</body>
+</html>
