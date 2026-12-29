@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I-SITE 현장 홈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --ink: #0F172A;
+    --sub: #475569;
+    --line: #E2E8F0;
+    --bg: #F3F4F6;
+    --white: #FFFFFF;
+    --navy: #1E3A5F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    word-break: keep-all;
+  }
+  button:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 680px;
+    overflow: hidden;
+  }
+
+  /* 상단 공용 현황 바 */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    padding: 0 32px;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  .brand { display: flex; align-items: center; height: 44px; }
+  .brand img { height: 22px; width: auto; display: block; }
+  .metrics { display: flex; align-items: stretch; height: 100%; }
+  .metric-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-left: 1px solid var(--line);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .metric-btn:hover { background: var(--bg); }
+  .metric-label { color: var(--sub); font-weight: 500; }
+  .metric-val { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .metric-btn.accent .metric-val { color: var(--navy); }
+
+  /* 중앙 조감도 장면 */
+  .stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .hero {
+    position: absolute;
+    top: 32px;
+    left: 36px;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .hero-date {
+    font-size: clamp(22px, 2.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .hero-weather {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--sub);
+  }
+  .hero-count {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .hero-num {
+    font-size: clamp(56px, 6.2vw, 88px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-unit {
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .hero-sub {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--sub);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 조감도 1150:920 비율 고정 컨테이너 */
+  .scene-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 16px 32px 12px 260px;
+  }
+  .map-box {
+    position: relative;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 1150 / 920;
+  }
+  .map-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+  .pin-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .pin-num { color: var(--navy); }
+  .pin:hover .pin-tag { border-color: var(--navy); }
+  .pin.active .pin-tag {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  .pin.active .pin-num { color: var(--white); }
+
+  /* 동 선택 정보 바 */
+  .bldg-bar {
+    position: absolute;
+    left: 36px;
+    bottom: 24px;
+    z-index: 12;
+    display: none;
+    align-items: center;
+    gap: 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 0 8px 0 18px;
+    min-height: 48px;
+  }
+  .bldg-bar.open { display: flex; }
+  .bldg-bar-name { font-size: 16px; font-weight: 800; color: var(--navy); }
+  .bldg-bar-info { font-size: 14px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .bldg-bar-tag { font-size: 13px; font-weight: 700; color: var(--sub); border-left: 1px solid var(--line); padding-left: 14px; }
+  .close-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sub);
+  }
+  .close-btn:hover { color: var(--ink); background: var(--bg); }
+
+  /* 부서 세부 프로그램 패널 (조감도 위로 올라옴) */
+  .panel {
+    position: absolute;
+    left: 36px;
+    bottom: 0;
+    width: 440px;
+    max-width: calc(100% - 72px);
+    max-height: calc(100% - 24px);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    z-index: 18;
+    display: none;
+    flex-direction: column;
+  }
+  .panel.open { display: flex; }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 12px 16px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .panel-title-wrap { display: flex; align-items: center; gap: 14px; }
+  .panel-icon { width: 44px; height: 44px; object-fit: contain; display: block; }
+  .panel-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .panel-body { overflow-y: auto; }
+  .prog-item {
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .prog-item:last-child { border-bottom: 0; }
+  .prog-item:hover { background: var(--bg); color: var(--navy); }
+  .prog-go { font-size: 14px; font-weight: 600; color: var(--sub); }
+  .prog-empty {
+    padding: 36px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sub);
+  }
+  .prog-active {
+    padding: 24px;
+  }
+  .prog-active-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .prog-active-meta {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--sub);
+    font-weight: 500;
+  }
+  .prog-back {
+    margin-top: 20px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .prog-back:hover { border-color: var(--navy); color: var(--navy); }
+
+  /* 현장 공지 패널 */
+  .notice-panel {
+    position: absolute;
+    top: 12px;
+    right: 32px;
+    width: 360px;
+    max-width: calc(100% - 32px);
+    background: var(--white);
+    border: 1px solid var(--line);
+    z-index: 25;
+    display: none;
+  }
+  .notice-panel.open { display: block; }
+  .notice-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px 8px 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .notice-body { padding: 18px 20px; font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .notice-date { margin-top: 8px; font-size: 13px; color: var(--sub); font-weight: 500; }
+
+  /* 하단 8개 부서 한 줄 도크 */
+  .dock {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  .dept-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 108px;
+    padding: 12px 8px;
+    border-right: 1px solid var(--line);
+  }
+  .dept-btn:last-child { border-right: 0; }
+  .dept-btn:hover { background: var(--bg); }
+  .dept-btn.active { background: var(--bg); }
+  .dept-btn.active::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--navy);
+  }
+  .dept-img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+  }
+  .dept-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .dept-btn.active .dept-name { color: var(--navy); }
+
+  /* 1024px 태블릿/중형 폭 조정 */
+  @media (max-width: 1180px) {
+    .topbar { padding: 0 20px; }
+    .metric-btn { padding: 0 12px; font-size: 13px; }
+    .hero { top: 24px; left: 24px; }
+    .scene-wrap { padding: 16px 16px 12px 180px; }
+    .panel { left: 24px; width: 380px; }
+    .bldg-bar { left: 24px; bottom: 16px; }
+    .dept-btn { min-height: 98px; }
+    .dept-img { width: 44px; height: 44px; }
+    .dept-name { font-size: 14px; }
+  }
+
+  /* 390px 휴대폰 전용 설계 */
+  @media (max-width: 767px) {
+    html, body { height: auto; }
+    .app {
+      height: auto;
+      min-height: 100dvh;
+      overflow: visible;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      height: 56px;
+      padding: 0 16px;
+    }
+    .brand img { height: 20px; }
+    .metrics .metric-btn:not(.mobile-keep) { display: none; }
+    .metric-btn.mobile-keep { border-left: 0; padding: 0 4px 0 12px; }
+
+    .stage {
+      flex: none;
+      overflow: visible;
+      padding-bottom: 12px;
+    }
+    .hero {
+      position: static;
+      padding: 20px 16px 12px;
+      pointer-events: auto;
+    }
+    .hero-date { font-size: 20px; }
+    .hero-weather { font-size: 14px; }
+    .hero-count { margin-top: 14px; gap: 10px; }
+    .hero-num { font-size: 54px; }
+    .hero-unit { font-size: 20px; }
+    .hero-sub { font-size: 14px; }
+
+    .scene-wrap {
+      position: static;
+      display: block;
+      padding: 4px 8px 8px;
+    }
+    .map-box {
+      width: 100%;
+      height: auto;
+    }
+    .pin-tag { padding: 3px 6px; font-size: 11px; gap: 4px; }
+
+    .bldg-bar {
+      position: static;
+      margin: 8px 16px 0;
+      justify-content: space-between;
+    }
+
+    .mobile-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin: 12px 16px 0;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+    .m-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 56px;
+      padding: 10px 14px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .m-cell:nth-child(2n) { border-right: 0; }
+    .m-cell:nth-child(n+3) { border-bottom: 0; }
+    .m-cell .metric-label { font-size: 12px; }
+    .m-cell .metric-val { font-size: 15px; margin-top: 2px; }
+
+    .dock {
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .dept-btn {
+      min-height: 88px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .dept-btn:nth-child(4n) { border-right: 0; }
+    .dept-btn:nth-child(n+5) { border-bottom: 0; }
+    .dept-img { width: 40px; height: 40px; }
+    .dept-name { font-size: 13px; }
+
+    .panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 100%;
+      max-height: 62dvh;
+      border-left: 0;
+      border-right: 0;
+      z-index: 40;
+    }
+    .notice-panel {
+      position: fixed;
+      top: 56px;
+      right: 0;
+      left: 0;
+      width: 100%;
+      max-width: 100%;
+      border-left: 0;
+      border-right: 0;
+    }
+  }
+  @media (min-width: 768px) {
+    .mobile-metrics { display: none; }
+  }
+@media(max-width:767px){.pin-tag{padding:2px 4px;font-size:10.5px;gap:3px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button type="button" class="brand" id="homeBtn" aria-label="I-SITE 홈">
+      <img src="logo.png" alt="I-SITE">
+    </button>
+    <div class="metrics">
+      <button type="button" class="metric-btn" data-jump-bldg="102동">
+        <span class="metric-label">타설</span>
+        <span class="metric-val">102동 18층</span>
+      </button>
+      <button type="button" class="metric-btn" data-jump-dept="build" data-jump-prog="호이스트 양중예약">
+        <span class="metric-label">호이스트 예약</span>
+        <span class="metric-val">14건</span>
+      </button>
+      <button type="button" class="metric-btn" data-jump-dept="quality">
+        <span class="metric-label">미조치 불량</span>
+        <span class="metric-val">0건</span>
+      </button>
+      <button type="button" class="metric-btn accent mobile-keep" id="noticeBtn">
+        <span class="metric-label">현장 공지</span>
+        <span class="metric-val">1건</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero" aria-label="현장 일자 및 출역 현황">
+      <h1 class="hero-date">2026년 12월 30일 수요일</h1>
+      <p class="hero-weather">영하 6도 맑음 · 풍속 2.6m/s</p>
+      <div class="hero-count">
+        <span class="hero-num">223</span>
+        <span class="hero-unit">명 출역</span>
+      </div>
+      <p class="hero-sub">어제 218명</p>
+    </section>
+
+    <div class="scene-wrap">
+      <div class="map-box" id="mapBox">
+        <img class="map-img" src="site3d.webp" alt="아파트 단지 조감도">
+      </div>
+    </div>
+
+    <div class="bldg-bar" id="bldgBar" aria-live="polite">
+      <span class="bldg-bar-name" id="bldgName"></span>
+      <span class="bldg-bar-info" id="bldgCount"></span>
+      <span class="bldg-bar-tag" id="bldgNote"></span>
+      <button type="button" class="close-btn" id="bldgClose">닫기</button>
+    </div>
+
+    <div class="mobile-metrics" aria-label="주요 현장 현황">
+      <button type="button" class="m-cell" data-jump-bldg="102동">
+        <span class="metric-label">타설</span>
+        <span class="metric-val">102동 18층</span>
+      </button>
+      <button type="button" class="m-cell" data-jump-dept="build" data-jump-prog="호이스트 양중예약">
+        <span class="metric-label">호이스트 예약</span>
+        <span class="metric-val">14건</span>
+      </button>
+      <button type="button" class="m-cell" data-jump-dept="quality">
+        <span class="metric-label">미조치 불량</span>
+        <span class="metric-val">0건</span>
+      </button>
+      <button type="button" class="m-cell" data-jump-dept="manage" data-jump-prog="철근 계근 현황">
+        <span class="metric-label">동별 출역</span>
+        <span class="metric-val">8개동</span>
+      </button>
+    </div>
+
+    <section class="panel" id="deptPanel" aria-label="부서 프로그램">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <img class="panel-icon" id="panelIcon" src="" alt="">
+          <h2 class="panel-title" id="panelTitle"></h2>
+        </div>
+        <button type="button" class="close-btn" id="panelClose">닫기</button>
+      </div>
+      <div class="panel-body" id="panelBody"></div>
+    </section>
+
+    <aside class="notice-panel" id="noticePanel" aria-label="현장 공지">
+      <div class="notice-head">
+        <span>현장 공지 1건</span>
+        <button type="button" class="close-btn" id="noticeClose">닫기</button>
+      </div>
+      <div class="notice-body">
+        102동 18층 콘크리트 타설 및 동절기 양생 구간 출입 통제
+        <div class="notice-date">2026년 12월 30일 · 영하 6도</div>
+      </div>
+    </aside>
+  </main>
+
+  <nav class="dock" id="deptDock" aria-label="부서 목록"></nav>
+</div>
+
+<script>
+  const BUILDINGS = [
+    { id: '101동', x: 58, y: 4, count: 16 },
+    { id: '102동', x: 78, y: 13, count: 12, note: '타설 18층' },
+    { id: '103동', x: 72, y: 24, count: 36 },
+    { id: '104동', x: 42, y: 7, count: 15 },
+    { id: '201동', x: 33, y: 17, count: 39 },
+    { id: '202동', x: 55, y: 20, count: 7 },
+    { id: '203동', x: 20, y: 31, count: 18 },
+    { id: '204동', x: 9, y: 22, count: 22 }
+  ];
+
+  const DEPTS = [
+    { id: 'health', name: '보건', img: 'health.webp', programs: ['근로자 건강관리', '휴식시간 기록', 'MSDS'] },
+    { id: 'safe', name: '안전', img: 'safe.webp', programs: ['귀가조치', '고소작업대 면허증'] },
+    { id: 'quality', name: '품질', img: 'quality.webp', programs: ['공인기관 의뢰시험 대장', '자재 공급원 승인 현황', '콘크리트 타설현황'] },
+    { id: 'gongmu', name: '공무', img: 'gongmu.webp', programs: [] },
+    { id: 'build', name: '건축', img: 'build.webp', programs: ['벽체 배근도', '세대별 옵션 현황', '호이스트 양중예약'] },
+    { id: 'cash', name: '출납', img: 'cash.webp', programs: [] },
+    { id: 'manage', name: '관리', img: 'manage.webp', programs: ['철근 계근 현황'] },
+    { id: 'partner', name: '협력회사', img: 'partner.webp', programs: ['서류 제출함'] }
+  ];
+
+  const mapBox = document.getElementById('mapBox');
+  const deptDock = document.getElementById('deptDock');
+  const deptPanel = document.getElementById('deptPanel');
+  const panelIcon = document.getElementById('panelIcon');
+  const panelTitle = document.getElementById('panelTitle');
+  const panelBody = document.getElementById('panelBody');
+  const bldgBar = document.getElementById('bldgBar');
+  const bldgName = document.getElementById('bldgName');
+  const bldgCount = document.getElementById('bldgCount');
+  const bldgNote = document.getElementById('bldgNote');
+  const noticePanel = document.getElementById('noticePanel');
+
+  let activeDeptId = null;
+  let activeBldgId = null;
+
+  BUILDINGS.forEach(b => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pin';
+    btn.dataset.bldg = b.id;
+    btn.style.left = b.x + '%';
+    btn.style.top = b.y + '%';
+    btn.innerHTML = `<span class="pin-tag"><span>${b.id}</span><span class="pin-num">${b.count}</span></span>`;
+    btn.addEventListener('click', () => selectBuilding(b.id));
+    mapBox.appendChild(btn);
+  });
+
+  DEPTS.forEach(d => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dept-btn';
+    btn.dataset.dept = d.id;
+    btn.innerHTML = `<img class="dept-img" src="${d.img}" alt="${d.name}"><span class="dept-name">${d.name}</span>`;
+    btn.addEventListener('click', () => {
+      if (activeDeptId === d.id) closeDept();
+      else openDept(d.id);
+    });
+    deptDock.appendChild(btn);
+  });
+
+  function selectBuilding(id) {
+    activeBldgId = activeBldgId === id ? null : id;
+    document.querySelectorAll('.pin').forEach(el => {
+      el.classList.toggle('active', el.dataset.bldg === activeBldgId);
+    });
+    if (!activeBldgId) {
+      bldgBar.classList.remove('open');
+      return;
+    }
+    const b = BUILDINGS.find(item => item.id === activeBldgId);
+    bldgName.textContent = b.id;
+    bldgCount.textContent = `출역 ${b.count}명`;
+    bldgNote.textContent = b.note || '';
+    bldgNote.style.display = b.note ? 'inline' : 'none';
+    bldgBar.classList.add('open');
+    closeDept();
+  }
+
+  function openDept(deptId, programName = null) {
+    const dept = DEPTS.find(d => d.id === deptId);
+    if (!dept) return;
+    activeDeptId = deptId;
+    activeBldgId = null;
+    bldgBar.classList.remove('open');
+    document.querySelectorAll('.pin').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.dept-btn').forEach(el => {
+      el.classList.toggle('active', el.dataset.dept === deptId);
+    });
+    noticePanel.classList.remove('open');
+
+    panelIcon.src = dept.img;
+    panelIcon.alt = dept.name;
+    panelTitle.textContent = dept.name;
+
+    if (programName && dept.programs.includes(programName)) {
+      renderProgramView(dept, programName);
+    } else {
+      renderProgramList(dept);
+    }
+    deptPanel.classList.add('open');
+  }
+
+  function renderProgramList(dept) {
+    if (!dept.programs.length) {
+      panelBody.innerHTML = `<div class="prog-empty">준비 중</div>`;
+      return;
+    }
+    panelBody.innerHTML = '';
+    dept.programs.forEach(prog => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'prog-item';
+      btn.innerHTML = `<span>${prog}</span><span class="prog-go">열기</span>`;
+      btn.addEventListener('click', () => renderProgramView(dept, prog));
+      panelBody.appendChild(btn);
+    });
+  }
+
+  function renderProgramView(dept, prog) {
+    panelBody.innerHTML = `
+      <div class="prog-active">
+        <div class="prog-active-name">${prog}</div>
+        <div class="prog-active-meta">${dept.name} · 2026년 12월 30일</div>
+        <button type="button" class="prog-back" id="progBack">목록으로</button>
+      </div>
+    `;
+    document.getElementById('progBack').addEventListener('click', () => renderProgramList(dept));
+  }
+
+  function closeDept() {
+    activeDeptId = null;
+    deptPanel.classList.remove('open');
+    document.querySelectorAll('.dept-btn').forEach(el => el.classList.remove('active'));
+  }
+
+  document.getElementById('panelClose').addEventListener('click', closeDept);
+  document.getElementById('bldgClose').addEventListener('click', () => selectBuilding(activeBldgId));
+  document.getElementById('noticeBtn').addEventListener('click', () => {
+    noticePanel.classList.toggle('open');
+  });
+  document.getElementById('noticeClose').addEventListener('click', () => {
+    noticePanel.classList.remove('open');
+  });
+  document.getElementById('homeBtn').addEventListener('click', () => {
+    closeDept();
+    noticePanel.classList.remove('open');
+    if (activeBldgId) selectBuilding(activeBldgId);
+  });
+
+  document.querySelectorAll('[data-jump-bldg]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (activeBldgId !== btn.dataset.jumpBldg) selectBuilding(btn.dataset.jumpBldg);
+    });
+  });
+  document.querySelectorAll('[data-jump-dept]').forEach(btn => {
+    btn.addEventListener('click', () => openDept(btn.dataset.jumpDept, btn.dataset.jumpProg || null));
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeDept();
+      noticePanel.classList.remove('open');
+      if (activeBldgId) selectBuilding(activeBldgId);
+    }
+  });
+</script>
+</body>
+</html>

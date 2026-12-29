@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>I-SITE 홈 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0F172A;--sub:#475569;--line:#E2E8F0;--bg:#F3F4F6;--navy:#1E3A5F}
+html,body{margin:0;height:100%}
+body{font:400 15px/1.5 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,p{margin:0}img{display:block}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column}
+.top{flex:none;height:64px;display:flex;align-items:center;padding:0 32px;gap:28px;background:#fff;position:relative;z-index:5}
+.top .logo img{height:20px}.top .logo{height:44px;display:flex;align-items:center}
+.top nav{display:flex;margin:0 auto;gap:4px}
+.top nav button{height:44px;padding:0 14px;color:var(--sub);font-weight:500;white-space:nowrap}
+.top nav button:hover{color:var(--ink)}.top nav button.on{color:var(--ink);font-weight:700}
+.wx{white-space:nowrap;color:var(--sub);font-size:14px}
+.menu{display:none}
+main{flex:1;min-height:0;position:relative}
+/* 부서 화면 */
+.dept{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;padding:0 7vw 48px;gap:5vw;overflow:auto}
+.dept .fig{text-align:center}.dept .fig img{width:min(100%,460px);margin:auto}
+.dept h1{font-size:clamp(40px,4.4vw,64px);line-height:1.15;letter-spacing:-.035em;margin-bottom:20px}
+.plist button{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:92px;border-top:1px solid var(--line);text-align:left}
+.plist button:last-child{border-bottom:1px solid var(--line)}
+.plist b{font-size:clamp(20px,1.9vw,27px);letter-spacing:-.02em;font-weight:600;transition:transform .2s}
+.plist span{color:var(--sub);white-space:nowrap}.plist button:hover b{transform:translateX(10px);color:var(--navy)}
+.none{font-size:22px;color:var(--sub);border-top:1px solid var(--line);padding-top:28px}
+.back{height:44px;color:var(--sub);font-weight:500;margin-bottom:12px}
+.back:hover{color:var(--ink)}
+/* 프로그램 */
+.prog{height:100%;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.prog .bar{height:56px;flex:none;display:flex;align-items:center;gap:4px;padding:0 24px;border-bottom:1px solid var(--line)}
+.prog .bar b{margin-right:16px}.prog .bar button{height:56px;padding:0 14px;color:var(--sub);font-weight:500;border-bottom:2px solid transparent;border-top:2px solid transparent}
+.prog .bar button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.prog iframe{flex:1;border:0;width:100%}
+/* 1 진열 */
+.h1v{height:100%;display:flex;flex-direction:column;padding:8px 32px 28px}
+.shelf{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;max-width:1320px;width:100%;margin:0 auto}
+.shelf button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.shelf img{flex:0 1 auto;min-height:0;height:min(27vh,250px);width:auto;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.shelf button:hover img{transform:translateY(-10px) scale(1.05)}
+.shelf b{font-size:21px;letter-spacing:-.02em;font-weight:700;margin-top:2px}
+.line{flex:none;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 44px;padding-top:20px;color:var(--sub)}.line b{color:var(--ink);margin-left:8px;font-size:17px}
+/* 2 한 장면 */
+.h2v{height:100%;background:var(--bg);position:relative;overflow:hidden;display:grid;grid-template-rows:1fr auto}
+.big{position:absolute;left:4.5vw;top:5vh;z-index:3}
+.big .n{font-size:clamp(110px,15.5vw,250px);line-height:.95;letter-spacing:-.065em;font-weight:700;color:var(--navy)}
+.big .n small{font-size:.26em;letter-spacing:-.03em;margin-left:.08em;font-weight:600}
+.big .t{font-size:clamp(20px,1.8vw,28px);font-weight:600;letter-spacing:-.02em;margin-top:18px}
+.big .c{color:var(--sub);margin-top:4px;font-size:16px}
+.pick{position:absolute;left:4.5vw;bottom:26px;z-index:3;display:flex;gap:28px}
+.pick button{height:44px;color:var(--sub);font-weight:500;font-size:16px;border-bottom:2px solid transparent}.pick button.on{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.stage{position:relative;min-height:0}
+.site{position:absolute;right:3vw;top:50%;height:min(100%,44vw);aspect-ratio:1150/920;transform:translateY(-49%)}
+.site img{width:100%;height:100%}
+.site i{position:absolute;transform:translate(-50%,-60%);font-style:normal;background:#fff;padding:3px 9px;font-size:13px;font-weight:500;white-space:nowrap;border-radius:3px;color:var(--sub);transition:opacity .2s}
+.site i b{color:var(--ink);margin-left:5px}.site i.hot{background:var(--navy);color:#fff}.site i.hot b{color:#fff}.site i.dim{opacity:.55}.site u{text-decoration:none}
+.dock{background:#fff;display:grid;grid-template-columns:repeat(8,1fr);padding:0 24px;position:relative;z-index:4}
+.dock button{display:flex;align-items:center;justify-content:center;gap:6px;height:104px;font-weight:600;font-size:16px;white-space:nowrap}
+.dock img{height:74px;transition:transform .25s}.dock button:hover img{transform:translateY(-6px)}
+/* 3 현장판 */
+.h3v{height:100%;overflow:auto;padding:12px 32px 40px}
+.h3v .in{max-width:1376px;margin:auto}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 380px;align-items:end;gap:32px;border-bottom:2px solid var(--ink);padding-bottom:22px}
+.head h1{font-size:clamp(34px,3.6vw,54px);letter-spacing:-.04em;line-height:1.15}
+.nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:0 48px;margin-top:22px}
+.nums div{color:var(--sub);font-size:14px}.nums b{display:block;color:var(--ink);font-size:26px;letter-spacing:-.02em;line-height:1.3}
+.head img{width:230px;margin:0 0 -8px auto}
+.rows{display:grid;grid-template-columns:1fr}
+.row{display:grid;grid-template-columns:88px 130px 260px minmax(0,1fr);align-items:center;min-height:74px;border-bottom:1px solid var(--line)}
+.row img{height:70px}.row .d{font-size:21px;font-weight:700;letter-spacing:-.02em;text-align:left;height:60px}
+.row .s{font-size:16px}.row .s.no{color:#64748B}
+.row .p{display:flex;flex-wrap:wrap;gap:0 32px}
+.row .p button{min-height:44px;font-weight:500;color:var(--sub);text-decoration:underline;text-decoration-color:#CBD5E1;text-underline-offset:5px;white-space:nowrap}
+.row .p button:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.row:hover .d{color:var(--navy)}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}*{transition:none!important}}
+@media(max-width:1180px){.top{padding:0 24px;gap:16px}.top nav{gap:0}.top nav button{padding:0 9px}.wx i{display:none}.dock button{flex-direction:column;gap:0;height:112px;font-size:15px}.dock img{height:68px}.row{grid-template-columns:80px 100px 200px minmax(0,1fr)}.row .p{gap:0 18px}.head{grid-template-columns:minmax(0,1fr) 240px}.head img{width:230px}.nums{gap:0 30px}.dept{padding-inline:40px}}
+@media(max-width:820px){
+.app{height:auto;min-height:100%}.top{height:56px;padding:0 16px;position:sticky;top:0;justify-content:space-between}.top .logo img{height:17px}.top nav{display:none}.wx{margin-left:auto;font-size:13px}
+.h1v{padding:4px 12px 28px;height:auto}.shelf{grid-template-columns:1fr 1fr;grid-template-rows:none}.shelf button{padding:6px 0 18px}.shelf img{height:auto;width:min(40vw,190px)}.shelf b{font-size:18px}
+.line{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;padding:0 4px}.line span{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-top:1px solid var(--line)}.line b{margin:0}
+.h2v{display:block;height:auto}.big{position:static;padding:20px 16px 0}.big .n{font-size:min(36vw,150px)}.big .t{margin-top:10px}.stage{height:auto}.site{position:relative;right:0;top:0;transform:none;height:auto;width:100%;margin-top:18px}.site i{font-size:11px;padding:1px 4px}.site u{display:none}.site i b{margin-left:3px}
+.pick{position:static;padding:4px 16px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}.pick button{font-size:15px}
+.dock{grid-template-columns:repeat(4,1fr);padding:8px 8px 20px}.dock button{height:104px}.dock img{height:66px}
+.h3v{padding:12px 16px 32px;height:auto}.head{display:block;padding-bottom:16px}.head img{display:none}.nums{grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:16px}.nums b{font-size:22px}
+.row{grid-template-columns:76px 1fr;padding:10px 0;gap:0 10px}.row img{height:68px;grid-row:1/3}.row .d{height:auto;align-self:end;font-size:19px}.row .s{align-self:start;font-size:15px}.row .p{grid-column:1/-1;justify-content:flex-start;gap:0 20px}
+.dept{display:block;height:auto;padding:4px 16px 40px}.dept .fig img{width:58vw;max-width:260px}.dept h1{font-size:36px;margin-bottom:12px}.plist button{min-height:72px;gap:12px}.plist b{font-size:19px}.plist span{white-space:normal;text-align:right;font-size:14px}
+.prog{height:calc(100vh - 56px)}.prog .bar{height:auto;flex-wrap:wrap;padding:0 12px}.prog .bar b{margin:0 8px 0 4px}.prog .bar button{height:44px;padding:0 6px;font-size:14px}
+}
+@media(max-height:760px) and (min-width:821px){.shelf img{height:23vh}.dock button{height:88px}.dock img{height:62px}}
+</style></head><body><div class="app"><header class="top"><button class="logo" aria-label="홈으로"><img src="logo.png" alt="IPARK 현대산업개발"></button><nav></nav><span class="wx"><i style="font-style:normal">12월 30일 수요일 · </i>영하 6도 맑음</span></header><main id="m"></main></div>
+<script>
+/* 연습용 숫자 */
+const D=[['health','보건','휴게실 3곳 온도 기록 완료',[['health','근로자 건강관리',''],['rest','휴식시간 기록','오늘 3곳'],['msds','MSDS','등록 42건']]],
+['safe','안전','귀가조치 0건',[['returns','귀가조치','오늘 0건'],['license','고소작업대 면허증','발급 37명']]],
+['quality','품질','시험 결과 대기 2건',[['quality','공인기관 의뢰시험 대장','결과 대기 2건'],['mat','자재 공급원 승인 현황','승인 58건'],['pour','콘크리트 타설현황','오늘 102동 18층']]],
+['gongmu','공무','',[]],
+['build','건축','호이스트 예약 14건',[['rebar','벽체 배근도','8개 동'],['option','세대별 옵션 현황','8개 동'],['hoist','호이스트 양중예약','오늘 14건']]],
+['cash','출납','',[]],
+['manage','관리','철근 2대 들어옴',[['steel','철근 계근 현황','오늘 2대']]],
+['partner','협력회사','새 서류 5건',[['docs','서류 제출함','새 서류 5건']]]];
+const B=[['101동',58,4,16],['102동',78,13,12],['103동',72,24,36],['104동',42,7,15],['201동',33,17,39],['202동',55,20,7],['203동',20,31,18],['204동',9,22,22]];
+const N=+(new URLSearchParams(location.search).get('n')||1),$=s=>document.querySelector(s),m=$('#m');let fact=0;
+$('.top nav').innerHTML=D.map((d,i)=>`<button data-d="${i}">${d[1]}</button>`).join('');
+const im=(i,vt)=>`<img src="${D[i][0]}.webp" alt="" ${vt?`style="view-transition-name:o${i}"`:''}>`;
+const H={
+1:()=>`<section class="h1v"><div class="shelf">${D.map((d,i)=>`<button data-d="${i}">${im(i,1)}<b>${d[1]}</b></button>`).join('')}</div><div class="line"><span>출역<b>223명</b></span><span>타설<b>102동 18층</b></span><span>호이스트<b>14건</b></span><span>미조치 불량<b>0건</b></span></div></section>`,
+2:()=>{const F=[['출역','223','명','오늘 출역','어제보다 5명 많아요',b=>[b[3]+'<u>명</u>',b[3]>=36]],['타설','18','층','102동 콘크리트 타설','오전 9시 시작',b=>[b[0]==='102동'?'18층':'',b[0]==='102동']],['호이스트','14','건','호이스트 예약','어제보다 3건 많아요',b=>{const n={'101동':3,'103동':4,'201동':5,'204동':2}[b[0]];return[n?n+'건':'',!!n]}],['불량','0','건','미조치 불량','어제 1건 조치 완료',b=>['',false]]],f=F[fact];
+return`<section class="h2v"><div class="stage"><div class="big"><div class="n">${f[1]}<small>${f[2]}</small></div><p class="t">${f[3]}</p><p class="c">${f[4]}</p></div><div class="site"><img src="site3d.webp" alt="단지 조감도">${B.map(b=>{const[t,h]=f[5](b);return`<i class="${h?'hot':t?'':'dim'}" style="left:${b[1]}%;top:${b[2]}%">${b[0]}${t?`<b>${t}</b>`:''}</i>`}).join('')}</div><div class="pick">${F.map((x,i)=>`<button data-f="${i}" class="${i===fact?'on':''}">${x[0]}</button>`).join('')}</div></div><div class="dock">${D.map((d,i)=>`<button data-d="${i}">${im(i,1)}${d[1]}</button>`).join('')}</div></section>`},
+3:()=>`<section class="h3v"><div class="in"><div class="head"><div><h1>오늘 223명이 일하고 있어요</h1><div class="nums"><div>어제 출역<b>218명</b></div><div>타설<b>102동 18층</b></div><div>호이스트<b>14건</b></div><div>미조치 불량<b>0건</b></div></div></div><img src="site3d.webp" alt="단지 조감도"></div><div class="rows">${D.map((d,i)=>`<div class="row">${im(i,1)}<button class="d" data-d="${i}">${d[1]}</button><span class="s ${d[2]?'':'no'}">${d[2]||'준비 중'}</span><div class="p">${d[3].map((p,k)=>`<button data-p="${i},${k}">${p[1]}</button>`).join('')}</div></div>`).join('')}</div></div></section>`};
+function show(){const h=location.hash.slice(1).split('/'),i=D.findIndex(d=>d[0]===h[0]);document.querySelectorAll('.top nav button').forEach((b,k)=>b.classList.toggle('on',k===i));
+if(i<0){m.innerHTML=H[N]();return}const d=D[i],k=d[3].findIndex(p=>p[0]===h[1]);
+if(k>=0){m.innerHTML=`<section class="prog"><div class="bar"><b>${d[1]}</b>${d[3].map((p,j)=>`<button data-p="${i},${j}" class="${j===k?'on':''}">${p[1]}</button>`).join('')}</div><iframe src="../new/${d[3][k][0]}.html?embed=1&v=0" title="${d[3][k][1]}"></iframe></section>`;return}
+m.innerHTML=`<section class="dept"><div class="fig">${im(i,1)}</div><div><button class="back">← 홈</button><h1>${d[1]}</h1>${d[3].length?`<div class="plist">${d[3].map((p,j)=>`<button data-p="${i},${j}"><b>${p[1]}</b><span>${p[2]}</span></button>`).join('')}</div>`:'<p class="none">프로그램을 준비하고 있어요</p>'}</div></section>`}
+const move=()=>{scrollTo(0,0);document.startViewTransition&&!document.hidden?document.startViewTransition(show):show()};addEventListener('hashchange',move);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)location.hash=D[b.dataset.d][0];else if(b.dataset.p){const[i,k]=b.dataset.p.split(',');location.hash=D[i][0]+'/'+D[i][3][k][0]}else if(b.dataset.f){fact=+b.dataset.f;show()}else if(b.matches('.logo,.back'))location.hash=''});show();
+</script></body></html>

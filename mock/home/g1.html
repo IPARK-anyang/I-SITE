@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I-SITE</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root {
+  --ink: #0F172A;
+  --sub: #475569;
+  --line: #E2E8F0;
+  --bg: #F3F4F6;
+  --white: #FFFFFF;
+  --navy: #1E3A5F;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+}
+img { display: block; max-width: 100%; }
+
+/* 상단 바 */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.top-in {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.logo-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 0;
+}
+.logo-btn img { height: 26px; width: auto; }
+.top-meta {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.top-weather {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.top-weather span + span::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 11px;
+  background: var(--line);
+  margin-right: 14px;
+  vertical-align: middle;
+}
+.site-btn {
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color .18s, color .18s;
+}
+.site-btn:hover, .site-btn[aria-expanded="true"] {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+/* 메인 무대 */
+.stage {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 56px 48px 72px;
+  min-height: calc(100vh - 168px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 홈: 3-2-3 비대칭 갤러리 */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.g-row {
+  display: grid;
+  align-items: end;
+}
+.g-row.r3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+}
+.g-row.r2 {
+  grid-template-columns: repeat(2, minmax(0, 360px));
+  justify-content: center;
+  gap: 120px;
+}
+.dept-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 8px;
+  text-align: center;
+  transition: transform .25s ease;
+}
+.dept-item:hover { transform: translateY(-8px); }
+.dept-item:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+.dept-item.offset { transform: translateY(20px); }
+.dept-item.offset:hover { transform: translateY(12px); }
+.dept-img-wrap {
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dept-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .25s ease;
+}
+.dept-item:hover .dept-img-wrap img { transform: scale(1.05); }
+.dept-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+}
+.dept-name {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.dept-item:hover .dept-name { color: var(--navy); }
+.dept-count {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sub);
+}
+
+/* 부서 상세 화면 */
+.detail {
+  display: none;
+  flex-direction: column;
+  gap: 48px;
+  animation: fadeUp .24s ease;
+}
+.detail.active { display: flex; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.detail-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.back-btn {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sub);
+  padding-right: 12px;
+}
+.back-btn:hover { color: var(--navy); }
+.dept-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dept-tab {
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--sub);
+  border-bottom: 2px solid transparent;
+}
+.dept-tab:hover { color: var(--ink); }
+.dept-tab.on {
+  color: var(--navy);
+  font-weight: 700;
+  border-bottom-color: var(--navy);
+}
+.detail-body {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 88px;
+  align-items: center;
+}
+.detail-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  animation: slideLeft .32s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(48px) scale(.92); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+.detail-hero img {
+  width: 340px;
+  height: 340px;
+  object-fit: contain;
+}
+.detail-title {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.prog-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ink);
+}
+.prog-btn {
+  width: 100%;
+  min-height: 88px;
+  padding: 20px 8px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  text-align: left;
+  transition: padding-left .18s ease, color .18s ease;
+}
+.prog-btn:hover {
+  padding-left: 16px;
+  color: var(--navy);
+  border-bottom-color: var(--navy);
+}
+.prog-name {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.prog-go {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sub);
+  flex-shrink: 0;
+}
+.prog-btn:hover .prog-go { color: var(--navy); }
+.empty-state {
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--sub);
+}
+
+/* 선택된 프로그램 열림 뷰 */
+.prog-view {
+  border-top: 2px solid var(--navy);
+  padding-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.prog-view-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.prog-view-title {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+.prog-back {
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.prog-back:hover { border-color: var(--navy); color: var(--navy); }
+.prog-meta-row {
+  display: flex;
+  gap: 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--sub);
+}
+.prog-meta-row strong { color: var(--ink); margin-left: 8px; }
+
+/* 하단 조용한 현장 수치 바 */
+.status-bar {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.status-in {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.metrics {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+.metric-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+  text-align: left;
+}
+.metric-btn:hover .m-val { color: var(--navy); }
+.m-key { font-size: 13px; color: var(--sub); font-weight: 500; }
+.m-val { font-size: 16px; color: var(--ink); font-weight: 700; }
+.m-sub { font-size: 13px; color: var(--sub); }
+
+/* 단지 현황 패널 */
+.sheet-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 23, 42, 0.32);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.sheet-backdrop.open { display: flex; }
+.sheet {
+  width: 100%;
+  max-width: 1080px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 36px 40px;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+.sheet-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.close-btn {
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.close-btn:hover { border-color: var(--navy); color: var(--navy); }
+.sheet-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.site-map {
+  background: var(--bg);
+  padding: 20px;
+}
+.site-map img { width: 100%; height: auto; object-fit: contain; }
+.bldg-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.bldg-total { font-size: 28px; font-weight: 800; color: var(--navy); }
+.bldg-prev { font-size: 14px; color: var(--sub); }
+.bldg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+.bldg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.bldg-row:nth-child(odd) { border-right: 1px solid var(--line); }
+.bldg-row strong { font-weight: 700; color: var(--ink); }
+.sheet-foot {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.sf-item { display: flex; flex-direction: column; gap: 4px; }
+.sf-item span { font-size: 13px; color: var(--sub); }
+.sf-item strong { font-size: 16px; font-weight: 700; color: var(--ink); }
+
+/* 1024px 태블릿·소형 데스크톱 */
+@media (max-width: 1120px) {
+  .top-in, .stage, .status-in { padding-left: 28px; padding-right: 28px; }
+  .g-row.r3 { gap: 28px; }
+  .g-row.r2 { gap: 64px; grid-template-columns: repeat(2, minmax(0, 300px)); }
+  .dept-img-wrap { width: 172px; height: 172px; }
+  .dept-name { font-size: 21px; }
+  .detail-body { grid-template-columns: 300px minmax(0, 1fr); gap: 48px; }
+  .detail-hero img { width: 260px; height: 260px; }
+  .detail-title { font-size: 32px; }
+  .prog-name { font-size: 26px; }
+  .sheet-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* 390px 휴대폰 전용 설계 */
+@media (max-width: 680px) {
+  .top-in { padding: 0 20px; height: 60px; gap: 12px; }
+  .logo-btn img { height: 22px; }
+  .top-weather { display: none; }
+  .site-btn { padding: 0 12px; font-size: 13px; }
+
+  .m-weather {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--sub);
+  }
+  .stage {
+    padding: 28px 20px 44px;
+    min-height: auto;
+    justify-content: flex-start;
+  }
+  /* 휴대폰: 2열 엇갈림 피드 */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+  .g-row { display: contents; }
+  .dept-item, .dept-item.offset {
+    transform: none;
+    gap: 10px;
+    padding: 8px 4px;
+  }
+  .dept-item:nth-child(even) { transform: translateY(22px); }
+  .dept-item:hover, .dept-item.offset:hover { transform: none; }
+  .dept-img-wrap { width: 132px; height: 132px; }
+  .dept-name { font-size: 18px; }
+  .dept-count { font-size: 12px; }
+
+  /* 휴대폰 부서 상세 */
+  .detail { gap: 24px; }
+  .detail-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .back-btn { align-self: flex-start; }
+  .dept-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 4px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dept-tab { flex-shrink: 0; font-size: 14px; padding: 0 10px; }
+  .detail-body { grid-template-columns: 1fr; gap: 28px; }
+  .detail-hero {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 8px 0;
+  }
+  .detail-hero img { width: 112px; height: 112px; }
+  .detail-title { font-size: 28px; }
+  .prog-btn { min-height: 68px; padding: 14px 4px; }
+  .prog-name { font-size: 21px; }
+  .prog-view-title { font-size: 24px; }
+  .prog-meta-row { flex-direction: column; gap: 10px; }
+
+  /* 휴대폰 하단 수치 */
+  .status-in { padding: 20px; }
+  .metrics {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+  .metric-btn { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .sheet { padding: 24px 20px; }
+  .sheet-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 681px) { .m-weather { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <button type="button" class="logo-btn" id="homeLogo" aria-label="홈">
+      <img src="logo.png" alt="I-SITE">
+    </button>
+    <div class="top-meta">
+      <div class="top-weather">
+        <span>2026년 12월 30일 수요일</span>
+        <span>영하 6도 맑음</span>
+        <span>풍속 2.6m/s</span>
+      </div>
+      <button type="button" class="site-btn" id="openSite" aria-expanded="false">단지 현황</button>
+    </div>
+  </div>
+</header>
+
+<div class="m-weather">
+  <span>2026년 12월 30일 수요일</span>
+  <span>영하 6도 맑음 · 풍속 2.6m/s</span>
+</div>
+
+<main class="stage">
+  <section class="gallery" id="galleryView" aria-label="부서 목록"></section>
+
+  <section class="detail" id="detailView" aria-label="부서 프로그램">
+    <div class="detail-nav">
+      <button type="button" class="back-btn" id="backHome">← 전체 부서</button>
+      <div class="dept-tabs" id="deptTabs"></div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero" id="detailHero"></div>
+      <div id="detailContent"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="status-bar">
+  <div class="status-in">
+    <div class="metrics">
+      <button type="button" class="metric-btn" data-open-site>
+        <span class="m-key">출역</span>
+        <span class="m-val">223명</span>
+        <span class="m-sub">어제 218명</span>
+      </button>
+      <button type="button" class="metric-btn" data-open-site>
+        <span class="m-key">타설</span>
+        <span class="m-val">102동 18층</span>
+      </button>
+      <button type="button" class="metric-btn" data-jump="build">
+        <span class="m-key">호이스트 예약</span>
+        <span class="m-val">14건</span>
+      </button>
+      <button type="button" class="metric-btn" data-open-site>
+        <span class="m-key">미조치 불량</span>
+        <span class="m-val">0건</span>
+      </button>
+      <button type="button" class="metric-btn" data-open-site>
+        <span class="m-key">현장 공지</span>
+        <span class="m-val">1건</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<div class="sheet-backdrop" id="siteSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="sheetTitle">단지 현황</h2>
+      <button type="button" class="close-btn" id="closeSite">닫기</button>
+    </div>
+    <div class="sheet-grid">
+      <div class="site-map">
+        <img src="site3d.webp" alt="단지 조감도">
+      </div>
+      <div>
+        <div class="bldg-head">
+          <span class="bldg-total">출역 223명</span>
+          <span class="bldg-prev">어제 218명</span>
+        </div>
+        <div class="bldg-grid" id="bldgGrid"></div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="sf-item"><span>타설</span><strong>102동 18층</strong></div>
+      <div class="sf-item"><span>호이스트 예약</span><strong>14건</strong></div>
+      <div class="sf-item"><span>미조치 불량</span><strong>0건</strong></div>
+      <div class="sf-item"><span>현장 공지</span><strong>1건</strong></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEPTS = [
+  { id: 'health',  name: '보건',     img: 'health.webp',  row: 0, offset: false, programs: ['근로자 건강관리', '휴식시간 기록', 'MSDS'] },
+  { id: 'safe',    name: '안전',     img: 'safe.webp',    row: 0, offset: true,  programs: ['귀가조치', '고소작업대 면허증'] },
+  { id: 'quality', name: '품질',     img: 'quality.webp', row: 0, offset: false, programs: ['공인기관 의뢰시험 대장', '자재 공급원 승인 현황', '콘크리트 타설현황'] },
+  { id: 'build',   name: '건축',     img: 'build.webp',   row: 1, offset: false, programs: ['벽체 배근도', '세대별 옵션 현황', '호이스트 양중예약'] },
+  { id: 'manage',  name: '관리',     img: 'manage.webp',  row: 1, offset: false, programs: ['철근 계근 현황'] },
+  { id: 'gongmu',  name: '공무',     img: 'gongmu.webp',  row: 2, offset: false, programs: [] },
+  { id: 'cash',    name: '출납',     img: 'cash.webp',    row: 2, offset: true,  programs: [] },
+  { id: 'partner', name: '협력회사', img: 'partner.webp', row: 2, offset: false, programs: ['서류 제출함'] }
+];
+
+const BLDGS = [
+  ['101동', '16명'], ['102동', '12명'], ['103동', '36명'], ['104동', '15명'],
+  ['201동', '39명'], ['202동', '7명'],  ['203동', '18명'], ['204동', '22명']
+];
+
+const galleryView = document.getElementById('galleryView');
+const detailView = document.getElementById('detailView');
+const deptTabs = document.getElementById('deptTabs');
+const detailHero = document.getElementById('detailHero');
+const detailContent = document.getElementById('detailContent');
+const siteSheet = document.getElementById('siteSheet');
+const openSiteBtn = document.getElementById('openSite');
+
+let currentDept = null;
+let currentProg = null;
+
+function renderGallery() {
+  const rows = [
+    { cls: 'r3', items: DEPTS.filter(d => d.row === 0) },
+    { cls: 'r2', items: DEPTS.filter(d => d.row === 1) },
+    { cls: 'r3', items: DEPTS.filter(d => d.row === 2) }
+  ];
+  galleryView.innerHTML = rows.map(r => `
+    <div class="g-row ${r.cls}">
+      ${r.items.map(d => `
+        <button type="button" class="dept-item${d.offset ? ' offset' : ''}" data-dept="${d.id}">
+          <span class="dept-img-wrap"><img src="${d.img}" alt="${d.name}"></span>
+          <span class="dept-label">
+            <span class="dept-name">${d.name}</span>
+            <span class="dept-count">${d.programs.length ? d.programs.length : '준비 중'}</span>
+          </span>
+        </button>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function renderDetail(id, progName = null) {
+  const dept = DEPTS.find(d => d.id === id);
+  if (!dept) return;
+  currentDept = dept;
+  currentProg = progName;
+
+  galleryView.style.display = 'none';
+  detailView.classList.add('active');
+
+  deptTabs.innerHTML = DEPTS.map(d => `
+    <button type="button" class="dept-tab${d.id === dept.id ? ' on' : ''}" data-dept="${d.id}">${d.name}</button>
+  `).join('');
+
+  detailHero.innerHTML = `
+    <img src="${dept.img}" alt="${dept.name}">
+    <h1 class="detail-title">${dept.name}</h1>
+  `;
+
+  if (progName) {
+    detailContent.innerHTML = `
+      <div class="prog-view">
+        <div class="prog-view-head">
+          <h2 class="prog-view-title">${progName}</h2>
+          <button type="button" class="prog-back" id="progBack">목록</button>
+        </div>
+        <div class="prog-meta-row">
+          <div>부서<strong>${dept.name}</strong></div>
+          <div>기준일<strong>2026년 12월 30일 수요일</strong></div>
+        </div>
+      </div>
+    `;
+    document.getElementById('progBack').onclick = () => renderDetail(dept.id, null);
+    return;
+  }
+
+  if (!dept.programs.length) {
+    detailContent.innerHTML = `<div class="empty-state">준비 중</div>`;
+    return;
+  }
+
+  detailContent.innerHTML = `
+    <div class="prog-list">
+      ${dept.programs.map(p => `
+        <button type="button" class="prog-btn" data-prog="${p}">
+          <span class="prog-name">${p}</span>
+          <span class="prog-go">열기 →</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function goHome() {
+  currentDept = null;
+  currentProg = null;
+  detailView.classList.remove('active');
+  galleryView.style.display = '';
+}
+
+function toggleSite(open) {
+  siteSheet.classList.toggle('open', open);
+  openSiteBtn.setAttribute('aria-expanded', String(open));
+}
+
+document.getElementById('bldgGrid').innerHTML = BLDGS.map(([b, n]) => `
+  <div class="bldg-row"><span>${b}</span><strong>${n}</strong></div>
+`).join('');
+
+renderGallery();
+
+galleryView.addEventListener('click', e => {
+  const btn = e.target.closest('[data-dept]');
+  if (btn) renderDetail(btn.dataset.dept);
+});
+deptTabs.addEventListener('click', e => {
+  const btn = e.target.closest('[data-dept]');
+  if (btn) renderDetail(btn.dataset.dept);
+});
+detailContent.addEventListener('click', e => {
+  const btn = e.target.closest('[data-prog]');
+  if (btn && currentDept) renderDetail(currentDept.id, btn.dataset.prog);
+});
+
+document.getElementById('homeLogo').onclick = goHome;
+document.getElementById('backHome').onclick = goHome;
+openSiteBtn.onclick = () => toggleSite(!siteSheet.classList.contains('open'));
+document.getElementById('closeSite').onclick = () => toggleSite(false);
+siteSheet.addEventListener('click', e => { if (e.target === siteSheet) toggleSite(false); });
+document.querySelectorAll('[data-open-site]').forEach(el => el.onclick = () => toggleSite(true));
+document.querySelectorAll('[data-jump]').forEach(el => el.onclick = () => renderDetail(el.dataset.jump));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (siteSheet.classList.contains('open')) toggleSite(false);
+    else if (currentProg) renderDetail(currentDept.id, null);
+    else if (currentDept) goHome();
+  }
+});
+</script>
+</body>
+</html>
