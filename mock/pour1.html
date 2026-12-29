@@ -1,10 +1,5 @@
 <!doctype html>
-<html lang="ko" class="embed hubnav">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>콘크리트 타설현황 시안</title>
+<html lang="ko" class="embed hubnav"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>골구도 일수 시안</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* 근로자 건강관리 · 배근도와 같은 화면 틀 */
@@ -469,8 +464,9 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
 .bd .fc:hover{border-color:var(--ink)}
 .bd .nm{margin-top:8px;text-align:center;font-weight:700;font-size:14px}
 .bd .st{text-align:center;font-size:11.5px;color:var(--sub);white-space:nowrap}
-#pFrame .gg{max-height:440px;overflow:auto;overscroll-behavior:contain}
-@media screen and (max-width:640px){ #pFrame .gg{max-height:380px} }
+#pFrame .gg{overflow:visible}
+@media screen and (max-width:1060px){ #pFrame .ggi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:auto;gap:20px 8px} #pFrame .bd{min-width:0} }
+@media screen and (max-width:640px){ #pFrame .gg{padding:12px 10px} #pFrame .ggi{gap:18px 4px} #pFrame .bd .fc{padding:0 4px;gap:2px;font-size:10.5px;letter-spacing:-.03em} #pFrame .bd .st{font-size:10.5px;letter-spacing:-.03em} }
 .gg .none{flex:1;text-align:center;color:var(--faint);padding:40px 16px;font-size:13px}
 /* 서랍 안 골구도 표 */
 .fv{padding:14px 16px 18px}
@@ -515,73 +511,24 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
 </style>
 <link rel="stylesheet" href="https://ipark-anyang.github.io/I-SITE/common/isite-theme.css">
 <style>
-:root{--c1:#e8f5ec;--c2:#c8ead6;--c3:#a3d9ba}
-main{padding-bottom:40px}.btn{min-height:44px}
-.tbl td,.tbl th{text-align:center}.tbl{max-height:none!important;overflow:visible!important}
-#p-pour .cards.q4{margin-bottom:16px;gap:16px}#p-pour .card{padding:16px 20px}
-#p-pour .card .num{margin:6px 0 2px;font-size:min(30px,15cqw)}
-#p-pour .card .hint{display:block;font-size:12px;color:#475569}
-#p-pour .box{margin:0}
-.lay{display:grid;gap:16px;margin-bottom:16px}
-.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:980px){.two{grid-template-columns:minmax(0,1fr)}}
-.hbars .k,.hbars .v{white-space:nowrap}
-.mon .t i{background:var(--line2)}.mon li.hi .t i{background:var(--ink)}.mon li.hi .v{color:var(--ink);font-weight:700}
-.hd2{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:12px 22px 4px}
-.hd2 h2{margin:0;font-size:16px}
-.seg{display:flex;background:#F1F5F9;border-radius:999px;padding:3px}
-.seg button{border:0;background:none;border-radius:999px;min-height:44px;padding:0 16px;font-size:13px;font-weight:600;color:#475569;white-space:nowrap}
-.seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 4px rgba(15,23,42,.12)}
-.lg{display:flex;gap:6px 14px;font-size:12px;color:#475569;flex-wrap:wrap;margin-left:auto;min-height:20px;align-items:center}
-.lg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.lg i{width:14px;height:10px;border-radius:3px;background:var(--c1)}
-.lg .k2 i{background:var(--c2)}.lg .k3 i{background:var(--c3)}.lg .w i{background:var(--ink)}.lg .o i{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
-/* 골구도: 층 이름은 왼쪽에 한 번 */
-.mx{display:grid;grid-template-columns:44px repeat(8,minmax(0,1fr));column-gap:10px;padding:8px 22px 20px}
-.mc{border:0;background:none;padding:0;min-width:0;text-align:center;font:inherit;color:inherit;border-radius:8px;display:block}
-.mc:hover .h b{text-decoration:underline;text-underline-offset:3px}
-.h{display:block;height:44px;padding-top:4px;white-space:nowrap}
-.h b{display:block;font-size:14px;font-weight:700;color:#0F172A;line-height:19px}.h em{display:block;font-style:normal;font-size:12px;color:#64748B;line-height:16px}
-.c{display:flex;flex-direction:column;justify-content:center;height:15px;font-size:11.5px;line-height:13px;color:#1e6b45;border-bottom:1px solid #fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-.c.x2{height:29px}.c.gr{margin-top:7px}
-.c.wt{background:#F6F8FA}.c.dn{background:var(--c1)}.c.top{margin-bottom:0}
-.c.now{background:var(--ink);color:#fff;font-weight:700}
-.c>span{display:block}
-.ax .c{color:#94A3B8;text-align:right;align-items:flex-end;padding-right:4px;font-size:11px}.ax .c.m{color:#334155;font-weight:600}
-.vb .c.b2{background:var(--c2)}.vb .c.b3{background:var(--c3);color:#14503a}
-.vb .c.now{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.vb .c.now.b1{background:var(--c1)}.vb .c.now.b2{background:var(--c2)}.vb .c.now.b3{background:var(--c3)}
-.more{display:flex;justify-content:center;padding:12px}
-@media(max-width:640px){
- #p-pour .cards.q4{gap:8px;margin-bottom:8px}#p-pour .card{padding:12px 14px}
- .lay{gap:8px;margin-bottom:8px}.two{grid-template-columns:minmax(0,1fr)}#p-pour .bars{grid-template-columns:repeat(6,minmax(0,1fr))}#p-pour .bars .b:nth-child(-n+6){display:none}
- .hd2{padding:12px 14px 4px}.lg{margin-left:0;width:100%}.hd2 .seg{margin-left:auto}.seg button{padding:0 12px}
- .mx{grid-template-columns:31px repeat(8,minmax(0,1fr));column-gap:3px;padding:6px 8px 14px}
- .c{font-size:10.5px;letter-spacing:-.03em}.ax .c{font-size:10px;padding-right:2px}.h b{font-size:11.5px;letter-spacing:-.03em}.h em{font-size:11px;letter-spacing:-.03em}
- .box-h{padding:14px 16px 6px}.actions .btn{padding:9px 14px}
-}
-.sh{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.3);display:flex;justify-content:flex-end}.sh[hidden]{display:none}
-.sh>div{background:#fff;width:min(460px,100%);height:100%;overflow:auto;border-radius:20px 0 0 20px;padding:0 20px 24px}
-.sh .hd{position:sticky;top:0;z-index:3;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 0 10px}
-.sh h2{margin:0;font-size:18px}.sh th{top:70px;z-index:2;white-space:nowrap}
-.sh tr.w td{background:var(--soft);color:var(--ink);font-weight:700}.sh table td,.sh table th{padding:8px 4px;text-align:center}
-@media(max-width:640px){.sh>div{border-radius:20px 20px 0 0;height:88%;align-self:flex-end;padding:0 12px 20px}}
-/* 시안용 단추 */
+.bd .fc.top{margin:0}
+.dy{font-variant-numeric:tabular-nums;white-space:nowrap;font-style:normal}
+/* 칸 사이 */
+.bd>.dy{display:block;height:13px;line-height:13px;font-size:11px;color:var(--sub);text-align:center}
+/* 동 이름 누르면 */
+.v1 .bd .nm{border:0;background:none;width:100%;min-height:44px;margin:4px 0 -8px;padding:0;font:inherit;font-weight:700;font-size:14px;color:inherit;cursor:pointer}
+.v1 .bd .nm span{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--soft)}
+.v1 .bd.on .nm span{background:var(--ink);color:#fff}
 .pk{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 8px 0}
-.pk .seg{background:#E8ECF1}
-</style>
-</head>
-<body>
-<div class="pk"><div class="seg"><button data-v="a">A안</button><button data-v="b">B안</button></div><div class="seg"><button data-s="0">지금</button><button data-s="10">10층</button><button data-s="20">20층</button><button data-s="99">완료</button></div></div>
-<div class="app"><main><section class="page on" id="p-pour">
-<div class="top"><div><h1>콘크리트 타설현황</h1></div><div class="actions"><button class="btn">새로고침</button><button class="btn">엑셀 내려받기</button><button class="btn">가져오기</button><button class="btn primary">새 타설 추가</button></div></div>
-<div class="cards q4" id="cards"></div>
-<div id="v"></div>
-</section></main></div>
-<div class="sh" id="sh" hidden><div role="dialog" aria-modal="true"></div></div>
-<script>
-(function(){
-/* 시안용 가짜 자료 */
-var T={now:'최근 타설',done:'타설 완료',no:'미타설',next:'다음 층',gap:'경과일'};
-var TODAY=Date.UTC(2026,11,29);
+.pk div{display:flex;background:#E8ECF1;border-radius:999px;padding:3px}
+.pk button{border:0;background:none;border-radius:999px;min-height:44px;padding:0 14px;font-size:13px;font-weight:600;color:#475569;white-space:nowrap}
+.pk button.on{background:#fff;color:var(--ink);font-weight:700}
+</style></head><body>
+<div class="pk"><div><button data-v="1">1 동 누르기</button><button data-v="2">2 긴 곳만</button><button data-v="3">3 모두</button></div><div><button data-s="0">지금</button><button data-s="20">20층</button></div></div>
+<div class="app"><main><section class="page on" id="p-pour"><div class="top"><div><h1>콘크리트 타설현황</h1></div></div>
+<div id="v"><div class="box" id="pFrame"><div class="box-h"><h2>건축 골구도</h2><span class="meta">바닥 기준</span></div><div class="gg" id="gg"></div></div></div></section></main></div>
+<script>(function(){
+/* 가짜 날짜 */
 var S=[['101동',28,['B1F'],[['버림','11.05'],['기초','11.18'],['B2F','12.22']]],
 ['102동',27,['B1F'],[['버림1','10.21'],['버림2','11.27'],['기초1','11.06'],['기초2','12.03'],['B2F 1','12.07'],['B2F 2','12.18']]],
 ['103동',27,[],[['버림','10.05'],['기초','10.14'],['B2F','11.13'],['B1F','12.21']]],
@@ -590,61 +537,21 @@ var S=[['101동',28,['B1F'],[['버림','11.05'],['기초','11.18'],['B2F','12.22
 ['202동',35,[],[['버림','07.02'],['기초1','07.15'],['기초2','07.29'],['B3F','10.07'],['B2F','11.03'],['B1F','12.17']]],
 ['203동',28,[],[['버림','06.25'],['기초','07.14'],['B3F','09.17'],['B2F','10.20'],['B1F','11.23']]],
 ['204동',28,[],[['버림','07.06'],['기초','07.30'],['B3F','09.14'],['B2F','10.16'],['B1F','11.12']]]];
-var ORG=['가나','다라','마바','사아','자차'];
-function day(s){return Date.UTC(2026,+s.slice(0,2)-1,+s.slice(3))}
-var B=S.map(function(s,k){var f=s[3].map(function(x,i){return{l:x[0],d:x[1],q:(x[0].indexOf('버림')==0?50:x[0].indexOf('기초')==0?900:420)+k*13+i*7,o:ORG[(k+i)%4]}});
- var u=s[2].concat(['지붕층']);for(var i=1;i<=s[1];i++)u.push(i+'F');u.push('PH1','PH2');
- return{n:s[0],f:f,u:u,now:f[f.length-1],next:u[0],gap:Math.round((TODAY-day(f[f.length-1].d))/864e5)}});
-var GV=1,KEEP=99,ST=10,
-B0=B;
-/* 층이 더 올라갔을 때의 가짜 모습 */
-function stage(n){return B0.map(function(b,k){if(!n)return b;var f=b.f.slice(),u=b.u.slice(),d=Date.UTC(2026,11,29)+k*2*864e5,goal=n-k%3;
- while(u.length&&(n==99||!/^\d+F$/.test(u[0])||+u[0].slice(0,-1)<=goal)){d+=(6+(k*3+f.length*5)%7)*864e5;var x=new Date(d),z=function(v){return('0'+v).slice(-2)};
-  f.push({l:u.shift(),d:z(x.getUTCMonth()+1)+'.'+z(x.getUTCDate()),y:x.getUTCFullYear()%100,q:300+k*9,o:ORG[(k+f.length)%4]})}
- return{n:b.n,f:f,u:u,now:f[f.length-1],next:u[0]}})}
-function thin(a,c){return a.length?'<span class="up'+c+'" style="height:'+a.length*7+'px">'+a.map(function(x,j){return /^[123]0F$/.test(x)&&j>0&&j<a.length-1?'<span style="bottom:'+(j*7-4)+'px"><em>'+x+'</em></span>':''}).join('')+'</span>':''}
-var MAX=Math.max.apply(0,B.map(function(b){return b.f.length+b.u.length}));
-var $=function(s){return document.querySelector(s)};
-$('#cards').innerHTML=[['n','누계 타설량','25,840','㎥','26.06.25부터'],['g','이번 달 타설량','4,120','㎥','지난달 7,210㎥'],['n','최근 타설','12.22','','101동 B2F 바닥'],['n','타설 횟수','95','회','이번 달 19회']]
- .map(function(c){return '<div class="card"><div class="lab"><span class="dot '+c[0]+'"></span>'+c[1]+'</div><div class="num">'+c[2]+(c[3]?'<small>'+c[3]+'</small>':'')+'</div><div class="hint">'+c[4]+'</div></div>'}).join('');
-function box(t,m,h){return '<div class="box"><div class="box-h"><h2>'+t+'</h2>'+(m.charAt(0)=='<'?m:'<span class="meta">'+m+'</span>')+'</div>'+h+'</div>'}
-/* 바로 아래층과의 날수: 나눠 친 곳은 같은 구간끼리, 없으면 그 층의 마지막 날 */
-function ms(f){return Date.UTC(2000+(f.y||26),+f.d.slice(0,2)-1,+f.d.slice(3))}
+var LONG=30,V=1,ST=0,ON={},DAY=864e5;
 function key(l){var m=l.match(/^(버림|기초|B\d+F)\s*(\d)?$/);return m?[m[1],m[2]||'']:[l,'']}
-function gaps(b){var g=[];b.f.forEach(function(f){var k=key(f.l),e=g.filter(function(x){return x.k==k[0]})[0];if(!e)g.push(e={k:k[0],a:[]});e.a.push({p:k[1],t:ms(f),f:f})});
- var m={};g.forEach(function(e,i){if(i)e.a.forEach(function(x){var q=g[i-1].a,s=x.p&&q.filter(function(y){return y.p==x.p})[0];m[x.f.l]=Math.round((x.t-(s?s.t:Math.max.apply(0,q.map(function(y){return y.t}))))/864e5)})});return m}
-/* 층 축 */
-var AX=['PH2','PH1'];for(var i=35;i;i--)AX.push(i+'F');AX.push('지붕층','B1F','B2F','B3F','기초','버림');
-var X2={};B0.forEach(function(b){var n={};b.f.forEach(function(f){var k=key(f.l)[0];n[k]=(n[k]||0)+1;if(n[k]>1)X2[k]=1})});
-var GR={'35F':1,'지붕층':1,'기초':1},MD='d';
-function cls(x){return 'c'+(X2[x]?' x2':'')+(GR[x]?' gr':'')}
-function matrix(){var h='<div class="mx"><div class="ax"><span class="h"></span>'+AX.map(function(x){return '<span class="'+cls(x)+(/^\d+F$/.test(x)?(parseInt(x)%5?'':' m'):' m')+'">'+x+'</span>'}).join('')+'</div>';
- return h+B.map(function(b,i){var G=gaps(b),by={};b.f.forEach(function(f){var k=key(f.l)[0];(by[k]=by[k]||[]).push(f)});var nk=key(b.now.l)[0];
-  return '<button class="mc" data-i="'+i+'" aria-label="'+b.n+' 층별 타설"><span class="h"><b>'+b.n+'</b><em>'+b.now.l+'</em></span>'+AX.map(function(x){var a=by[x],c=cls(x);
-   if(!a)return '<span class="'+c+(b.u.indexOf(x)<0?'':' wt')+'"></span>';
-   var g=Math.max.apply(0,a.map(function(f){return G[f.l]||0}));
-   return '<span class="'+c+' dn b'+(g>14?3:g>7?2:1)+(x==nk?' now':'')+'">'+a.map(function(f){return '<span>'+(V=='a'&&MD=='g'?(f.l in G?G[f.l]+'일':'-'):f.d)+'</span>'}).join('')+'</span>'}).join('')+'</button>'}).join('')+'</div>'}
-function frame(){var a=V=='a';return '<div class="box" id="fr"><div class="hd2"><h2>건축 골구도</h2>'+(a?'<div class="seg"><button data-m="d" class="'+(MD=='d'?'on':'')+'">타설일</button><button data-m="g" class="'+(MD=='g'?'on':'')+'">타설 간격</button></div>':'')+'<div class="lg">'+(a?'<span class="w"><i></i>최근 타설</span><span><i></i>타설 완료</span>':'<span class="o"><i></i>최근 타설</span><span><i></i>7일 이하</span><span class="k2"><i></i>8~14일</span><span class="k3"><i></i>15일 이상</span>')+'</div></div>'+matrix()+'</div>'}
-var M=[0,0,0,0,0,80,4310,2260,1880,5980,7210,4120],mm=Math.max.apply(0,M);
-function hb(a,hi,c){var m=Math.max.apply(0,a.map(function(o){return o[1]}));return '<ul class="hbars '+(c||'')+'">'+a.map(function(o,i){return '<li class="'+(i==hi?'hi':'')+'"><span class="k">'+o[0]+'</span><span class="t"><i style="width:'+o[1]/m*100+'%"></i></span><span class="v">'+o[1].toLocaleString()+'</span></li>'}).join('')+'</ul>'}
-var mm=Math.max.apply(0,M),month=box('월별 타설량','㎥','<div class="bars">'+M.map(function(x,i){return '<div class="b'+(i==11?' now':'')+'"><em>'+(x?x.toLocaleString():'')+'</em><i style="height:'+Math.round(x/mm*75)+'%"></i><span>'+(i+1)+'월</span></div>'}).join('')+'</div>');
-var O=[['가나',9700],['다라',8050],['마바',4010],['사아',2230],['자차',1850]];
-var org=box('업체별 타설량','누계 · ㎥',hb(O,0));
-var SP=[['25-5-180',[210,205,110,240,60]],['25-24-150',[4500,2100,1450,1200,800]],['25-27-180',[220,300,0,80,80]],['25-30-180',[1900,2045,800,310,410]],['25-33-180',[1870,1400,850,400,500]],['25-35-180',[1000,2000,800,0,0]]];
-var fm=function(n){return n.toLocaleString()},tot=function(j){return SP.reduce(function(s,r){return s+r[1][j]},0)};
-var spec=box('규격별 업체','누계 · ㎥','<div class="tbl"><table class="m-cards sx"><thead><tr><th>규격</th>'+ORG.map(function(o){return '<th>'+o+'</th>'}).join('')+'<th>합계</th></tr></thead><tbody>'+SP.map(function(r){var m=Math.max.apply(0,r[1]);return '<tr><td class="sx-k m-title" data-l="규격">'+r[0]+'</td>'+r[1].map(function(q,j){return q?'<td class="'+(q==m?'sx-top':'')+'" data-l="'+ORG[j]+'"><b>'+fm(q)+'</b></td>':'<td class="m-empty"></td>'}).join('')+'<td class="sx-t" data-l="합계">'+fm(r[1].reduce(function(a,b){return a+b}))+'</td></tr>'}).join('')+'<tr class="sx-tot"><td class="sx-k m-title" data-l="규격">합계</td>'+ORG.map(function(o,j){return '<td data-l="'+o+'">'+fm(tot(j))+'</td>'}).join('')+'<td data-l="합계">'+fm(ORG.reduce(function(s,o,j){return s+tot(j)},0))+'</td></tr></tbody></table></div>');
-var LS=[];B.forEach(function(b){b.f.forEach(function(f){LS.push([f.d,b.n+' '+f.l+' 바닥',f.q,f.o,b.n+' '+f.l])})});LS.sort(function(a,b){return day(b[0])-day(a[0])});
-var show=8;
-function list(){return '<div class="box" id="ls"><div class="box-h"><h2>타설 목록 '+LS.length+'건</h2></div><div class="tbl"><table class="m-cards"><thead><tr><th>번호</th><th>타설일</th><th>타설구역</th><th>타설량</th><th>공급업체</th><th>골구도</th></tr></thead><tbody>'+LS.slice(0,show).map(function(r,i){return '<tr><td data-l="번호">'+(LS.length-i)+'</td><td data-l="타설일">26.'+r[0]+'</td><td class="m-title" data-l="">'+r[1]+'</td><td data-l="타설량">'+r[2]+'㎥</td><td data-l="공급업체">'+r[3]+'</td><td data-l="골구도">'+r[4]+'</td></tr>'}).join('')+'</tbody></table></div>'+(show<LS.length?'<div class="more"><button class="btn" id="mo">더 보기</button></div>':'')+'</div>'}
-var V='a';
-function draw(){B=stage(ST);$('#v').className='v'+V;$('#v').innerHTML='<div class="lay">'+frame()+'</div><div class="lay two">'+month+org+'</div><div class="lay">'+spec+'</div><div class="lay">'+list()+'</div>';on()}
-function on(){[].forEach.call(document.querySelectorAll('.pk button'),function(b){b.classList.toggle('on',b.dataset.v?b.dataset.v==V:+b.dataset.s==ST)})}
-function openB(b){var G=gaps(b);$('#sh>div').innerHTML='<div class="hd"><h2>'+b.n+'</h2><button class="btn" id="x">닫기</button></div><table><thead><tr><th>층</th><th>타설일</th><th>타설 간격</th><th>타설량</th><th>업체</th></tr></thead><tbody>'+b.f.slice().reverse().map(function(f,i){return '<tr class="'+(i?'':'w')+'"><td>'+f.l+'</td><td>'+(f.y||26)+'.'+f.d+'</td><td>'+(f.l in G?G[f.l]+'일':'-')+'</td><td>'+f.q+'㎥</td><td>'+f.o+'</td></tr>'}).join('')+'</tbody></table>';$('#sh').hidden=false;$('#sh tr.w').scrollIntoView({block:'center'})}
-document.addEventListener('click',function(e){var t=e.target.closest('[data-i],[data-s],[data-v],[data-m],#mo,#x,#sh');if(!t)return;var d=t.dataset;
- if(d.i)openB(B[+d.i]);else if(d.s){ST=+d.s;draw()}else if(d.v){V=d.v;draw()}else if(d.m){MD=d.m;$('#fr').outerHTML=frame()}else if(t.id=='mo'){show+=20;$('#ls').outerHTML=list()}else if(t.id=='x'||e.target.id=='sh')$('#sh').hidden=true});
-document.addEventListener('keydown',function(e){if(e.key=='Escape')$('#sh').hidden=true});
-var q=function(k){var m=location.search.match(RegExp('[?&]'+k+'=(\\w+)'));return m&&m[1]};V=q('v')||V;ST=+(q('s')||ST);MD=q('m')||MD;draw();
-})();
-</script>
-</body>
-</html>
+function make(){return S.map(function(s,k){var f=s[3].map(function(x){return{l:x[0],t:Date.UTC(2026,+x[1].slice(0,2)-1,+x[1].slice(3))}}),u=s[2].concat(['지붕층']);
+ for(var i=1;i<=s[1];i++)u.push(i+'F');u.push('PH1','PH2');var d=Date.UTC(2026,11,29)+k*2*DAY;
+ while(ST&&u.length&&(!/^\d+F$/.test(u[0])||parseInt(u[0])<=ST-k%3)){d+=(6+(k*3+f.length*5)%7)*DAY;f.push({l:u.shift(),t:d})}
+ var g=[];f.forEach(function(x){var q=key(x.l),e=g.filter(function(y){return y.k==q[0]})[0];if(!e)g.push(e={k:q[0],a:[]});e.a.push({p:q[1],x:x})});
+ g.forEach(function(e,i){if(i)e.a.forEach(function(y){var b=g[i-1].a,m=y.p&&b.filter(function(z){return z.p==y.p})[0];y.x.g=Math.round((y.x.t-(m?m.x.t:Math.max.apply(0,b.map(function(z){return z.x.t}))))/DAY)})});
+ return{n:s[0],f:f.slice().reverse(),u:u.slice().reverse()}})}
+function md(t){var d=new Date(t);return('0'+(d.getUTCMonth()+1)).slice(-2)+'.'+('0'+d.getUTCDate()).slice(-2)}
+function draw(){var D=make();document.querySelector('#v').className='v'+V;
+ document.querySelector('#gg').innerHTML='<div class="ggi">'+D.map(function(b){var on=V==1&&ON[b.n];
+  return '<div class="bd'+(on?' on':'')+'">'+b.u.map(function(x){return '<button class="fc"><b>'+x+'</b><span></span></button>'}).join('')+b.f.map(function(x,i){var g=x.g==null?'':x.g+'일';
+   return '<button class="fc p '+(i?'on':'top')+'"><b>'+x.l+'</b>'+'<span>'+(on?(g||'-'):md(x.t))+'</span></button>'+((V==3&&g)||(V==2&&x.g>=LONG)?'<i class="dy">'+g+'</i>':'')}).join('')
+   +(V==1?'<button class="nm" data-n="'+b.n+'"><span>'+b.n+'</span></button>':'<div class="nm">'+b.n+'</div>')+'<div class="st">'+b.f[0].l+' · '+md(b.f[0].t)+'</div><div class="st">간격 '+b.f[0].g+'일</div></div>'}).join('')+'</div>';
+ [].forEach.call(document.querySelectorAll('.pk button'),function(b){b.classList.toggle('on',b.dataset.v?b.dataset.v==V:b.dataset.s==ST)})}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-v],[data-s],[data-n]');if(!t)return;var d=t.dataset;if(d.v)V=+d.v;else if(d.s)ST=+d.s;else ON[d.n]=!ON[d.n];draw()});
+var q=function(k){var m=location.search.match(RegExp('[?&]'+k+'=(\\d+)'));return m&&+m[1]};V=q('v')||1;ST=q('s')||0;ON['102동']=true;draw();
+})()</script></body></html>
