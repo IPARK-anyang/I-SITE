@@ -229,55 +229,55 @@ var GROUPS = [
   {name:'안전', desc:'귀가조치 · 장비 운전 자격 관리', ids:['returns','license']},
   {name:'건축', desc:'시공 현황 · 도면 · 양중 예약', ids:['rebar','option','hoist']},
   {name:'관리', desc:'자재 반입 관리', ids:['steel']},
-  {name:'품질', desc:'의뢰시험 성적서와 타설현황', ids:['quality','mat','pour']},
+  {name:'품질', desc:'의뢰시험 · 자재 승인 · 타설현황', ids:['quality','mat','pour']},
   {name:'협력회사', desc:'서류 제출', ids:['docs']}
 ];
 var APPS = {
   health:{embed:1,nm:'근로자 건강관리', short:'건강관리', c:'#E5484D', t:'#FDECEC', tag:'로그인',
     desc:'건강진단 판독과 취약근로자 상담 관리',
-    url:'https://script.google.com/macros/s/AKfycbxU3a_itULhcmAzoc8DQZsuRC_dHD4PibvHUhx2uTDLBs3u7KCq5o1_uj3wznfEwg5W/exec'},
+    url:'mock/all/health.html'},
   rest:{nm:'휴식시간 기록', short:'휴식시간', c:'#D97706', t:'#FEF3E2', tag:'QR',
     desc:'QR로 작업자 휴식시간 기록',
-    url:'https://ipark-anyang.github.io/break-tracker/'},
+    url:'mock/all/rest.html'},
   msds:{embed:1,nm:'MSDS', short:'MSDS', c:'#0E9384', t:'#E3F6F3', tag:'바로 사용',
     desc:'관리요령 · 경고표지 · 관리대장',
-    url:'msds/index.html'},
+    url:'mock/all/msds.html'},
   ledger:{embed:1,nm:'MSDS 관리대장', short:'관리대장', c:'#0F766E', t:'#E6F4F1', tag:'바로 사용',
     desc:'MSDS 원문을 넣으면 관리대장 자동 작성',
-    url:'msds/index.html?view=ledger'},
+    url:'mock/all/ledger.html'},
   progress:{embed:1,nm:'3D 공정 현황', short:'공정', c:'#334155', t:'#E9EDF3', tag:'바로 사용',
     desc:'동 · 층 · 세대별 공종 체크를 3D로',
     url:'progress/index.html'},
   returns:{embed:1,nm:'귀가조치', short:'귀가조치', c:'#DC2626', t:'#FDECEC', tag:'로그인',
     desc:'안전수칙 위반 귀가조치 · 3회 누적 시 출입금지',
-    url:'https://script.google.com/macros/s/AKfycbxU3a_itULhcmAzoc8DQZsuRC_dHD4PibvHUhx2uTDLBs3u7KCq5o1_uj3wznfEwg5W/exec?page=returns'},
+    url:'mock/all/returns.html'},
   license:{embed:1,nm:'고소작업대 면허증 발급', short:'면허증', c:'#2563EB', t:'#E8EFFD', tag:'로그인',
     desc:'운전 면허증 발급과 발급 기록 관리',
-    url:'https://script.google.com/macros/s/AKfycbxhH1kbCuOremPtLAnphFABLobqyKe-36t1gWt0VSgSgcUkj6nlDJFipPv2oHlTJA90/exec?page=admin'},
+    url:'mock/all/license.html'},
   rebar:{embed:1,nm:'벽체 배근도', short:'배근도', c:'#6D4AE0', t:'#EFEBFD', tag:'로그인',
     desc:'벽체별 배근 상세도 확인',
-    url:'https://script.google.com/macros/s/AKfycbzpyk9wXoqaAbvyaW7ECHoX4NkvJPS_bhjALOqNUFc0gw43B-4Y_-djVpwTFS8NXd42/exec'},
+    url:'mock/all/rebar.html'},
   steel:{embed:1,nm:'철근 계근 현황', short:'계근', c:'#475467', t:'#EEF0F3', tag:'로그인',
     desc:'철근 반입 계근 기록과 현황',
-    url:'https://script.google.com/macros/s/AKfycbz7OFSW8hxn1Dca_Ne48C-Gj9VtiJbvQahzru4vylb2aSI60qVtQitzW2UZI5JHWYik/exec'},
+    url:'mock/all/steel.html'},
   quality:{embed:1,nm:'공인기관 의뢰시험 대장', short:'품질', c:'#15803D', t:'#E8F5EC', tag:'로그인',
     desc:'의뢰시험 목록과 성적서 확인',
-    url:'https://script.google.com/macros/s/AKfycbybcRRh6rYvfG8HttoDmf08V5iI-qaWQHlQC9BpguiYyn9_3Loqp4sJV3s_Av_iVyEY/exec'},
-  mat:{embed:1,nm:'자재 공급원 승인 현황', short:'자재', c:'#15803D', t:'#E8F5EC', tag:'로그인',
-    desc:'승인 목록과 승인서류 확인',
-    url:'mock/look1.html'},
+    url:'mock/all/quality.html'},
+  mat:{embed:1,nm:'자재 공급원 승인 현황', short:'자재', c:'#57534E', t:'#F0EEEC', tag:'로그인',
+    desc:'자재별 승인 목록과 승인서류 확인',
+    url:'mock/all/mat.html'},
   pour:{embed:1,nm:'콘크리트 타설현황', short:'타설', c:'#57534E', t:'#F0EEEC', tag:'로그인',
     desc:'타설량 집계와 동별 골구도',
-    url:'mock/pour1.html'},
+    url:'mock/all/pour.html'},
   hoist:{embed:1,nm:'호이스트 양중예약', short:'호이스트', c:'#B45309', t:'#FDF1E4', tag:'로그인',
     desc:'호이스트를 시간대별로 예약하고 겹침 막기',
-    url:'hoist/index.html'},
+    url:'mock/all/hoist.html'},
   option:{embed:1,nm:'세대별 옵션 현황', short:'옵션', c:'#8B5E3C', t:'#F5EDE6', tag:'바로 사용',
     desc:'세대별 유상옵션 · 평면도에서 옵션 위치 보기',
-    url:'option/index.html'},
+    url:'mock/all/option.html'},
   docs:{embed:1,nm:'서류 제출함', short:'서류', c:'#0284C7', t:'#E6F4FB', tag:'로그인',
     desc:'건강검진 결과서 · MSDS 올리기',
-    url:'https://script.google.com/macros/s/AKfycbxU3a_itULhcmAzoc8DQZsuRC_dHD4PibvHUhx2uTDLBs3u7KCq5o1_uj3wznfEwg5W/exec?page=docs'}
+    url:'mock/all/docs.html'}
 };
 function src(a){return a.embed?a.url+(a.url.indexOf('?')<0?'?':'&')+'embed=1':a.url;}
 function svg(k){return '<svg viewBox="0 0 24 24">'+ICON[k]+'</svg>';}
@@ -312,7 +312,6 @@ document.getElementById('tbMore').onclick=function(e){e.preventDefault();documen
 document.getElementById('tbSheet').onclick=function(){this.classList.remove('on');};
 
 /* 화면 바꾸기 (한 번 연 프로그램은 다시 불러오지 않고 그대로 유지) */
-if(!location.hash)history.replaceState(null,'',location.pathname+location.search+'#mat');
 var frames={}, box=document.getElementById('frames'), loading=document.getElementById('loading');
 function show(){
   var id=(location.hash||'#home').slice(1),lg=id==='ledger'; if(lg) id='msds'; if(!APPS[id]) id='home';
@@ -987,18 +986,95 @@ html.ui1 #m2c .g button{width:48px;height:48px;padding:0;gap:0;line-height:16px;
 @media (max-width:380px){#vP{width:160px;font-size:13px;gap:6px}.hm-d{font-size:14px}}
 </style>
 <script src="home_vul.js?v=2" defer></script>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1){e.preventDefault();location.hash=a.getAttribute('href')}})</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;700;800&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap"><style>
-html.vv .nav a{border-radius:0}html.vv .side{border-right-color:#CBD5E1}html.vv .nav a.on{background:#F1F5F9;box-shadow:inset 4px 0 0 #1E3A5F}html.vv .nav a.on::before{display:none}
-html.v1 body,html.v1 button{font-family:"IBM Plex Sans KR","Malgun Gothic",sans-serif}html.v2 body,html.v2 button{font-family:"Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.02em}html.v3 body,html.v3 button{font-family:"Gothic A1","Malgun Gothic",sans-serif}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;700;800&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap"><style>html.v1 body,html.v1 button{font-family:"IBM Plex Sans KR","Malgun Gothic",sans-serif}
+html.v2 body,html.v2 button{font-family:"Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.02em}
+html.v3 body,html.v3 button{font-family:"Gothic A1","Malgun Gothic",sans-serif}
+/* 왼쪽 메뉴 */
+.vv .nav a,.vv .nav .sub button{border-radius:0}
+.vv .side{box-shadow:1px 0 0 #CBD5E1}
+.vv .nav a.on{background:#F1F5F9}
+.v1 .nav .grp{color:#475569;border-bottom:1px solid #CBD5E1;padding:16px 8px 6px;margin-bottom:4px}
+.v2 .nav a{height:44px}
+.v3 .side{box-shadow:2px 0 0 #0F172A}.v3 .side-head{box-shadow:0 2px 0 #0F172A}.v3 .side-foot{box-shadow:0 -2px 0 #0F172A}
+.v3 .nav{padding:0}.v3 .nav a{padding:0 16px;box-shadow:0 1px 0 #E2E8F0}.v3 .nav .grp,.v3 .nav .grp:first-child{background:#F1F5F9;color:#334155;padding:8px 16px;box-shadow:0 1px 0 #CBD5E1}
+.v3 .nav a.on::before{left:0;top:0;bottom:0;width:4px;border-radius:0}.v3 .nav .sub{margin-left:32px}
+.v3 .app-bar{border-bottom:2px solid #0F172A}
+/* 홈 공통 */
+.vv .hm-c,.vv .hm-tr .adm{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0!important;box-shadow:none;border:1px solid #CBD5E1}
+.vv .hm-stage{background:#EEF1F4}
+.vv .hm-tg .p,html.vv.tg3 .hm-tg .p{border-radius:0;box-shadow:inset 4px 0 0 #1E3A5F,0 0 0 1px #94A3B8}
+html.vv.tg3 .hm-tg .p:not(:has(.hm-p2)){box-shadow:inset 4px 0 0 #CBD5E1,0 0 0 1px #94A3B8}
+.vv .hm-pp,.vv .hm-p2,html.vv.tg3 .hm-p2{border-radius:0!important;background:none!important;padding:0!important}
+.vv .hm-side .hm-r .ic{display:none}
+.vv .hm-ntc{border-radius:0;background:none}
+.vv .hm-set{border-radius:3px;border-color:#CBD5E1}
+.vv .hm-dot{box-shadow:none!important}
+.vv .hm-lg i,.vv .hm-lg .ramp{border-radius:0}
+.vv .hm-note{border-radius:0}.vv .hm-note .hm-btn{border-radius:3px}
+.vv #m2c,.vv #m2c .g button,.vv .m2menu,.vv .m2menu button,.vv #m2c .fab{border-radius:0!important;box-shadow:none!important}
+.vv #m2c{border:1px solid #CBD5E1!important;background:#fff!important}.vv .m2menu{border:1px solid #CBD5E1}
+.vv #vH button span{border-radius:2px;box-shadow:none}
+.vv .hm-modal .in,.vv .hm-modal input,.vv .hm-modal textarea,.vv .hm-modal .ft button,.vv .v-x,.vv .v-go{border-radius:0;box-shadow:none}
+.vv .tbsheet,.vv .tbsheet a{border-radius:0;box-shadow:none}.vv .tbsheet{border-top:2px solid #0F172A}
+@media (min-width:821px){
+/* 1 장부형: 위아래 한 줄 띠 */
+.v1 .hm-top{left:0;right:0;top:0;height:56px;padding:0 0 0 24px;background:#fff;border-bottom:3px solid #0F172A;pointer-events:auto}
+.v1 .hm-d{font-size:18px;color:#0F172A}
+.v1 .hm-tr{gap:0;height:100%}.v1 .hm-tr>*{height:100%!important;min-height:0!important;border:0!important;border-left:1px solid #CBD5E1!important}
+.v1 .hm-lg{left:24px;top:72px;border:0;background:none;padding:0}
+.v1 .hm-side{left:0!important;right:0!important;bottom:0;transform:none;width:auto;max-width:none;height:64px;border:0;border-top:3px solid #0F172A;padding:0 16px 0 8px}
+.v1 .hm-side .hm-r{justify-content:flex-start;padding:0 24px;gap:14px;flex:0 0 auto}.v1 .hm-side .hm-r b{font-size:22px;font-weight:600;line-height:28px}
+.v1 .hm-side .hm-ntc{justify-content:flex-start;padding:0 16px}
+html.v1.ui1 #m2c{right:0;border-right:0!important}
+/* 2 목록 먼저형: 오늘 현황을 오른쪽 목록으로 */
+.v2 .hm-tr{gap:8px}
+}
+@media (min-width:1281px){
+.v2 .hm-side{left:auto!important;right:16px!important;top:80px;bottom:auto;transform:none;width:256px;height:auto;flex-direction:column;align-items:stretch;padding:0}
+.v2 .hm-side .hm-r{flex:none;height:48px;justify-content:space-between;padding:0 16px;box-shadow:inset 0 -1px 0 #E2E8F0}
+.v2 .hm-side .hm-r span{flex:1}.v2 .hm-side .hm-r b{font-size:16px}
+.v2 .hm-side .hm-ntc{flex:none;margin:0;height:auto;min-height:56px;padding:12px 16px;display:block}.v2 .hm-side .hm-ntc .t{white-space:normal;margin-top:8px}
+.v2 .hm-side .hm-sh{margin:0;height:auto;padding:0 16px 12px}.v2 .hm-side .hm-set{width:100%;height:44px}
+html.v2.ui1 #m2c{right:16px;top:auto!important;bottom:16px;width:256px;height:auto;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+html.v2.ui1 #m2c .g{display:contents}
+html.v2.ui1 #m2c .g button{width:100%;height:52px;padding:0}
+html.v2.ui1 #m2c .m2menu{right:0;bottom:60px;top:auto}
+}
+@media (min-width:821px){
+/* 3 도면형: 도면 테두리 + 오른쪽 아래 표제란 */
+.v3 .hm-stage::after{content:"";position:absolute;inset:12px;border:2px solid #0F172A;pointer-events:none;z-index:1}
+.v3 .hm-top{left:12px;right:12px;top:12px;height:52px;padding:0 0 0 20px;border:2px solid #0F172A;background:#fff;pointer-events:auto}
+.v3 .hm-d{font-size:17px;color:#0F172A;font-weight:800}
+.v3 .hm-tr{gap:0;height:100%}.v3 .hm-tr>*{height:100%!important;min-height:0!important;border:0!important;border-left:1px solid #94A3B8!important}
+.v3 .hm-lg{left:28px;top:80px;border-color:#94A3B8}
+html.v3.ui1 #m2c{right:12px;top:80px;border:1px solid #94A3B8!important;border-right:0!important}
+}
+@media (min-width:1101px){
+.v3 .hm-side{left:auto!important;right:12px!important;bottom:12px;transform:none;width:560px;height:auto;padding:0;border:2px solid #0F172A;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.v3 .hm-side .hm-r{display:grid;grid-template-columns:104px 1fr;gap:0;height:44px;min-height:0;padding:0;box-shadow:inset 0 -1px 0 #94A3B8}
+.v3 .hm-side .hm-r:nth-of-type(even){border-left:1px solid #94A3B8}
+.v3 .hm-side .hm-r span{height:43px;display:grid;place-items:center;background:#F1F5F9;border-right:1px solid #CBD5E1;font-size:13px;color:#334155}
+.v3 .hm-side .hm-r b{text-align:left;padding-left:14px;font-size:16px}
+.v3 .hm-side .hm-ntc{grid-column:1/-1;margin:0;height:48px;padding:0 120px 0 0;justify-content:flex-start;gap:14px}.v3 .hm-side .hm-ntc .a{width:104px;height:48px;display:grid;place-items:center;background:#F1F5F9;border-right:1px solid #CBD5E1;color:#334155}
+.v3 .hm-side .hm-sh{position:absolute;right:0;bottom:0;margin:0}.v3 .hm-side .hm-set{height:48px;border:0;border-left:1px solid #94A3B8;border-radius:0}
+}
+@media (max-width:820px){
+.v1 .hm-side{border-width:3px 0 0;border-color:#0F172A;margin:16px}
+.v3 .hm-side{border:2px solid #0F172A}
+.vv .tabbar{border-top-color:#CBD5E1}
+}
+/* 시안 고르기 */
 #lk{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:9999;display:flex;background:#0F172A;padding:4px;gap:2px;max-width:calc(100vw - 16px)}
 #lk button{min-height:44px;padding:0 16px;color:#CBD5E1;font-size:14px;font-weight:600;white-space:nowrap}#lk button.on{background:#fff;color:#0F172A}
-@media (max-width:820px){#lk{top:auto;bottom:76px}#lk button{padding:0 10px;font-size:13px}}
-</style>
-<div id="lk"><button data-v="0">지금</button><button data-v="1">1 장부형</button><button data-v="2">2 목록 먼저형</button><button data-v="3">3 도면형</button></div>
-<script>(function(){var V=+((/[?&]v=(\d)/.exec(location.search)||[])[1]||1);
-function go(n){V=n;var h=document.documentElement;h.classList.remove('v1','v2','v3','vv');if(n)h.classList.add('v'+n,'vv');[].forEach.call(document.querySelectorAll('#lk button'),function(b){b.className=+b.dataset.v===n?'on':''});push()}
-function push(){[].forEach.call(document.querySelectorAll('iframe'),function(f){try{if(f.contentWindow.setLook)f.contentWindow.setLook(V)}catch(e){}})}
-document.getElementById('lk').onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.v)};document.addEventListener('load',push,true);setInterval(push,700);go(V)})()</script>
+@media (min-width:821px){#lk{left:calc(50% + 120px)}}
+@media (max-width:820px){#lk{top:auto;bottom:72px}#lk button{padding:0 10px;font-size:13px}}
+
+@media (min-width:821px){.v1 .hm-side{width:auto!important;max-width:none!important;margin:0!important}
+.ishome #lk{top:auto;bottom:88px}}
+@media (min-width:1101px){.v3.ishome #lk{left:276px;transform:none;bottom:28px}.v3 .hm-side{width:520px!important;max-width:none!important}}
+@media (min-width:1101px) and (max-width:1340px){.v3 .hm-side{width:480px!important}.v3.ishome #lk button{padding:0 12px}}</style><div id="lk"><button data-v="0">지금</button><button data-v="1">1 장부형</button><button data-v="2">2 목록 먼저형</button><button data-v="3">3 도면형</button></div><script>(function(){var V=+((/[?&]v=(\d)/.exec(location.search)||[])[1]||1);
+function push(){document.documentElement.classList.toggle('ishome',!location.hash||location.hash==='#home');[].forEach.call(document.querySelectorAll('iframe'),function(f){try{if(f.contentWindow.setLook)f.contentWindow.setLook(V)}catch(e){}})}
+function go(n){V=n;var h=document.documentElement;h.classList.remove('v1','v2','v3','vv');if(n)h.classList.add('v'+n,'vv');[].forEach.call(document.querySelectorAll('#lk button'),function(b){b.className=+b.dataset.v===n?'on':''});push();dispatchEvent(new Event('resize'))}
+document.getElementById('lk').onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.v)};document.addEventListener('load',push,true);setInterval(push,300);go(V)})()</script>
 </body>
 </html>
