@@ -529,6 +529,10 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
 }
 .tlist li[data-id]{grid-template-columns:84px minmax(0,1fr) auto!important}
 .tlist li .no{white-space:nowrap}
+.kd{display:flex;gap:8px;margin:0 0 16px}
+.kd button{min-height:44px;min-width:112px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--sub);font-weight:600;font-size:14.5px;white-space:nowrap}
+.kd button b{margin-left:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.kd button.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
 @media screen and (max-width:640px){ #p-list .srch,#p-list .chip,#p-list .sel,#p-list .btn,.drawer .btn,.drawer .x,.drawer input,.drawer select{min-height:44px} #p-list .srch{width:100%} }
 </style>
 
@@ -555,6 +559,7 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
           <button class="btn primary" id="add">새 자재 추가</button>
         </div>
       </div>
+      <div class="kd" id="kd"><button class="on" data-k="건축">건축<b></b></button><button data-k="토목">토목<b></b></button></div>
       <div class="cards q4 q3">
         <button class="card" data-f="all"><div class="lab"><span class="dot n"></span>전체</div><div class="num" id="kAll">0<small>건</small></div><div class="hint" id="hAll"></div></button>
         <button class="card" data-f="wait"><div class="lab"><span class="dot y"></span>검토 중</div><div class="num" id="kWait">0<small>건</small></div><div class="hint" id="hWait"></div></button>
@@ -580,7 +585,7 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
               <button class="chip" data-f="wait">검토 중</button>
               <button class="chip" data-f="noscan">승인서류 없음</button>
             </div>
-            <select id="kd" class="sel"><option value="">건축 · 토목</option><option>건축</option><option>토목</option></select><select id="yr" class="sel"></select>
+            <select id="yr" class="sel"></select>
           </div>
         </div>
         <div class="tbl tall"><table class="m-cards">
@@ -733,8 +738,8 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
   /* ── 연습용 화면 (구글 밖에서 열면) : 이 컴퓨터 메모리에만 ── */
   var DEMO = (function () {
     var files = {}, n = 0;
-    var rows = [{"ID": "d1", "번호": "건축-036호", "품명": "철근 콘크리트용 봉강", "시험방법": "", "시험항목": "SD400 D10, D13\nSD500 D13, D16\nSD600 D19, D22, D25", "의뢰기관": "라마철강㈜", "접수일": "2026-12-21", "발행일": "", "성과": "", "비고": "", "성적서": "", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d2", "번호": "건축-035호", "품명": "레디믹스트 콘크리트", "시험방법": "", "시험항목": "25-24-150, 25-24-180\n25-27-180, 25-30-210", "의뢰기관": "㈜가나레미콘 안양공장", "접수일": "2026-12-14", "발행일": "", "성과": "", "비고": "", "성적서": "", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d3", "번호": "건축-034호", "품명": "나사식 커플러", "시험방법": "", "시험항목": "SD500 D13\nSD600 D16, D19, D22", "의뢰기관": "바사정밀주식회사", "접수일": "2026-11-26", "발행일": "2026-11-27", "성과": "", "비고": "", "성적서": "s3", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d4", "번호": "건축-033호", "품명": "수경성 시멘트 무수축 그라우트", "시험방법": "", "시험항목": "GP400", "의뢰기관": "가나시멘트㈜", "접수일": "2026-10-15", "발행일": "2026-10-15", "성과": "", "비고": "", "성적서": "s4", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d5", "번호": "건축-032호", "품명": "파이프 서포트\n단관비계용 강관", "시험방법": "", "시험항목": "V4, V2\nφ48.6*2.2T*6~1M", "의뢰기관": "㈜다라스틸\n아자기업㈜", "접수일": "2026-09-30", "발행일": "2026-10-01", "성과": "", "비고": "", "성적서": "", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d6", "번호": "건축-031호", "품명": "콘크리트 거푸집용 합판", "시험방법": "", "시험항목": "일반합판 12T\n코팅합판 12T", "의뢰기관": "㈜마바우드", "접수일": "2026-09-23", "발행일": "2026-09-24", "성과": "", "비고": "", "성적서": "s6", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d7", "번호": "건축-030호", "품명": "강재 집수정\n강재 엘리베이터 PIT\n일반 구조용 압연 강재", "시험방법": "", "시험항목": "1430*1219, 1760*1524\n4900*3010, 2500*3000\nSS275 2.6㎜", "의뢰기관": "㈜사아이엔지", "접수일": "2026-08-23", "발행일": "2026-08-24", "성과": "", "비고": "", "성적서": "s7", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d8", "번호": "건축-029호", "품명": "PVC지수판\n복합지수판\n수팽창 고무 지수재", "시험방법": "", "시험항목": "중앙벌브형\nDX-230, DX-150\nDP-2010", "의뢰기관": "차카공업㈜", "접수일": "2026-07-23", "발행일": "2026-07-24", "성과": "", "비고": "", "성적서": "s8", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d9", "번호": "건축-028호", "품명": "PHC PILE 보강철근캡", "시험방법": "", "시험항목": "D500", "의뢰기관": "타파이엔티㈜", "접수일": "2026-05-20", "발행일": "2026-05-26", "성과": "", "비고": "", "성적서": "s9", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d10", "번호": "토목-009호", "품명": "합성실리카\n토양경화제", "시험방법": "", "시험항목": "CG-1\nJS 7호, JS 8호", "의뢰기관": "㈜하가화성", "접수일": "2026-04-11", "발행일": "2026-04-14", "성과": "", "비고": "", "성적서": "s10", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d11", "번호": "토목-008호", "품명": "열간압연 강 널말뚝", "시험방법": "", "시험항목": "SY300", "의뢰기관": "㈜나다스틸", "접수일": "2026-03-19", "발행일": "", "성과": "반려", "비고": "", "성적서": "s11", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d12", "번호": "토목-007호", "품명": "H형강 말뚝", "시험방법": "", "시험항목": "SHP275", "의뢰기관": "라마제철㈜\n바사제강㈜", "접수일": "2026-02-19", "발행일": "2026-02-20", "성과": "", "비고": "", "성적서": "s12", "파일이름": "", "수정일": "", "수정자": ""}, {"ID": "d13", "번호": "토목-006호", "품명": "PHC PILE", "시험방법": "", "시험항목": "B종 D500", "의뢰기관": "아자파일㈜", "접수일": "2026-01-19", "발행일": "2026-01-20", "성과": "", "비고": "", "성적서": "s13", "파일이름": "", "수정일": "", "수정자": ""}];
-    var nextNo = function () { var m = 0; rows.forEach(function (r) { var x = String(r['번호']).match(/^건축-(\d+)/); if (x) m = Math.max(m, +x[1]); }); return '건축-' + ('00' + (m + 1)).slice(-3) + '호'; };
+    var rows = [{"ID": "d1", "번호": "건축-036호", "품명": "철근 콘크리트용 봉강", "시험방법": "", "시험항목": "SD400 D10, D13\nSD500 D13, D16\nSD600 D19, D22, D25", "의뢰기관": "라마철강㈜", "접수일": "2026-12-21", "발행일": "", "성과": "", "비고": "", "성적서": "", "파일이름": "", "수정일": "", "수정자": "", "구분": "건축"}, {"ID": "d2", "번호": "건축-035호", "품명": "레디믹스트 콘크리트", "시험방법": "", "시험항목": "25-24-150, 25-24-180\n25-27-180, 25-30-210", "의뢰기관": "㈜가나레미콘 안양공장", "접수일": "2026-12-14", "발행일": "", "성과": "", "비고": "", "성적서": "", "파일이름": "", "수정일": "", "수정자": "", "구분": "건축"}, {"ID": "d3", "번호": "건축-034호", "품명": "나사식 커플러", "시험방법": "", "시험항목": "SD500 D13\nSD600 D16, D19, D22", "의뢰기관": "바사정밀주식회사", "접수일": "2026-11-26", "발행일": "2026-11-27", "성과": "", "비고": "", "성적서": "s3", "파일이름": "", "수정일": "", "수정자": "", "구분": "건축"}, {"ID": "d4", "번호": "건축-033호", "품명": "수경성 시멘트 무수축 그라우트", "시험방법": "", "시험항목": "GP400", "의뢰기관": "가나시멘트㈜", "접수일": "2026-10-15", "발행일": "2026-10-15", "성과": "", "비고": "", "성적서": "s4", "파일이름": "", "수정일": "", "수정자": "", "구분": "건축"}, {"ID": "d5", "번호": "건축-032호", "품명": "파이프 서포트\n단관비계용 강관", "시험방법": "", "시험항목": "V4, V2\nφ48.6*2.2T*6~1M", "의뢰기관": "㈜다라스틸\n아자기업㈜", "접수일": "2026-09-30", "발행일": "2026-10-01", "성과": "", "비고": "", "성적서": "", "파일이름": "", "수정일": "", "수정자": "", "구분": "건축"}, {"ID": "d6", "번호": "건축-031호", "품명": "콘크리트 거푸집용 합판", "시험방법": "", "시험항목": "일반합판 12T\n코팅합판 12T", "의뢰기관": "㈜마바우드", "접수일": "2026-09-23", "발행일": "2026-09-24", "성과": "", "비고": "", "성적서": "s6", "파일이름": "", "수정일": "", "수정자": "", "구분": "건축"}, {"ID": "d7", "번호": "건축-030호", "품명": "강재 집수정\n강재 엘리베이터 PIT\n일반 구조용 압연 강재", "시험방법": "", "시험항목": "1430*1219, 1760*1524\n4900*3010, 2500*3000\nSS275 2.6㎜", "의뢰기관": "㈜사아이엔지", "접수일": "2026-08-23", "발행일": "2026-08-24", "성과": "", "비고": "", "성적서": "s7", "파일이름": "", "수정일": "", "수정자": "", "구분": "건축"}, {"ID": "d8", "번호": "건축-029호", "품명": "PVC지수판\n복합지수판\n수팽창 고무 지수재", "시험방법": "", "시험항목": "중앙벌브형\nDX-230, DX-150\nDP-2010", "의뢰기관": "차카공업㈜", "접수일": "2026-07-23", "발행일": "2026-07-24", "성과": "", "비고": "", "성적서": "s8", "파일이름": "", "수정일": "", "수정자": "", "구분": "건축"}, {"ID": "d9", "번호": "건축-028호", "품명": "PHC PILE 보강철근캡", "시험방법": "", "시험항목": "D500", "의뢰기관": "타파이엔티㈜", "접수일": "2026-05-20", "발행일": "2026-05-26", "성과": "", "비고": "", "성적서": "s9", "파일이름": "", "수정일": "", "수정자": "", "구분": "건축"}, {"ID": "d10", "번호": "토목-009호", "품명": "합성실리카\n토양경화제", "시험방법": "", "시험항목": "CG-1\nJS 7호, JS 8호", "의뢰기관": "㈜하가화성", "접수일": "2026-04-11", "발행일": "2026-04-14", "성과": "", "비고": "", "성적서": "s10", "파일이름": "", "수정일": "", "수정자": "", "구분": "토목", "KS": "KS D 3503", "대표자": "홍길동", "주소": "경기도 안양시 가나구 다라로 1"}, {"ID": "d11", "번호": "토목-008호", "품명": "열간압연 강 널말뚝", "시험방법": "", "시험항목": "SY300", "의뢰기관": "㈜나다스틸", "접수일": "2026-03-19", "발행일": "", "성과": "반려", "비고": "", "성적서": "s11", "파일이름": "", "수정일": "", "수정자": "", "구분": "토목", "KS": "KS D 3503", "대표자": "홍길동", "주소": "경기도 안양시 가나구 다라로 1"}, {"ID": "d12", "번호": "토목-007호", "품명": "H형강 말뚝", "시험방법": "", "시험항목": "SHP275", "의뢰기관": "라마제철㈜\n바사제강㈜", "접수일": "2026-02-19", "발행일": "2026-02-20", "성과": "", "비고": "", "성적서": "s12", "파일이름": "", "수정일": "", "수정자": "", "구분": "토목", "KS": "KS D 3503", "대표자": "홍길동", "주소": "경기도 안양시 가나구 다라로 1"}, {"ID": "d13", "번호": "토목-006호", "품명": "PHC PILE", "시험방법": "", "시험항목": "B종 D500", "의뢰기관": "아자파일㈜", "접수일": "2026-01-19", "발행일": "2026-01-20", "성과": "", "비고": "", "성적서": "s13", "파일이름": "", "수정일": "", "수정자": "", "구분": "토목", "KS": "KS D 3503", "대표자": "홍길동", "주소": "경기도 안양시 가나구 다라로 1"}, {"ID": "d99", "번호": "토목-010호", "품명": "토류판", "시험방법": "", "시험항목": "육송 T80", "의뢰기관": "가나목재㈜", "접수일": "2026-12-10", "발행일": "", "성과": "", "비고": "", "성적서": "", "파일이름": "", "수정일": "", "수정자": "", "구분": "토목", "KS": "KS D 3503", "대표자": "홍길동", "주소": "경기도 안양시 가나구 다라로 1"}];
+    var nextNo = function (k) { k = k || '건축'; var m = 0; rows.forEach(function (r) { var x = String(r['번호']).split('-'); if (x[0] === k) m = Math.max(m, parseInt(x[1], 10) || 0); }); return k + '-' + ('00' + (m + 1)).slice(-3) + '호'; };
     var paper = function (o) {
       var L = [['문서번호', o['번호']], ['품      명', o['품명']], ['사양/규격', o['시험항목']], ['제조회사', o['의뢰기관']], ['승인요청일', o['접수일']], ['승  인  일', o['발행일'] || (o['성과'] || '-')]], y = 330, s = '';
       L.forEach(function (p) { var v = String(p[1]).split('\n'), h = 40 + v.length * 34; s += '<rect x="80" y="' + y + '" width="200" height="' + h + '" fill="#f3f4f6" stroke="#333"/><rect x="280" y="' + y + '" width="640" height="' + h + '" fill="#fff" stroke="#333"/><text x="180" y="' + (y + h / 2 + 8) + '" font-size="24" text-anchor="middle">' + p[0] + '</text>' + v.map(function (x, i) { return '<text x="310" y="' + (y + 46 + i * 34) + '" font-size="24">' + esc(x) + '</text>'; }).join(''); y += h; });
@@ -743,7 +748,7 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
     };
     var put = function (o, f) { if (f && f.data) { var id = 'f' + (++n); files[id] = f; o['성적서'] = id; o['파일이름'] = f.name; } };
     var copy = function (o) { return JSON.parse(JSON.stringify(o)); };
-    var KEYS = ['번호', '품명', '시험방법', '시험항목', '의뢰기관', '접수일', '발행일', '성과', '비고'];
+    var KEYS = ['구분', 'KS', '대표자', '주소', '번호', '품명', '시험방법', '시험항목', '의뢰기관', '접수일', '발행일', '성과', '비고'];
     var P = [], FR = [], PK = ['번호', '타설일', '타설구역', '타설량', '규격', '공급업체', '온도보정', '비고', '동', '층'];
     return {
       getAll: function () { return { me: { name: '연습용', role: '' }, rows: copy(rows), pours: copy(P), frame: copy(FR), siteName: '안양역 센트럴 아이파크 수자인' }; },
@@ -784,7 +789,7 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
         if (!o) { o = { ID: 'd' + Date.now() }; rows.push(o); }
         KEYS.forEach(function (k) { if (k in x) o[k] = String(x[k] || '').trim(); });
         if (!o['품명']) { rows = rows.filter(function (r) { return r !== o; }); throw new Error('품명 입력'); }
-        if (!o['번호']) o['번호'] = nextNo();
+        if (!o['번호']) o['번호'] = nextNo(o['구분']);
         if (rows.some(function (r) { return r !== o && r['번호'] === o['번호']; })) throw new Error(o['번호'] + '는 이미 등록된 번호예요. 다른 번호를 입력해 주세요');
         put(o, f); o['수정일'] = '방금'; o['수정자'] = '연습용'; return copy(o);
       },
@@ -831,15 +836,24 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
       $('#yr').innerHTML = '<option value="">전체 연도</option>' + Object.keys(ys).sort().reverse().map(function (y) { return '<option' + (y === F.yr ? ' selected' : '') + ' value="' + y + '">' + y + '년 요청</option>'; }).join('');
       var orgs = {}; D.rows.forEach(function (r) { if (r['의뢰기관']) orgs[r['의뢰기관']] = 1; });
       $('#orgList').innerHTML = Object.keys(orgs).sort().map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('');
-      drawList(); drawPour(); drawFrame();
+      setYears(); drawList(); drawPour(); drawFrame();
       $('#loading').style.display = 'none';
     }).catch(function (e) { $('#loading').textContent = '불러오기 실패: ' + e; });
   }
 
   /* ── ① 대장 ── */
+  var KD = '건축';
+  var kdOf = function (r) { return r['구분'] || '건축'; };
+  var mine = function () { return D.rows.filter(function (r) { return kdOf(r) === KD; }); };
+  $$('#kd button').forEach(function (b) { b.onclick = function () { KD = b.dataset.k; F.yr = ''; F.f = 'all'; F.q = ''; $('#q').value = ''; more = false; setYears(); drawList(); }; });
+  function setYears() {
+    var ys = {}; mine().forEach(function (r) { var y = String(r['접수일'] || '').slice(0, 4); if (/^\d{4}$/.test(y)) ys[y] = 1; });
+    $('#yr').innerHTML = '<option value="">전체 연도</option>' + Object.keys(ys).sort().reverse().map(function (y) { return '<option value="' + y + '"' + (y === F.yr ? ' selected' : '') + '>' + y + '년 요청</option>'; }).join('');
+  }
   function drawList() {
-    var n = { all: D.rows.length, wait: 0, fail: 0, noscan: 0 };
-    D.rows.forEach(function (r) { if (grp(r, 'wait')) n.wait++; if (grp(r, 'fail')) n.fail++; if (grp(r, 'noscan')) n.noscan++; });
+    $$('#kd button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === KD); b.querySelector('b').textContent = D.rows.filter(function (r) { return kdOf(r) === b.dataset.k; }).length; });
+    var M = mine(), n = { all: M.length, wait: 0, fail: 0, noscan: 0 };
+    M.forEach(function (r) { if (grp(r, 'wait')) n.wait++; if (grp(r, 'fail')) n.fail++; if (grp(r, 'noscan')) n.noscan++; });
     $('#kAll').innerHTML = n.all + '<small>건</small>'; $('#kWait').innerHTML = n.wait + '<small>건</small>';
     $('#kNo').innerHTML = n.noscan + '<small>건</small>';
     $('#cList').textContent = n.all || '';
@@ -847,14 +861,13 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
     $$('.cards.q4 .card').forEach(function (c) { c.classList.toggle('on', c.dataset.f === F.f && F.f !== 'all'); });
     $$('#chips .chip').forEach(function (c) { c.classList.toggle('on', c.dataset.f === F.f); });
     var q = key(F.q);
-    var list = D.rows.filter(function (r) {
+    var list = M.filter(function (r) {
       if (!grp(r, F.f)) return false;
-      if (F.kd && String(r['번호']).indexOf(F.kd) !== 0) return false;
       if (F.yr && String(r['접수일'] || '').slice(0, 4) !== F.yr) return false;
       if (q && key([r['번호'], r['품명'], r['시험방법'], r['시험항목'], r['의뢰기관'], r['성과'], r['비고']].join(' ')).indexOf(q) < 0) return false;
       return true;
     }).sort(function (a, b) { return String(b['접수일']).localeCompare(String(a['접수일'])) || String(b['번호']).localeCompare(String(a['번호'])); });
-    $('#listTitle').textContent = '자재 목록 ' + list.length + '건';
+    $('#listTitle').textContent = KD + ' 자재 목록 ' + list.length + '건';
     $('#listBody').innerHTML = list.length ? list.map(function (r) {
       return '<tr class="click" data-id="' + esc(r.ID) + '">' +
         '<td class="num-c" data-l="문서번호">' + esc(r['번호']) + '</td>' +
@@ -872,7 +885,7 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
   var dayOf = function (s) { var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
   var ago = function (s) { var d = dayOf(s); if (!d) return -1; var t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((t - d) / 864e5); };
   function drawDash() {
-    var R = D.rows, now = new Date(), ym = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
+    var R = mine(), now = new Date(), ym = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
     var thisM = R.filter(function (r) { return String(r['접수일'] || '').slice(0, 7) === ym; }).length;
     var waits = R.filter(function (r) { return !done(r); });
     var oldest = waits.reduce(function (m, r) { return Math.max(m, ago(r['접수일'])); }, -1);
@@ -924,7 +937,6 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
   $('#listBody').addEventListener('click', function (e) { var tr = e.target.closest('tr[data-id]'); if (tr) openRow(tr.dataset.id); });
   $$('.cards.q4 .card,#chips .chip').forEach(function (b) { b.onclick = function () { F.f = b.dataset.f; drawList(); }; });
   $('#q').oninput = function () { F.q = this.value; drawList(); };
-  $('#kd').onchange = function () { F.kd = this.value; drawList(); };
   $('#yr').onchange = function () { F.yr = this.value; drawList(); };
   $('#reload').onclick = function () { load().then(function () { toast('새로고침됨'); }); };
   $('#add').onclick = function () { openRow(null); };
@@ -1014,16 +1026,18 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
     if (type === 'area') return '<div class="field"><label>' + lab + '</label><textarea id="f_' + k + '" class="tall">' + esc(v) + '</textarea></div>';
     return '<div class="field"><label>' + lab + '</label><input id="f_' + k + '" type="' + (type || 'text') + '" value="' + esc(v) + '"' + (extra || '') + '></div>';
   }
+  function kdNow() { return cur ? kdOf(cur) : KD; }
   function drawForm() {
     var o = cur || {};
     var scan = pend ? '<div class="pend">선택한 파일: <b>' + esc(pend.name) + '</b><br><b>저장</b>을 눌러야 반영돼요</div>' : '';
     $('#fm').innerHTML = scan +
       '<div class="sec">자재 정보</div>' +
-      '<div class="row2">' + field('번호', '문서번호', o['번호'] || '', 'text', ' placeholder="예: 건축-036호"') + '<div class="field"><label>반려 여부</label><select id="f_성과" class="sel" style="width:100%;min-height:44px"><option value="">해당 없음</option><option' + (isFail(o) ? ' selected' : '') + '>반려</option></select></div></div>' +
+      '<div class="row2">' + field('번호', '문서번호', o['번호'] || '', 'text', ' placeholder="비우면 자동 번호"') + '<div class="field"><label>반려 여부</label><select id="f_성과" class="sel" style="width:100%;min-height:44px"><option value="">해당 없음</option><option' + (isFail(o) ? ' selected' : '') + '>반려</option></select></div></div>' +
       field('품명', '품명', o['품명'] || '', 'area') +
       field('시험항목', '사양 · 규격', o['시험항목'] || '', 'area') +
       field('의뢰기관', '제조회사', o['의뢰기관'] || '', 'area') +
       '<div class="row2">' + field('접수일', '승인요청일', o['접수일'] || '', 'date') + field('발행일', '승인일', o['발행일'] || '', 'date') + '</div>' +
+      (kdNow() === '토목' ? '<div class="row2">' + field('KS', 'K.S 여부', o['KS'] || '') + field('대표자', '대표자', o['대표자'] || '') + '</div>' + field('주소', '주소', o['주소'] || '', 'area') : '') +
       field('비고', '비고', o['비고'] || '', 'area') +
       '<div class="sec">승인서류</div>' +
       '<div class="actions">' +
@@ -1048,7 +1062,7 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
   function openRow(id) {
     cur = id ? JSON.parse(JSON.stringify(D.rows.filter(function (r) { return r.ID === id; })[0] || null)) : null;
     pend = null; MODE = 'test'; $('#dDel').textContent = '자재 삭제';
-    $('#dTitle').textContent = cur ? (cur['번호'] ? cur['번호'] + ' · ' : '') + String(cur['품명'] || '').split('\n')[0] : '새 자재 추가';
+    $('#dTitle').textContent = cur ? (cur['번호'] ? cur['번호'] + ' · ' : '') + String(cur['품명'] || '').split('\n')[0] : KD + ' 새 자재 추가';
     $('#dMeta').textContent = cur ? [String(cur['의뢰기관'] || '').replace(/\n+/g, ' · '), resTxt(cur)].filter(Boolean).join(' · ') : '자재 정보를 입력하고 승인서류가 있으면 함께 올려요';
     $('#dDel').hidden = !cur;
     drawForm();
@@ -1065,8 +1079,8 @@ body.vfull .drawer .ph.zoom canvas,body.vfull .drawer .ph.zoom .pages img{width:
   $('#dSave').onclick = function () {
     if (MODE === 'pour') return savePourUI(this);
     if (MODE === 'frame') return saveFrameUI(this);
-    var x = { ID: cur ? cur.ID : '' };
-    ['번호', '품명', '시험방법', '시험항목', '의뢰기관', '접수일', '발행일', '성과', '비고'].forEach(function (k) { var el = $('#f_' + k); if (el) x[k] = el.value; });
+    var x = { ID: cur ? cur.ID : '', '구분': kdNow() };
+    ['KS', '대표자', '주소', '번호', '품명', '시험방법', '시험항목', '의뢰기관', '접수일', '발행일', '성과', '비고'].forEach(function (k) { var el = $('#f_' + k); if (el) x[k] = el.value; });
     if (!String(x['품명']).trim()) { toast('품명 입력'); $('#f_품명').focus(); return; }
     var b = this; b.disabled = true; b.textContent = pend ? '올리는 중…' : '저장 중…';
     run('saveRow', x, pend).then(function (o) {
