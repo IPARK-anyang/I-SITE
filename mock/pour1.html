@@ -545,6 +545,8 @@ main{padding-bottom:40px}.btn{min-height:44px}
 .fl.no{background:#fff;color:#64748B;box-shadow:inset 0 0 0 1px #E2E8F0}
 .t1 .n{font-weight:700;font-size:14px;margin-top:6px}
 .t1 .s{font-size:11.5px;color:#475569;white-space:nowrap}
+.up.dn{border:0;border-radius:5px;background:repeating-linear-gradient(to top,var(--n1) 0 6px,#fff 6px 7px)}
+.up.dn span{color:var(--navy)}.up.dn span em{background:var(--n1)}
 /* 가로 막대 */
 .rw{padding:4px 12px 14px}
 .rh,.r1{display:grid;grid-template-columns:52px minmax(0,1fr) 58px 58px 58px;gap:10px;align-items:center;width:100%;padding:0 10px;text-align:center}
@@ -592,11 +594,11 @@ main{padding-bottom:40px}.btn{min-height:44px}
 .pk{display:flex;gap:4px;padding:4px;background:#fff;border-radius:999px;box-shadow:0 4px 14px rgba(15,23,42,.08);width:max-content;margin:12px auto -16px}
 .pk button{border:0;background:none;border-radius:999px;min-height:44px;min-width:96px;padding:0 16px;font-weight:700;color:#475569;white-space:nowrap}
 .pk button.on{background:var(--navy);color:#fff}
-@media(max-width:980px){.pk{margin-bottom:8px}}@media(max-width:400px){.pk button{min-width:0;padding:0 14px}}
+@media(max-width:980px){.pk{margin-bottom:8px}}.pk button{min-width:80px}@media(max-width:400px){.pk button{min-width:0;padding:0 14px}}
 </style>
 </head>
 <body>
-<div class="pk" id="pk"><button data-v="a">A 한 화면</button><button data-v="b">B 가로 막대</button><button data-v="c">C 모든 층</button></div>
+<div class="pk" id="pk"><button data-s="0">지금</button><button data-s="10">10층</button><button data-s="20">20층</button><button data-s="99">전체 완료</button></div>
 <div class="app"><main><section class="page on" id="p-pour">
 <div class="top"><div><h1>콘크리트 타설현황</h1></div><div class="actions"><button class="btn">새로고침</button><button class="btn">엑셀 내려받기</button><button class="btn">가져오기</button><button class="btn primary">새 타설 추가</button></div></div>
 <div class="cards q4" id="cards"></div>
@@ -621,18 +623,25 @@ function day(s){return Date.UTC(2026,+s.slice(0,2)-1,+s.slice(3))}
 var B=S.map(function(s,k){var f=s[3].map(function(x,i){return{l:x[0],d:x[1],q:(x[0].indexOf('버림')==0?50:x[0].indexOf('기초')==0?900:420)+k*13+i*7,o:ORG[(k+i)%4]}});
  var u=s[2].concat(['지붕층']);for(var i=1;i<=s[1];i++)u.push(i+'F');u.push('PH1','PH2');
  return{n:s[0],f:f,u:u,now:f[f.length-1],next:u[0],gap:Math.round((TODAY-day(f[f.length-1].d))/864e5)}});
+var KEEP=6,ST=0,B0=B;
+/* 층이 더 올라갔을 때의 가짜 모습 */
+function stage(n){return B0.map(function(b,k){if(!n)return b;var f=b.f.slice(),u=b.u.slice(),d=Date.UTC(2026,11,29)+k*2*864e5,goal=n-k%3;
+ while(u.length&&(n==99||!/^\d+F$/.test(u[0])||+u[0].slice(0,-1)<=goal)){d+=8*864e5;var x=new Date(d),z=function(v){return('0'+v).slice(-2)};
+  f.push({l:u.shift(),d:z(x.getUTCMonth()+1)+'.'+z(x.getUTCDate()),y:x.getUTCFullYear()%100,q:300+k*9,o:ORG[(k+f.length)%4]})}
+ return{n:b.n,f:f,u:u,now:f[f.length-1],next:u[0]}})}
+function thin(a,c){return a.length?'<span class="up'+c+'" style="height:'+a.length*7+'px">'+a.map(function(x,j){return /^[123]0F$/.test(x)&&j>0&&j<a.length-1?'<span style="bottom:'+(j*7-4)+'px"><em>'+x+'</em></span>':''}).join('')+'</span>':''}
 var MAX=Math.max.apply(0,B.map(function(b){return b.f.length+b.u.length}));
 var $=function(s){return document.querySelector(s)};
 $('#cards').innerHTML=[['n','누계 타설량','25,840','㎥','26.06.25부터'],['g','이번 달 타설량','4,120','㎥','지난달 7,210㎥'],['n','최근 타설','12.22','','101동 B2F 바닥'],['n','타설 횟수','95','회','이번 달 19회']]
  .map(function(c){return '<div class="card"><div class="lab"><span class="dot '+c[0]+'"></span>'+c[1]+'</div><div class="num">'+c[2]+(c[3]?'<small>'+c[3]+'</small>':'')+'</div><div class="hint">'+c[4]+'</div></div>'}).join('');
 var LG='<div class="lg"><span><i></i>'+T.now+'</span><span class="d"><i></i>'+T.done+'</span><span class="n"><i></i>'+T.no+'</span></div>';
 function box(t,m,h){return '<div class="box"><div class="box-h"><h2>'+t+'</h2>'+(m.charAt(0)=='<'?m:'<span class="meta">'+m+'</span>')+'</div>'+h+'</div>'}
-function flr(b){return b.f.slice().reverse().map(function(f,i){return '<span class="fl'+(i?'':' now')+'"><b>'+f.l+'</b><span>'+f.d+'</span></span>'}).join('')}
-function foot(b){return '<span class="n">'+b.n+'</span><span class="s">다음 '+b.next+'</span>'}
+function flr(b){return b.f.slice(-KEEP).reverse().map(function(f,i){return '<span class="fl'+(i?'':' now')+'"><b>'+f.l+'</b><span>'+f.d+'</span></span>'}).join('')}
+function foot(b){return '<span class="n">'+b.n+'</span><span class="s">'+(b.next?'다음 '+b.next:'타설 완료')+'</span>'}
 function tower(all){return '<div class="tw">'+B.map(function(b,i){var up;
  if(all)up=b.u.slice().reverse().map(function(x){return '<span class="fl no"><b>'+x+'</b></span>'}).join('');
- else{var h=b.u.length*7;up='<span class="up" style="height:'+h+'px">'+b.u.map(function(x,j){return /^[123]0F$/.test(x)?'<span style="bottom:'+(j*7-4)+'px"><em>'+x+'</em></span>':''}).join('')+'</span>'}
- return '<button class="t1" data-i="'+i+'" aria-label="'+b.n+' 층별 타설">'+up+flr(b)+foot(b)+'</button>'}).join('')+'</div>'}
+ else up=thin(b.u,'');
+ return '<button class="t1" data-i="'+i+'" aria-label="'+b.n+' 층별 타설">'+up+flr(b)+thin(b.f.slice(0,-KEEP).map(function(f){return f.l}),' dn')+foot(b)+'</button>'}).join('')+'</div>'}
 function rows(){return '<div class="rw"><div class="rh"><span>동</span><span>아래층 → 위층</span><span>'+T.now+'</span><span>'+T.next+'</span><span>'+T.gap+'</span></div>'+B.map(function(b,i){var n=b.f.length;
  return '<button class="r1" data-i="'+i+'"><b>'+b.n+'</b><div class="bar1" style="grid-template-columns:repeat('+MAX+',minmax(0,1fr))">'+b.f.map(function(f,j){return '<i class="'+(j==n-1?'w':'d')+'" title="'+f.l+' · '+f.d+'"></i>'}).join('')+b.u.map(function(x){return '<i title="'+x+'"></i>'}).join('')+'</div><span class="w1" data-l="최근">'+b.now.l+'</span><span data-l="다음">'+b.next+'</span><span data-l="'+T.gap+'">'+b.gap+'일</span></button>'}).join('')+'</div>'}
 var M=[0,0,0,0,0,80,4310,2260,1880,5980,7210,4120],mm=Math.max.apply(0,M);
@@ -646,15 +655,15 @@ var LS=[];B.forEach(function(b){b.f.forEach(function(f){LS.push([f.d,b.n+' '+f.l
 var show=8;
 function list(){return '<div class="box" id="ls"><div class="box-h"><h2>타설 목록 '+LS.length+'건</h2></div><div class="tbl"><table class="m-cards"><thead><tr><th>번호</th><th>타설일</th><th>타설구역</th><th>타설량</th><th>공급업체</th><th>골구도</th></tr></thead><tbody>'+LS.slice(0,show).map(function(r,i){return '<tr><td data-l="번호">'+(LS.length-i)+'</td><td data-l="타설일">26.'+r[0]+'</td><td class="m-title" data-l="">'+r[1]+'</td><td data-l="타설량">'+r[2]+'㎥</td><td data-l="공급업체">'+r[3]+'</td><td data-l="골구도">'+r[4]+'</td></tr>'}).join('')+'</tbody></table></div>'+(show<LS.length?'<div class="more"><button class="btn" id="mo">더 보기</button></div>':'')+'</div>'}
 var V='a';
-function draw(){var g=V=='c'?'<div class="lay g2">'+month+org+'</div><div class="lay">'+box('건축 골구도',LG,tower(1))+'</div>'
+function draw(){B=stage(ST);var g=V=='c'?'<div class="lay g2">'+month+org+'</div><div class="lay">'+box('건축 골구도',LG,tower(1))+'</div>'
  :'<div class="lay g">'+box('건축 골구도',LG,V=='a'?tower(0):rows())+'<div class="col">'+month+org+'</div></div>';
  $('#v').className='l'+V;$('#v').innerHTML=g+'<div class="lay">'+spec+'</div><div class="lay">'+list()+'</div>';
- [].forEach.call(document.querySelectorAll('#pk button'),function(b){b.classList.toggle('on',b.dataset.v==V)})}
-function openB(b){$('#sh>div').innerHTML='<div class="hd"><h2>'+b.n+'</h2><button class="btn" id="x">닫기</button></div><table><thead><tr><th>층</th><th>타설일</th><th>타설량</th><th>업체</th></tr></thead><tbody>'+b.u.slice().reverse().map(function(x){return '<tr class="e"><td>'+x+'</td><td>-</td><td>-</td><td>-</td></tr>'}).join('')+b.f.slice().reverse().map(function(f,i){return '<tr class="'+(i?'':'w')+'"><td>'+f.l+'</td><td>26.'+f.d+'</td><td>'+f.q+'㎥</td><td>'+f.o+'</td></tr>'}).join('')+'</tbody></table>';$('#sh').hidden=false;$('#sh tr.w').scrollIntoView({block:'center'})}
-document.addEventListener('click',function(e){var t=e.target.closest('[data-i],[data-v],#mo,#x,#sh');if(!t)return;
- if(t.dataset.i)openB(B[+t.dataset.i]);else if(t.dataset.v){V=t.dataset.v;draw();scrollTo(0,0)}else if(t.id=='mo'){show+=20;$('#ls').outerHTML=list()}else if(t.id=='x'||e.target.id=='sh')$('#sh').hidden=true});
+ [].forEach.call(document.querySelectorAll('#pk button'),function(b){b.classList.toggle('on',+b.dataset.s==ST)})}
+function openB(b){$('#sh>div').innerHTML='<div class="hd"><h2>'+b.n+'</h2><button class="btn" id="x">닫기</button></div><table><thead><tr><th>층</th><th>타설일</th><th>타설량</th><th>업체</th></tr></thead><tbody>'+b.u.slice().reverse().map(function(x){return '<tr class="e"><td>'+x+'</td><td>-</td><td>-</td><td>-</td></tr>'}).join('')+b.f.slice().reverse().map(function(f,i){return '<tr class="'+(i?'':'w')+'"><td>'+f.l+'</td><td>'+(f.y||26)+'.'+f.d+'</td><td>'+f.q+'㎥</td><td>'+f.o+'</td></tr>'}).join('')+'</tbody></table>';$('#sh').hidden=false;$('#sh tr.w').scrollIntoView({block:'center'})}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-i],[data-s],#mo,#x,#sh');if(!t)return;
+ if(t.dataset.i)openB(B[+t.dataset.i]);else if(t.dataset.s){ST=+t.dataset.s;draw()}else if(t.id=='mo'){show+=20;$('#ls').outerHTML=list()}else if(t.id=='x'||e.target.id=='sh')$('#sh').hidden=true});
 document.addEventListener('keydown',function(e){if(e.key=='Escape')$('#sh').hidden=true});
-var q=location.search.match(/[?&]v=([abc])/);if(q)V=q[1];draw();
+var q=location.search.match(/[?&]v=([abc])/);if(q)V=q[1];q=location.search.match(/[?&]s=(\d+)/);if(q)ST=+q[1];draw();
 })();
 </script>
 </body>
