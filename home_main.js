@@ -5,7 +5,7 @@ if($('#hx')){
 const API='https://script.google.com/macros/s/AKfycbx0d1rZZiEHLFc05T1YC1nVt3gAEJ3eFDjJKP4n9ufYfgINZP8nyUi7BGvyQgu-sjgwhA/exec';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const C={bg:'#FBF8F6',ink:'#27314A',sub:'#5B6275',main:'#6C89C6',tower:'#8FAADF',slab:'#839ED6',ground:'#DBE1EF',vul:'#C0402F'};
-const DEPT=[['health','보건'],['safe','안전'],['quality','품질'],['gongmu','공무'],['build','건축'],['cash','출납'],['manage','관리'],['partner','협력회사']];
+const DEPT=[['health','보건'],['safe','안전'],['quality','품질'],['build','건축'],['manage','관리'],['partner','협력회사']];
 const progs=n=>{const g=GROUPS.find(x=>x.name===n);return g?g.ids:[]};
 /* ---------- 3D : 동 배치 ---------- */
 const BASE={101:3,102:3,103:3,104:3,201:4,202:4,203:4,204:4};   /* 지하 층수 */
@@ -144,7 +144,7 @@ function list(){const L=sel?(INF.vul.by[sel]||[]).map(g=>({...g,at:[[sel,g.fs]]}
 function setup(){const c=J.conf||{};win('공지 설정','<label>현장 공지<textarea rows="2" maxlength="80" placeholder="현장 공지 입력"></textarea></label><p class="er"></p><button type="button" class="go">저장</button>');const x=M.querySelector('textarea'),b=M.querySelector('.go'),er=M.querySelector('.er');x.value=c.notice||'';x.focus();
  b.onclick=async()=>{b.disabled=true;er.textContent='';try{const j=await post({action:'homeSet',token:tok(),end:c.end||'',safe:c.safe||'',notice:x.value});if(!j.ok)throw new Error(j.error||'');put(j);shut()}catch(e){er.textContent=e.message||'저장 실패'}finally{b.disabled=false}}}
 /* ---------- 부서 화면 ---------- */
-const ob=i=>`<span class="ob" style="background-position:${i/7*100}% 0"></span>`;
+const ob=i=>`<span class="ob" style="background-position:${[0,1,2,4,6,7][i]/7*100}% 0"></span>`;
 $('#hxDock').innerHTML=DEPT.map((d,i)=>`<a href="#dept-${d[0]}">${ob(i)}${d[1]}</a>`).join('');$('#hxLogo').src=$('.side-head img').src;
 function page(){const i=DEPT.findIndex(d=>'#dept-'+d[0]===location.hash),s=$('#hxSub');$('#hxHome').hidden=i>=0;s.hidden=i<0;if(i<0){dirty=3;return}const d=DEPT[i],L=progs(d[1]);scrollTo(0,0);
  s.innerHTML=`<div class="dept">${ob(i)}<div><a class="back" href="#home">← 홈</a><h1>${d[1]}</h1>${L.length?L.map(k=>`<a class="p" href="#${k}"><b>${APPS[k].nm}</b><span>${APPS[k].desc}</span></a>`).join(''):'<p class="none">프로그램 준비 중</p>'}</div></div>`}
