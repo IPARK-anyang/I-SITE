@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <script>/* 속도: 홈 3D 자료를 화면 그리기 전에 미리 부탁해 둠 */(function(){try{var k=localStorage.getItem('build.token');if(k)window.__hmPre={k:k,p:fetch('https://script.google.com/macros/s/AKfycbx0d1rZZiEHLFc05T1YC1nVt3gAEJ3eFDjJKP4n9ufYfgINZP8nyUi7BGvyQgu-sjgwhA/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'home',token:k})}).then(function(r){return r.json()})};if(window.__hmPre)window.__hmPre.p.catch(function(){})}catch(e){}})()</script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"><link rel="modulepreload" href="home_main.js?v=5"><link rel="preload" as="image" href="home_ic.webp"><link rel="stylesheet" href="home_main.css?v=4">
+<script>document.documentElement.classList.add(/^#(?!home$|dept-)./.test(location.hash)||/[?&]app=/.test(location.search)?'L':'B')</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"><link rel="modulepreload" href="home_main.js?v=6"><link rel="preload" as="image" href="home_ic.webp?v=2"><link rel="stylesheet" href="home_main.css?v=5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>스마트 현장관리 · 안양역 센트럴 아이파크 수자인</title>
 <link rel="manifest" href="manifest.webmanifest?v=7">
@@ -103,7 +104,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none}
 .frames iframe.on{display:block}
 .loading{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--faint);pointer-events:none}
-.isite-ld{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 26px;border-radius:999px;font-size:13.5px;font-weight:600;color:#475569;white-space:nowrap;overflow:hidden;background:rgba(255,255,255,.92);border:1px solid rgba(15,23,42,.06);box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06)}.isite-ld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#C8E1DC}.isite-ld::before{content:"";position:absolute;bottom:0;left:0;width:40%;height:3px;border-radius:3px;background:#01463E;z-index:1;animation:isiteld 1.4s ease-in-out infinite alternate}@keyframes isiteld{from{left:0}to{left:60%}}
+.isite-ld{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 26px;border-radius:999px;font-size:13.5px;font-weight:600;color:#475569;white-space:nowrap;overflow:hidden;background:rgba(255,255,255,.92);border:1px solid rgba(15,23,42,.06);box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06)}.isite-ld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#DCE4EE}.isite-ld::before{content:"";position:absolute;bottom:0;left:0;width:40%;height:3px;border-radius:3px;background:#4F6BAA;z-index:1;animation:isiteld 1.4s ease-in-out infinite alternate}@keyframes isiteld{from{left:0}to{left:60%}}
 .isite-ld::after{left:22px;right:22px}.isite-ld::before{left:22px;width:calc(40% - 17.6px);animation-name:isiteld2}@keyframes isiteld2{from{left:22px}to{left:calc(60% - 4.4px)}}
 
 /* 모바일 */
@@ -134,7 +135,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   .tbsheet.on{display:grid}
   .tbsheet a{min-height:68px;border-radius:14px;background:#F8FAFC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 2px;font-size:12.5px;font-weight:700;color:#334155;text-align:center;line-height:1.2;word-break:keep-all}
   .tbsheet a svg{width:22px;height:22px}
-  .tbsheet a.on{background:#F0F4F8;color:#172554}
+  .tbsheet a.on{background:#ECF0FA;color:#172554}
   .app-bar #appNm{display:block}
   .app-bar button,.app-bar a.btn{height:44px;min-width:44px;justify-content:center}
   .tabbar a svg{width:22px;height:22px}
@@ -143,20 +144,20 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 @media (min-width:1101px){.card .tx{display:contents}}
 </style>
 <style id="navpv">
-#navBar{position:fixed;left:calc(50% + var(--side)/2);bottom:20px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.16);white-space:nowrap}#navBar b{font-size:13px;padding:0 10px 0 12px;color:#334155}#navBar button{height:44px;padding:0 16px;border-radius:999px;background:#F1F5F9;font-size:13.5px;font-weight:600;color:#334155}#navBar button.on{background:#1E3A5F;color:#fff}
+#navBar{position:fixed;left:calc(50% + var(--side)/2);bottom:20px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.16);white-space:nowrap}#navBar b{font-size:13px;padding:0 10px 0 12px;color:#334155}#navBar button{height:44px;padding:0 16px;border-radius:999px;background:#F1F5F9;font-size:13.5px;font-weight:600;color:#334155}#navBar button.on{background:#4F6BAA;color:#fff}
 #subTabs,#subCol{display:none}
 @media (min-width:821px){
 html.nv1 .sub,html.nv3 .sub{display:none!important}
 html.nv1.hasSub #subTabs{display:flex;align-self:stretch;align-items:stretch;gap:4px;margin-left:-6px}
 #subTabs button{display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:2px solid transparent;font-size:14px;font-weight:600;color:#475569;white-space:nowrap}
-#subTabs button:hover{color:#0F172A}#subTabs button.on{color:#1E3A5F;border-bottom-color:#1E3A5F;font-weight:700}
+#subTabs button:hover{color:#0F172A}#subTabs button.on{color:#4F6BAA;border-bottom-color:#4F6BAA;font-weight:700}
 #subTabs small{display:none}#subTabs .n{font-size:12px;color:#A0A7B2}
 html.nv2 .sub.on{position:fixed;left:calc(var(--side) + 8px);width:210px;margin:0;padding:8px;border:1px solid #E5E7EB;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.10);z-index:30}
-html.nv2 .sub button.on{background:#F0F4F8;color:#1E3A5F}
+html.nv2 .sub button.on{background:#ECF0FA;color:#4F6BAA}
 html.nv3.hasSub #subCol{display:flex;flex-direction:column;gap:2px;position:fixed;top:0;bottom:0;left:var(--side);width:168px;padding:64px 10px 12px;background:#F8FAFC;border-right:1px solid #E5E7EB;z-index:9}
 html.nv3.hasSub .main{margin-left:calc(var(--side) + 168px)}
 #subCol button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 12px;border-radius:8px;font-size:13.5px;font-weight:600;color:#5B6472;text-align:left}
-#subCol button:hover{background:#EEF2F6}#subCol button.on{background:#F0F4F8;color:#1E3A5F;font-weight:700}
+#subCol button:hover{background:#EEF2F6}#subCol button.on{background:#ECF0FA;color:#4F6BAA;font-weight:700}
 #subCol small{display:block;font-size:11.5px;color:#A0A7B2}#subCol .n{font-size:12px;color:#A0A7B2}
 }
 </style></head>
@@ -178,10 +179,10 @@ html.nv3.hasSub .main{margin-left:calc(var(--side) + 168px)}
     <div class="hx" id="hx">
       <header class="top"><a class="logo" href="#home" aria-label="홈으로"><img id="hxLogo" alt="IPARK 현대산업개발"><b>안양역 센트럴 아이파크 수자인</b></a>
         <span class="wx" id="hxWx"></span>
-        <span class="ut" id="hxUt"><button type="button" id="hxSet" hidden>홈 설정</button><a class="adm" id="adm" href="#health" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정·백업<span class="bd" id="admN" hidden></span></a></span></header>
+        <span class="ut" id="hxUt"><button type="button" id="hxSet" hidden>공지 설정</button><a class="adm" id="adm" href="#health" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정·백업<span class="bd" id="admN" hidden></span></a></span></header>
       <div class="body" id="hxHome">
         <div class="stage" id="hxStage"><div class="big" id="hxBig"></div><div class="vw"><div class="gl" id="hxGl"></div><div class="tg" id="hxTg"></div></div><div class="pick" id="hxPick"></div>
-          <div class="zm"><button type="button" class="g" data-z=".8" aria-label="확대">＋</button><button type="button" class="g" data-z="1.25" aria-label="축소">－</button><button type="button" data-z="0">처음 위치</button></div></div>
+          <div class="zm"><button type="button" class="g" data-z=".8" aria-label="확대">＋</button><button type="button" class="g" data-z="1.25" aria-label="축소">－</button><button type="button" data-z="0">기본 시점</button></div></div>
         <div class="dock" id="hxDock"></div>
       </div>
       <div class="sub" id="hxSub" hidden></div>
@@ -190,11 +191,11 @@ html.nv3.hasSub .main{margin-left:calc(var(--side) + 168px)}
 
   <section class="view" id="v-app">
     <div class="app">
-      <div class="app-bar">
+      <div class="app-bar"><a id="bk" href="#home"></a>
         <span class="ic" id="appIc"></span><b id="appNm"></b>
         <span class="sp"></span>
         <button type="button" id="reload" title="새로고침"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg><span class="lbl">새로고침</span></button>
-        <a class="btn" id="newWin" target="_blank" rel="noopener" title="새 창으로 열기"><svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="lbl">새 창으로 열기</span></a>
+        <a class="btn" id="newWin" target="_blank" rel="noopener" title="새 창 열기"><svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="lbl">새 창 열기</span></a>
       </div>
       <div class="frames" id="frames"><div class="loading" id="loading"><span class="isite-ld">불러오는 중</span></div></div>
     </div>
@@ -234,10 +235,10 @@ var GROUPS = [
 ];
 var APPS = {
   health:{embed:1,nm:'근로자 건강관리', short:'건강관리', c:'#E5484D', t:'#FDECEC', tag:'로그인',
-    desc:'건강진단 판독과 취약근로자 상담 관리',
+    desc:'건강진단 판독 · 취약근로자 상담 관리',
     url:'https://script.google.com/macros/s/AKfycbxU3a_itULhcmAzoc8DQZsuRC_dHD4PibvHUhx2uTDLBs3u7KCq5o1_uj3wznfEwg5W/exec'},
   rest:{nm:'휴식시간 기록', short:'휴식시간', c:'#D97706', t:'#FEF3E2', tag:'QR',
-    desc:'QR로 작업자 휴식시간 기록',
+    desc:'QR 스캔 작업자 휴식시간 기록',
     url:'https://ipark-anyang.github.io/break-tracker/'},
   msds:{embed:1,nm:'MSDS', short:'MSDS', c:'#0E9384', t:'#E3F6F3', tag:'바로 사용',
     desc:'관리요령 · 경고표지 · 관리대장',
@@ -246,37 +247,37 @@ var APPS = {
     desc:'MSDS 원문을 넣으면 관리대장 자동 작성',
     url:'msds/index.html?view=ledger'},
   progress:{embed:1,nm:'3D 공정 현황', short:'공정', c:'#334155', t:'#E9EDF3', tag:'바로 사용',
-    desc:'동 · 층 · 세대별 공종 체크를 3D로',
+    desc:'동 · 층 · 세대별 3D 공종 현황',
     url:'progress/index.html'},
   returns:{embed:1,nm:'귀가조치', short:'귀가조치', c:'#DC2626', t:'#FDECEC', tag:'로그인',
-    desc:'안전수칙 위반 귀가조치 · 3회 누적 시 출입금지',
+    desc:'안전수칙 위반 귀가조치 · 3회 누적 출입금지',
     url:'https://script.google.com/macros/s/AKfycbxU3a_itULhcmAzoc8DQZsuRC_dHD4PibvHUhx2uTDLBs3u7KCq5o1_uj3wznfEwg5W/exec?page=returns'},
   license:{embed:1,nm:'고소작업대 면허증 발급', short:'면허증', c:'#2563EB', t:'#E8EFFD', tag:'로그인',
-    desc:'운전 면허증 발급과 발급 기록 관리',
+    desc:'운전 면허증 발급 · 발급 이력 관리',
     url:'https://script.google.com/macros/s/AKfycbxhH1kbCuOremPtLAnphFABLobqyKe-36t1gWt0VSgSgcUkj6nlDJFipPv2oHlTJA90/exec?page=admin'},
   rebar:{embed:1,nm:'벽체 배근도', short:'배근도', c:'#6D4AE0', t:'#EFEBFD', tag:'로그인',
-    desc:'벽체별 배근 상세도 확인',
+    desc:'벽체별 배근 상세도 조회',
     url:'https://script.google.com/macros/s/AKfycbzpyk9wXoqaAbvyaW7ECHoX4NkvJPS_bhjALOqNUFc0gw43B-4Y_-djVpwTFS8NXd42/exec'},
   steel:{embed:1,nm:'철근 계근 현황', short:'계근', c:'#475467', t:'#EEF0F3', tag:'로그인',
-    desc:'철근 반입 계근 기록과 현황',
+    desc:'철근 반입 계근 기록 · 현황',
     url:'https://script.google.com/macros/s/AKfycbz7OFSW8hxn1Dca_Ne48C-Gj9VtiJbvQahzru4vylb2aSI60qVtQitzW2UZI5JHWYik/exec'},
   quality:{embed:1,nm:'공인기관 의뢰시험 대장', short:'품질', c:'#15803D', t:'#E8F5EC', tag:'로그인',
-    desc:'의뢰시험 목록과 성적서 확인',
+    desc:'의뢰시험 목록 · 성적서 조회',
     url:'https://script.google.com/macros/s/AKfycbybcRRh6rYvfG8HttoDmf08V5iI-qaWQHlQC9BpguiYyn9_3Loqp4sJV3s_Av_iVyEY/exec'},
   mat:{embed:1,nm:'자재 공급원 승인 현황', short:'자재', c:'#57534E', t:'#F0EEEC', tag:'로그인',
-    desc:'자재별 승인 목록과 승인서류 확인',
+    desc:'자재별 승인 현황 · 승인서류 조회',
     url:'https://script.google.com/macros/s/AKfycbybcRRh6rYvfG8HttoDmf08V5iI-qaWQHlQC9BpguiYyn9_3Loqp4sJV3s_Av_iVyEY/exec?page=mat'},
   pour:{embed:1,nm:'콘크리트 타설현황', short:'타설', c:'#57534E', t:'#F0EEEC', tag:'로그인',
-    desc:'타설량 집계와 동별 골구도',
+    desc:'타설량 집계 · 동별 골구도',
     url:'https://script.google.com/macros/s/AKfycbybcRRh6rYvfG8HttoDmf08V5iI-qaWQHlQC9BpguiYyn9_3Loqp4sJV3s_Av_iVyEY/exec?page=pour'},
   hoist:{embed:1,nm:'호이스트 양중예약', short:'호이스트', c:'#B45309', t:'#FDF1E4', tag:'로그인',
-    desc:'호이스트를 시간대별로 예약하고 겹침 막기',
+    desc:'시간대별 호이스트 예약 · 중복 방지',
     url:'hoist/index.html'},
   option:{embed:1,nm:'세대별 옵션 현황', short:'옵션', c:'#8B5E3C', t:'#F5EDE6', tag:'바로 사용',
-    desc:'세대별 유상옵션 · 평면도에서 옵션 위치 보기',
+    desc:'세대별 유상옵션 · 평면도 위치 확인',
     url:'option/index.html'},
   docs:{embed:1,nm:'서류 제출함', short:'서류', c:'#0284C7', t:'#E6F4FB', tag:'로그인',
-    desc:'건강검진 결과서 · MSDS 올리기',
+    desc:'건강검진 결과서 · MSDS 제출',
     url:'https://script.google.com/macros/s/AKfycbxU3a_itULhcmAzoc8DQZsuRC_dHD4PibvHUhx2uTDLBs3u7KCq5o1_uj3wznfEwg5W/exec?page=docs'}
 };
 function src(a){return a.embed?a.url+(a.url.indexOf('?')<0?'?':'&')+'embed=1':a.url;}
@@ -526,9 +527,9 @@ if(SOLO&&APPS[SOLO]){
 .nav a:hover{background:#F1F5F9}
 .nav a .ic{width:22px;height:22px;background:none!important;color:#64748B!important}
 .nav a .ic svg{width:18px;height:18px;stroke-width:1.8}
-.nav a.on{background:#F0F4F8;color:#1E3A5F;font-weight:700}
-.nav a.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#1E3A5F}
-.nav a.on .ic{background:none!important;color:#1E3A5F!important}
+.nav a.on{background:#ECF0FA;color:#4F6BAA;font-weight:700}
+.nav a.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#4F6BAA}
+.nav a.on .ic{background:none!important;color:#4F6BAA!important}
 .side-foot{padding:12px 20px 14px}
 .nav>*{flex-shrink:0}
 .app-bar #appIc,.app-bar #appNm{display:none}
@@ -537,12 +538,12 @@ if(SOLO&&APPS[SOLO]){
 .nav .sub{gap:0;margin:2px 0 6px 21px;padding-left:10px;border-left:1px solid #E5E7EB}
 .nav .sub button{min-height:34px;padding:5px 10px;border-radius:6px;font-size:13px;font-weight:500;color:#64748B}
 .nav .sub button:hover{background:#F1F5F9;color:#0F172A}
-.nav .sub button.on{background:none;color:#1E3A5F;font-weight:700}
+.nav .sub button.on{background:none;color:#4F6BAA;font-weight:700}
 .nav .sub small{display:inline;margin-left:4px;font-size:11px;color:#94A3B8}
 .nav .sub .n{font-size:11.5px;color:#94A3B8}
 </style>
 <!-- 홈 (3D 현장 · 부서) -->
-<script type="module" src="home_main.js?v=5"></script>
+<script type="module" src="home_main.js?v=6"></script>
 
 <style id="grid16">
 /* 16px 그리드 · 간격은 8의 배수 */
@@ -565,10 +566,157 @@ if(SOLO&&APPS[SOLO]){
 }
 @media (max-width:380px){.mtop{gap:8px}.mtop img{height:14px}.mtop span{font-size:12px}}
 </style>
-<style>/* 프로그램을 연 동안의 둘레 색: 딥씨. 홈은 그대로 */
-body.in-app .tbsheet a.on,body.in-app .nav a.on,body.in-app #subCol button.on,html.nv2 body.in-app .sub button.on{background:#E4F2EE;color:#01463E}
-body.in-app .nav a.on::before,body.in-app #navBar button.on{background:#01463E}body.in-app #navBar button.on{color:#fff}
-body.in-app #subTabs button.on{color:#01463E;border-bottom-color:#01463E}body.in-app .nav .sub button.on{background:none;color:#01463E}
+<header class="ih"><a href="#home" aria-label="홈으로"><img id="ihL" alt="IPARK 현대산업개발"><b>안양역 센트럴 아이파크 수자인</b></a></header><style>/* 프로그램을 열었을 때의 바깥 틀: 홈과 같은 머리줄 · 부서 그림 · 청록 */
+.ih{display:none}
+body.in-app .ih{position:fixed;inset:0 0 auto 0;height:64px;background:#fff;z-index:12;display:flex;align-items:center;padding:0 32px;color:#27314A}
+.ih a{display:flex;align-items:center;gap:16px;height:44px;white-space:nowrap}.ih img{height:20px;display:block}.ih b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.ob2{display:block;flex:none;background:url(home_obj.webp) 0 0/800% 100%}
+body.in-app{background:#FBF8F6}
+body.in-app .frames{background:#FBF8F6}
+.app-bar #bk{display:none}
+.isite-ld{border-radius:4px;box-shadow:none;border:0;color:#27314A}.isite-ld::before{background:#4F6BAA}.isite-ld::after{background:#E3E7EF}
+@media (min-width:821px){
+body.in-app .side{top:64px;background:#fff;box-shadow:none;border-right:1px solid #E3E7EF}
+.side-head{display:none}
+body.in-app .app{padding-top:64px}
+body.in-app .app-bar{position:fixed;top:0;right:0;height:64px;padding:0 24px;background:none;border:0;z-index:13}
+.app-bar a.btn,.app-bar button{height:44px;font-size:14px;font-weight:600;color:#27314A}.app-bar .btn:hover,.app-bar button:hover{background:none;color:#4F6BAA}.app-bar svg{display:none}
+.nav{padding:8px 16px 16px}
+.nav .grp,.nav .grp:first-child{display:flex;align-items:center;gap:8px;padding:16px 0 4px;font-size:14px;font-weight:700;color:#27314A;letter-spacing:-.02em}
+.nav .grp .ob2{display:none}
+.nav a,.nav a:hover{height:44px;padding:0 0 0 12px;border-radius:0;background:none;color:#5B6275;font-size:14px;font-weight:500}
+.nav a[data-id=home]{padding-left:0;font-weight:600;color:#27314A}
+.nav a .ic{display:none}
+.nav a:hover{color:#27314A}
+.nav a.on{background:none;color:#4F6BAA;font-weight:700}
+.nav a.on::before{display:none}
+.nav .sub{margin:0 0 8px 12px;padding-left:12px;border-left:1px solid #8EA2CA}
+.nav .sub button{padding:8px 0;font-size:13px;color:#5B6275;border-radius:0}.nav .sub button:hover{background:none;color:#27314A}
+.nav .sub button.on{color:#4F6BAA}.nav .sub .n,.nav .sub small{color:#656C7E}.nav .sub .n.al{color:#C0402F}
+.side-foot{box-shadow:0 -1px 0 #E3E7EF}
+}
+@media (max-width:820px){
+body.in-app .ih{height:56px;padding:0 14px}.ih a{gap:9px}.ih img{height:14px}.ih b{font-size:13.5px;letter-spacing:-.03em}
+body.in-app .app{padding-top:56px}
+body.in-app .app-bar{height:44px;padding:0 6px 0 16px;background:#FBF8F6;border:0;gap:0}
+.app-bar #bk{display:flex;align-items:center;height:44px;color:#5B6275;font-size:14px;font-weight:500}
+.app-bar button,.app-bar a.btn{color:#5B6275}.app-bar #appNm{display:block;margin-left:12px;font-size:14px;font-weight:700;color:#27314A;white-space:nowrap}
+.tabbar{border-top:1px solid #E3E7EF;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.tabbar a,.tabbar a:nth-child(n+5):not(#tbMore){display:none;color:#656C7E;font-size:12px}
+.tabbar a.sh,.tabbar a#tbMore{display:flex!important;order:0!important}
+.tabbar a.on{color:#4F6BAA;font-weight:700}
+.tbsheet{border-radius:0;box-shadow:0 -1px 0 #E3E7EF;gap:0;padding:8px 8px 12px}
+.tbsheet a,.tbsheet a.on{background:none;border-radius:0;height:104px;color:#27314A;font-size:15px;font-weight:600;gap:0;padding:0}
+.tbsheet .ob2{width:64px;height:64px}
+}
 </style>
-</body>
+<script>(function(){var N=['보건','안전','품질','공무','건축','출납','관리','협력회사'],K=['health','safe','quality','gongmu','build','cash','manage','partner'],
+ob=function(i){return '<span class="ob2" style="background-position:'+i/7*100+'% 0"></span>'},$=function(s){return document.querySelector(s)};
+$('#ihL').src=$('.side-head img').src;
+document.querySelectorAll('#nav .grp').forEach(function(g){var i=N.indexOf(g.textContent);if(i>=0)g.innerHTML=ob(i)+g.textContent});
+$('#tbSheet').innerHTML=N.map(function(n,i){return '<a href="#dept-'+K[i]+'">'+ob(i)+n+'</a>'}).join('');
+function bar(){var id=location.hash.slice(1);if(id==='ledger')id='msds';var g=GROUPS.filter(function(x){return x.ids.indexOf(id)>=0})[0];if(!g)return;var i=N.indexOf(g.name);$('#bk').textContent='← '+g.name;$('#bk').href='#dept-'+K[i];
+ document.querySelectorAll('#tabbar a[data-id]').forEach(function(a){a.classList.toggle('sh',a.dataset.id==='home'||g.ids.indexOf(a.dataset.id)>=0)});$('#tbSheet').classList.remove('on')}
+addEventListener('hashchange',bar);bar()})()</script>
+<style>:root{--pg:#FBF8F6;--paper:#FEFEFD;--r:20px;--rb:12px;--sh:0 1px 2px rgba(39,49,74,.05),0 8px 22px rgba(39,49,74,.08);--ic:url(home_ic.webp?v=2)}
+/* ---- 2차 ---- */
+.ob2{background-image:var(--ic)!important}
+body.in-app,body.in-app .frames{background:var(--pg)}
+body.in-app .ih{background:var(--paper)}
+@media (min-width:821px){
+body.in-app .side{background:var(--paper);border:0;box-shadow:var(--sh)}
+.nav .grp .ob2{display:block!important;width:40px;height:40px}
+.nav .grp,.nav .grp:first-child{gap:10px;padding:14px 0 2px;font-size:15px}
+.nav a,.nav a:hover{padding:0 12px;margin:0 0 0 38px;border-radius:var(--rb);height:44px}
+.nav a[data-id=home]{margin:0;padding:0 12px}
+.nav a.on{background:#4F6BAA;color:#fff}
+.nav .sub{margin-left:50px}
+}
+@media (max-width:820px){
+body.in-app .app-bar{background:transparent}
+.tabbar{border:0;background:var(--paper);box-shadow:var(--sh)}
+.tbsheet{background:var(--paper);border-radius:var(--r) var(--r) 0 0;box-shadow:var(--sh)}
+}
+
+/* ===== 고정 틀: 홈 · 부서 · 프로그램이 모두 같은 머리줄과 메뉴를 씀 ===== */
+body .ih{position:fixed!important;inset:0 0 auto 0;height:64px;z-index:12;display:flex!important;align-items:center;padding:0 32px;color:#27314A;background:var(--paper)}
+#tabbar,.side-foot small{display:none!important}
+#fb{display:none}
+.hx .logo,.hx .dock{display:none!important}
+@media (min-width:821px){
+body:not(.in-app) .side,body.in-app .side{display:flex!important;top:64px!important;background:var(--paper)!important;border:0!important;box-shadow:var(--sh)!important;width:248px}
+body .main{margin-left:248px!important}
+body.in-app .app{padding-top:64px}
+.nav{padding:12px 12px 16px!important}
+.nav .dg,.nav a[data-id=home],.nav a[data-id=home]:hover{display:flex!important;align-items:center;gap:12px;height:56px!important;margin:0!important;padding:0 12px 0 8px!important;border-radius:var(--rb)!important;font-size:16px!important;font-weight:600!important;color:#27314A!important;letter-spacing:-.02em;background:none}
+.nav .dg:hover,.nav a[data-id=home]:hover{background:#ECF0FA!important}
+.nav .dg .ob2{width:46px;height:46px}
+.nav a[data-id=home] .ic{display:grid!important;place-items:center;width:46px;height:46px;background:none!important;color:#4F6BAA!important}.nav a[data-id=home] .ic svg{width:26px;height:26px}
+.nav a[data-id=home].on,.nav .dg.on{background:#ECF0FA!important;color:#405584!important}
+.nav .dl{display:none;padding:4px 0 10px 32px}.nav .dl.on{display:block}
+.nav .dl>a,.nav .dl>a:hover{height:44px!important;margin:0!important;padding:0 12px!important;border-radius:var(--rb)!important;font-size:15px;font-weight:500}
+.nav .dl>a.on{background:#4F6BAA!important;color:#fff!important;font-weight:700}
+.nav .dl .sub{margin:4px 0 8px 12px!important}.nav .dl .sub button{min-height:36px!important}
+.side-foot{padding:16px 20px!important;height:52px!important}
+.hx{padding-top:64px}
+.hx .top{position:fixed!important;top:0;right:0;height:64px!important;padding:0 24px!important;background:none!important;z-index:13!important}
+.hx .big{left:40px!important}.hx .pick{left:40px!important}
+.hx .big .n{font-size:clamp(96px,8.6vw,176px)!important}.hx .big.s .n{font-size:clamp(72px,5.4vw,104px)!important}
+.hx .dept{padding:0 5vw 40px!important}
+}
+@media (max-width:820px){
+body .ih{height:56px;padding:0 14px}
+body:not(.in-app) .main,body.in-app .main{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+.hx{padding-top:56px}.hx .top{display:none!important}
+.hx{min-height:0}.hx .big{left:0;top:0;min-height:176px}.hx .vw{height:clamp(280px,calc(100dvh - 432px),520px)}.hx .ut{padding:4px 0 0}
+#fb{position:fixed;left:0;right:0;bottom:0;z-index:12;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:calc(76px + env(safe-area-inset-bottom));padding:4px 6px env(safe-area-inset-bottom);background:var(--paper);box-shadow:var(--sh)}
+#fb a{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#5B6275;border-radius:16px;margin:2px}
+#fb a.on{background:#ECF0FA;color:#405584;font-weight:700}
+#fb .ob2,#fb svg{width:42px;height:42px}#fb svg{padding:8px;fill:none;stroke:#4F6BAA;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body:not(.in-app) .tbsheet.on,body.in-app .tbsheet.on{display:grid!important}
+.tbsheet{bottom:calc(76px + env(safe-area-inset-bottom))!important;z-index:11!important}
+}
+@media (min-width:821px){.hx .big .bt{flex-wrap:wrap;width:176px}.hx .big .bt [data-list]{width:100%;margin:0!important}}
+@media (min-width:821px) and (max-width:1366px){.hx .dept .p span{display:none}}
+*{scrollbar-width:thin;scrollbar-color:#8EA2CA transparent}
+</style><script>(function(){var N=['보건','안전','품질','공무','건축','출납','관리','협력회사'],K=['health','safe','quality','gongmu','build','cash','manage','partner'],nav=document.getElementById('nav'),F={},cur=null,
+ob=function(i){return '<span class="ob2" style="background-position:'+i/7*100+'% 0"></span>'};
+[].slice.call(nav.children).forEach(function(e){if(e.classList.contains('grp')){cur=e.textContent;F[cur]=[];e.remove()}else if(cur){F[cur].push(e);e.remove()}});
+N.forEach(function(n,i){var a=document.createElement('a'),d=document.createElement('div');a.className='dg';a.href='#dept-'+K[i];a.innerHTML=ob(i)+n;d.className='dl';(F[n]||[]).forEach(function(e){d.append(e)});nav.append(a,d)});
+var b=document.createElement('nav');b.id='fb';b.setAttribute('aria-label','부서');
+b.innerHTML='<a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>홈</a>'+[0,1,2,4].map(function(i){return '<a href="#dept-'+K[i]+'" data-i="'+i+'">'+ob(i)+N[i]+'</a>'}).join('')+'<a href="#" data-all><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>전체</a>';document.body.append(b);
+var sh=document.getElementById('tbSheet'),all=b.querySelector('[data-all]');all.onclick=function(e){e.preventDefault();e.stopPropagation();sh.classList.toggle('on')};
+function at(){var h=location.hash.slice(1)||'home',i=K.indexOf(h.replace('dept-',''));if(h.indexOf('dept-')!==0){if(h==='ledger')h='msds';var g=GROUPS.filter(function(x){return x.ids.indexOf(h)>=0})[0];i=g?N.indexOf(g.name):-1}
+ [].forEach.call(nav.querySelectorAll('.dg'),function(a,k){a.classList.toggle('on',k===i&&location.hash.indexOf('#dept-')===0);a.nextSibling.classList.toggle('on',k===i)});
+ nav.querySelector('a[data-id=home]').classList.toggle('on',i<0);
+ var hit=0;[].forEach.call(b.children,function(a){var on=a===all?false:a.dataset.i?+a.dataset.i===i:i<0;if(on)hit=1;a.classList.toggle('on',on)});all.classList.toggle('on',!hit);sh.classList.remove('on')}
+addEventListener('hashchange',function(){at();setTimeout(at,0)});at()})()</script>
+<style>
+/* ===== 메뉴 배치 ===== */
+@media (min-width:821px){
+.ob2,.nav .dg{flex:none}
+/* 왼쪽 메뉴: 칸 사이를 벌림 */
+.L .nav{padding:16px 12px 20px!important}
+.L .nav .dg,.L .nav a[data-id=home],.L .nav a[data-id=home]:hover{margin:0 0 10px!important}
+.L .nav .dl{padding:0 0 14px 32px}.L .nav .dl .sub button{min-height:44px!important}.L .nav .dl>a,.L .nav .dl>a:hover{margin:0 0 6px!important}
+/* 부서 안 프로그램: 머리줄 아래 한 줄 */
+/* 아래 메뉴 */
+.B body .main{margin-left:0!important}
+.B body .side,.B body:not(.in-app) .side,.B body.in-app .side{top:auto!important;bottom:0;left:0;right:0;width:auto;height:92px;overflow:visible}
+.B .nav{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;max-width:1240px;width:100%;margin:0 auto;padding:8px 16px!important;overflow:visible!important;height:92px;flex:none!important}
+.B .nav .dg,.B .nav a[data-id=home],.B .nav a[data-id=home]:hover{flex-direction:column;justify-content:center;gap:0;height:76px!important;padding:0!important;font-size:14px!important}
+.B .hx{padding-bottom:92px}.B body.in-app .app{padding-bottom:92px}
+/* 위 메뉴 */
+/* 얇은 왼쪽 메뉴 */
+}
+
+html .hx .big:not(.v) .n{color:#27314A!important}
+/* 홈 · 전체도 다른 부서와 같은 그림 */
+.nav a[data-id=home] .ic svg,#fb svg *{display:none!important}
+.nav a[data-id=home] .ic{background:var(--h2) 0 0/200% 100% no-repeat!important}
+#fb a>svg{padding:0!important;background:var(--h2) 0 0/200% 100% no-repeat}#fb a:last-child>svg{background-position:100% 0}
+:root{--h2:url(home_ic2.webp?v=2)}</style><script>(function(){var R=document.documentElement,v=3,W=matchMedia('(min-width:821px)');
+function cls(){var app=document.body.classList.contains('in-app'),c={1:'L',2:'B T',3:app?'L':'B T',4:'U T',5:'N T'}[v];['L','B','T','U','N'].forEach(function(k){R.classList.toggle(k,(' '+c+' ').indexOf(' '+k+' ')>=0)});
+ var d=document.querySelector('.T body.in-app .nav .dl.on')||document.querySelector('html.T .in-app .nav .dl.on');if(d&&W.matches)R.style.setProperty('--th',64+d.offsetHeight+'px')}
+new MutationObserver(cls).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});addEventListener('hashchange',function(){setTimeout(cls,0);setTimeout(cls,400)});addEventListener('resize',cls);cls()})()</script></body>
 </html>
