@@ -1,0 +1,27 @@
+
+@media(min-width:821px){
+/* 2 이 부서만 */
+.S2 .L-x{}
+html.S2.L body.in-app .nav .dg:not(:has(+.dl.on)){display:none!important}
+html.S2.L body.in-app .nav .dg{background:none!important;height:64px!important;font-size:19px!important;font-weight:700}
+html.S2.L body.in-app .nav .dg .ob2{width:52px;height:52px}
+html.S2.L body.in-app .nav .dl.on{padding:0 0 14px!important}
+html.S2.L body.in-app .nav a[data-id=home]{height:48px!important;margin-bottom:14px!important}
+html.S2.L body.in-app .nav a[data-id=home] .ic{width:36px!important;height:36px!important}
+html.S2.L body.in-app .nav .dl>a{font-size:16px!important;min-height:48px}
+/* 3 두 칸: 부서 줄 + 프로그램 줄 */
+html.S3.N{--tl:0px}html.S3.N body.in-app .main{margin-left:316px!important}
+html.S3.N body.in-app .side{width:316px!important;overflow:visible}
+html.S3.N body.in-app .nav{width:96px;flex:1 1 auto!important;overflow:visible!important;padding:12px 6px!important}
+html.S3.N body.in-app .nav .dl.on{display:block!important;position:absolute;left:96px;top:0;bottom:0;width:220px;padding:20px 14px!important;background:var(--pg);overflow:auto}
+html.S3.N body.in-app .nav .dl>a,html.S3.N body.in-app .nav .dl>a:hover{margin:0 0 6px!important;padding:0 14px!important;border-radius:12px!important;white-space:normal;min-height:46px}
+html.S3.N body.in-app .nav .dl .sub.on{display:block!important;padding:0 0 8px 12px!important}
+html.S3.N body.in-app .nav .dl .sub button{width:100%!important;min-height:44px!important;justify-content:flex-start;text-align:left}
+html.S3.N body.in-app .nav .dg:has(+.dl.on){background:#A0B118!important;color:#A0B112!important}
+html.S3.N body.in-app .side-foot{display:none!important}
+/* 6 떠 있는 카드 */
+html.S6.L body.in-app .main{margin-left:276px!important}
+html.S6.L body.in-app .side{top:80px!important;bottom:16px!important;left:16px!important;width:248px!important;border-radius:22px;overflow:hidden;box-shadow:var(--sh)!important;background:var(--paper)!important;border:0!important}
+html.S6.L body.in-app .nav .dl{padding-left:14px!important}
+html.S6.L body.in-app .side-foot{background:none!important}
+}

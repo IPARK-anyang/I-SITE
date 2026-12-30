@@ -1,0 +1,4 @@
+(function(){var R=document.documentElement,v=+R.dataset.v,W=matchMedia('(min-width:821px)');
+function cls(){var app=document.body.classList.contains('in-app'),c={1:'L',2:'B T',3:({1:'L',2:'L',3:'N',4:'B T',5:'U T',6:'L'}[app?+R.dataset.k:4]),4:'U T',5:'N T'}[v];['L','B','T','U','N'].forEach(function(k){R.classList.toggle(k,(' '+c+' ').indexOf(' '+k+' ')>=0)});
+ R.classList.toggle('S'+R.dataset.k,app);var d=document.querySelector('.T body.in-app .nav .dl.on')||document.querySelector('html.T .in-app .nav .dl.on');if(d&&W.matches)R.style.setProperty('--th',64+d.offsetHeight+'px')}
+new MutationObserver(cls).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});addEventListener('hashchange',function(){setTimeout(cls,0);setTimeout(cls,400)});addEventListener('resize',cls);cls()})()
