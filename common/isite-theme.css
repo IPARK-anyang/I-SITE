@@ -2,26 +2,26 @@
    I-SITE 공통 화면 (합친 안: 왼쪽 메뉴 = 컴팩트, 본문 = 소프트) — 홈과 같은 색
    각 프로그램 </head> 바로 앞에서 불러와요. 이 파일만 고치면 모든 프로그램이 같이 바뀌어요. */
 @media screen{
-/* 강조색: 딥 틸 (2026-12-30). 프로그램들의 단추·고른 칸·막대가 이 변수를 써요 */
-:root{--ink:#1F4654;--navy:#1F4654;--navySoft:#E8F1F4;--acc:#1F4654;--acc-soft:#E3EEF2}
+/* 강조색: 딥씨 (2026-12-30). 프로그램들의 단추·고른 칸·막대가 이 변수를 써요 */
+:root{--ink:#01463E;--navy:#01463E;--navySoft:#E4F2EE;--acc:#01463E;--acc-soft:#E1F0EC}
 /* 글씨체: 전부 Pretendard */
 body,button,input,select,textarea,code,kbd,.code{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
-.ulg-go{background:#1F4654!important}
-.exr-gs button.on{background:#1F4654!important;border-color:#1F4654!important}
-.chip.on:where(:not(.sp,.il)),.tg.on,.yn button.on{background:#1F4654;border-color:#1F4654;color:#fff}
-#nav.nav button.on .cnt{color:#1F4654!important}
-html,body{background:#F2F7F9}
+.ulg-go{background:#01463E!important}
+.exr-gs button.on{background:#01463E!important;border-color:#01463E!important}
+.chip.on:where(:not(.sp,.il)),.tg.on,.yn button.on{background:#01463E;border-color:#01463E;color:#fff}
+#nav.nav button.on .cnt{color:#01463E!important}
+html,body{background:#F0F8F2}
 body{color:#0F172A}
-.topbar{background:rgba(242,247,249,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom-color:#E5E7EB}
+.topbar{background:rgba(240,248,242,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom-color:#E5E7EB}
 .side{background:#fff;border-right-color:#E5E7EB}
 
 /* 왼쪽 메뉴 (컴팩트) */
 @media (min-width:641px){
  .nav button{border-radius:6px;padding:8px 12px;color:#475569}
- .nav button:hover{background:#E8F1F4}
- .nav button.on{background:#fff;color:#1F4654;font-weight:700;box-shadow:inset 3px 0 0 #1F4654;border-radius:0 6px 6px 0}
+ .nav button:hover{background:#E4F2EE}
+ .nav button.on{background:#fff;color:#01463E;font-weight:700;box-shadow:inset 3px 0 0 #01463E;border-radius:0 6px 6px 0}
 }
-@media (max-width:640px){.nav button.on{background:#1F4654;color:#fff}}
+@media (max-width:640px){.nav button.on{background:#01463E;color:#fff}}
 
 /* 본문 (소프트) */
 main{padding-top:36px}
@@ -33,32 +33,32 @@ main{padding-top:36px}
 .box{margin-bottom:24px}
 .box-h{border-bottom:0;padding:18px 22px 6px}
 .card .num{font-weight:800}
-.btn{border-radius:999px;border:0;background:#E8F1F4;color:#0F172A;padding:9px 18px;min-height:40px}
-.btn:hover{background:#D9E7EC}
+.btn{border-radius:999px;border:0;background:#E4F2EE;color:#0F172A;padding:9px 18px;min-height:40px}
+.btn:hover{background:#DAE8E4}
 .btn.sm{min-height:36px;padding:6px 14px}
-.btn.primary{background:#1F4654;color:#fff;box-shadow:0 4px 12px rgba(31,70,84,.2)}
-.btn.primary:hover{background:#173640}
+.btn.primary{background:#01463E;color:#fff;box-shadow:0 4px 12px rgba(1,70,62,.2)}
+.btn.primary:hover{background:#053933}
 .btn.danger{background:#FEF2F2;color:#DC2626}
 th{background:#fff;color:#94A3B8;border-bottom:1px solid rgba(15,23,42,.05)}
 td{border-bottom-color:rgba(15,23,42,.05)}
-.chip.on:where(:not(.sp,.il)){background:#1F4654;border-color:#1F4654;color:#fff}
+.chip.on:where(:not(.sp,.il)){background:#01463E;border-color:#01463E;color:#fff}
 .pill{gap:6px;font-weight:600}.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
-.pill.free{background:#CCE0E6;color:#1F4654}.pill.busy{background:#FEE2E2;color:#DC2626}.pill.gray{background:#E8F1F4;color:#475569}
-.dnav input{border-radius:999px;border:0;background:#E8F1F4;padding:6px 14px;min-height:36px}
-.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:#1F4654;box-shadow:0 0 0 3px rgba(31,70,84,.12)}
+.pill.free{background:#C8E1DC;color:#01463E}.pill.busy{background:#FEE2E2;color:#DC2626}.pill.gray{background:#E4F2EE;color:#475569}
+.dnav input{border-radius:999px;border:0;background:#E4F2EE;padding:6px 14px;min-height:36px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:#01463E;box-shadow:0 0 0 3px rgba(1,70,62,.12)}
 .drawer{border:0;border-radius:20px 0 0 20px;box-shadow:-12px 0 40px rgba(15,23,42,.12)}
 .scrim{background:rgba(15,23,42,.3)}
 
 /* 호이스트 예약표 */
-.bar{background:#64748B;border-radius:10px}.bar.mine{background:#1F4654}
-.keyrow span:nth-child(1) i{background:#64748B!important}.keyrow span:nth-child(2) i{background:#1F4654!important}
+.bar{background:#64748B;border-radius:10px}.bar.mine{background:#01463E}
+.keyrow span:nth-child(1) i{background:#64748B!important}.keyrow span:nth-child(2) i{background:#01463E!important}
 .tl-row{border-bottom-color:rgba(15,23,42,.05)}
-.slot{border:0;background:#F8FAFC;border-radius:14px}.slot.mine .t{color:#1F4654}
+.slot{border:0;background:#F8FAFC;border-radius:14px}.slot.mine .t{color:#01463E}
 
 /* 불러오는 중 (홈과 같은 알약 모양) — <span class="isite-ld">불러오는 중</span> */
 .isite-ld{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 26px;border-radius:999px;font-size:13.5px;font-weight:600;color:#475569;white-space:nowrap;overflow:hidden;background:rgba(255,255,255,.92);border:1px solid rgba(15,23,42,.06);box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06)}
-.isite-ld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#CCE0E6}
-.isite-ld::before{content:"";position:absolute;bottom:0;left:0;width:40%;height:3px;border-radius:3px;background:#1F4654;z-index:1;animation:isiteld 1.4s ease-in-out infinite alternate}
+.isite-ld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#C8E1DC}
+.isite-ld::before{content:"";position:absolute;bottom:0;left:0;width:40%;height:3px;border-radius:3px;background:#01463E;z-index:1;animation:isiteld 1.4s ease-in-out infinite alternate}
 @keyframes isiteld{from{left:0}to{left:60%}}
 .isite-ld::after{left:22px;right:22px}.isite-ld::before{left:22px;width:calc(40% - 17.6px);animation-name:isiteld2}@keyframes isiteld2{from{left:22px}to{left:calc(60% - 4.4px)}}
 .isite-ld-wrap{display:flex;justify-content:center;align-items:center;padding:40px 0}
