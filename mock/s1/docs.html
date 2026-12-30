@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko" class="p-docs "><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>디자인 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#EDF6F2;--card:#fff;--text:#16211E;--sub:#47605A;--faint:#5C736C;--line:#D3E5E0;--line2:#A9CEC6;--hover:#E2F1ED;--red:#D92D20;--green:#12B76A;--amber:#F79009}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard,"Pretendard Variable",-apple-system,"Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all;font-size:14px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 24px}
+.top h1{margin:0;font-size:17px;font-weight:800}
+.top .site{color:var(--faint);font-size:13px}
+.top .sp{flex:1}
+.top .me{font-size:13px;color:var(--sub);white-space:nowrap}
+.top .me b{color:var(--text)}
+.btn{height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:9px;background:#fff;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px}
+.btn.danger{color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+main{max-width:1100px;margin:0 auto;padding:24px 24px 60px;display:flex;flex-direction:column;gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.box-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+.box-h h2{margin:0;font-size:15px;font-weight:700}
+.meta{font-size:12.5px;color:var(--faint)}
+.meta b{color:var(--red)}
+.form{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;align-self:flex-start;background:var(--hover);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;height:36px;padding:0 18px;border-radius:8px;font-weight:600;color:var(--sub);white-space:nowrap}
+.seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--sub)}
+.fields small{font-weight:400;color:var(--faint)}
+.fields input{height:40px;border:1px solid var(--line2);border-radius:9px;padding:0 12px;font-size:14.5px;background:#fff;min-width:0}
+.fields input:disabled{background:var(--hover);color:var(--sub)}
+.drop{border:1.5px dashed var(--line2);border-radius:12px;padding:28px 16px;text-align:center;color:var(--sub);cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.drop:hover,.drop.over{border-color:var(--text);background:#F5FAF7}
+.drop .ico{width:36px;height:36px;border-radius:50%;background:var(--hover);display:grid;place-items:center}
+.drop b{color:var(--text);font-size:14.5px}
+.drop span{font-size:12.5px;color:var(--faint)}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filter{display:flex;gap:8px}
+.filter input,.filter select{height:38px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font-size:14px;background:#fff;margin:0}
+.filter input{width:220px}
+.filter select{width:150px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:var(--sub);white-space:nowrap}
+.chip.on{background:var(--text);border-color:var(--text);color:#fff;font-weight:600}
+/* 목록: 컴퓨터는 표, 핸드폰은 카드 (값은 오른쪽 끝에 맞춤) */
+.list{width:100%;border-collapse:collapse;table-layout:fixed}
+.list th{font-size:12.5px;font-weight:600;color:var(--faint);padding:10px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.list td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;word-break:keep-all;overflow-wrap:normal}
+.list tr:last-child td{border-bottom:0}
+.list .nm{font-weight:700}
+.list .muted{color:var(--sub)}
+.tag{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dot.y{background:var(--amber)}.dot.g{background:var(--green)}
+.act{display:inline-flex;gap:4px 6px;flex-wrap:wrap;justify-content:center}
+.act .btn{white-space:nowrap}
+.empty{padding:40px 16px!important;color:var(--faint)}
+.hint{margin:0;padding:12px 20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);line-height:1.6}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#16211E;color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.loading{padding:60px 0;text-align:center;color:var(--faint)}
+@media (max-width:900px){.fields{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .top{padding:10px 16px}
+  .top .site{display:none}
+  main{padding:14px 12px 40px;gap:14px}
+  .box-h{padding:12px 16px}
+  .form{padding:14px 16px}
+  .seg{align-self:stretch}
+  .tools{flex-direction:column;align-items:stretch;width:100%}
+  .filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .filter input,.filter select{width:100%}
+  .list,.list tbody{display:block}
+  .list thead{display:none}
+  .list tr{display:block;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .list tr:last-child{border-bottom:0}
+  .list td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;border:0;text-align:right;min-height:28px}
+  .list td::before{content:attr(data-l);flex:none;color:var(--faint);font-size:12.5px;text-align:left}
+  .list td>*{margin-left:auto}
+  .list td.t{font-size:16px;font-weight:700;justify-content:flex-start;padding:0 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line);text-align:left}
+  .list td.t::before{content:none}
+  .list td.a{justify-content:flex-end;padding-top:8px}
+  .list td.a::before{content:none}
+  .list td.empty{display:block;text-align:center}
+  .list td.empty::before{content:none}
+}
+</style>
+<link rel="stylesheet" href="theme.css?1798592326">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;700;800&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="uni.css?1798592326">
+<style>:root{--ix:100.0000%}</style></head><body>
+<script type="application/json" id="views">[{"v": "n0", "t": "", "n": "", "alert": false, "html": "\n<div class=\"top\">\n  <h1>서류 제출함<\/h1><span class=\"site\">안양역 센트럴 아이파크 수자인<\/span>\n  <span class=\"sp\"><\/span>\n  <span class=\"me\" id=\"me\"><b>연습용<\/b> · 최고관리자<\/span>\n  <button class=\"btn sm\" id=\"logout\" style=\"display:none\">로그아웃<\/button>\n<\/div>\n<main id=\"view\"><section class=\"box\"><div class=\"box-h\"><h2>서류 올리기<\/h2><span class=\"meta\">사진 · PDF<\/span><\/div>\n      <div class=\"form\">\n        <div class=\"seg\" id=\"kind\"><button type=\"button\" class=\"on\" data-k=\"건강검진 결과서\">건강검진 결과서<\/button><button type=\"button\" class=\"\" data-k=\"MSDS\">MSDS<\/button><\/div>\n        <div class=\"fields\">\n          <label>협력회사<input id=\"org\" list=\"orgs\" placeholder=\"회사 이름\" value=\"\"><datalist id=\"orgs\"><option value=\"대한철근\"><\/option><option value=\"성진전기\"><\/option><\/datalist><\/label>\n          <label><span>근로자 이름 <small>(비우면 파일 이름)<\/small><\/span><input id=\"title\" placeholder=\"예: 홍길동\" value=\"\"><\/label>\n          <label><span>메모 <small>(선택)<\/small><\/span><input id=\"note\" placeholder=\"예: 배치전 검진\" value=\"\"><\/label>\n        <\/div>\n        <div class=\"drop\" id=\"drop\"><div class=\"ico\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#16211E\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 16V4M6 10l6-6 6 6M4 20h16\"><\/path><\/svg><\/div>\n          <b>건강검진 결과서 끌어다 놓기 또는 선택<\/b><span>여러 개 한꺼번에 가능 · 파일마다 1건씩 올라가요<\/span><\/div>\n      <\/div><\/section>\n    <section class=\"box\"><div class=\"box-h\"><div class=\"tools\">\n        <div class=\"filter\"><input id=\"q\" placeholder=\"이름·제품·회사 찾기\" value=\"\">\n          <select id=\"tab\"><option value=\"전체\" selected=\"\">모든 서류<\/option><option value=\"건강검진 결과서\">건강검진 결과서<\/option><option value=\"MSDS\">MSDS<\/option><\/select><\/div>\n        <div class=\"chips\"><button class=\"chip on\" data-org=\"전체\">전체<\/button><\/div>\n      <\/div><span class=\"meta\">0건<\/span><\/div>\n      <table class=\"list\"><colgroup><col style=\"width:10%\"><col style=\"width:11%\"><col style=\"width:11%\"><col style=\"width:15%\"><col style=\"width:14%\"><col style=\"width:9%\"><col style=\"width:9%\"><col style=\"width:21%\"><\/colgroup>\n      <thead><tr><th>제출일<\/th><th>협력회사<\/th><th>종류<\/th><th>이름·제품명<\/th><th>메모<\/th><th>올린 사람<\/th><th>확인<\/th><th><\/th><\/tr><\/thead><tbody>\n      <tr><td colspan=\"8\" class=\"empty\">접수된 서류 없음<\/td><\/tr>\n      <\/tbody><\/table>\n      <p class=\"hint\">건강검진 결과서는 <b>근로자 건강관리 → 검진결과 자동입력<\/b> 화면에서 [자동입력]으로 바로 읽을 수 있어요. 파일 원본은 구글 드라이브 <b>건강관리_제출서류<\/b> 폴더에 회사별로 저장돼요.<\/p>\n    <\/section><\/main>\n<div class=\"toast\" id=\"toast\"><\/div>\n<input type=\"file\" id=\"pick\" hidden=\"\" multiple=\"\" accept=\"image/*,application/pdf\">\n\n\n\n\n", "cls": ""}]</script><script type="application/json" id="imgs">[]</script>
+<script>
+var APP='docs',V=JSON.parse(document.getElementById('views').textContent),I=JSON.parse(document.getElementById('imgs').textContent),cur='';
+window.setLook=function(n){var h=document.documentElement;if(h.dataset.lk===String(n))return;h.dataset.lk=n;};
+setLook((/[?&]v=(\d)/.exec(location.search)||[])[1]||0);
+function wide(){return innerWidth>=580&&parent!==window&&parent.innerWidth>=821}
+function hub(){document.documentElement.classList.toggle('hubnav',wide());document.documentElement.classList.toggle('embed',parent!==window)}
+function menu(){var it=V.filter(function(x){return !x.hid&&x.t});if(it.length<2||APP==='mat')return;var c=V.filter(function(x){return x.v===cur})[0];
+  try{parent.postMessage({isite:'menu',app:APP,items:it.map(function(x){return {v:x.v,t:x.t,n:x.n,alert:x.alert}}),cur:c&&c.hid?c.back:cur},'*')}catch(e){}}
+function show(v){var x=V.filter(function(y){return y.v===v})[0];if(!x)return;var st=window.scrollY,keep=x.hid;cur=v;
+  document.body.className=x.cls||'';document.body.innerHTML=x.html.replace(/%%I(\d+)%%/g,function(m,i){return I[i]});if(!keep)scrollTo(0,0);menu()}
+document.addEventListener('click',function(e){var t=e.target,b=t.closest('[data-sv]');
+  if(t.closest('a'))e.preventDefault();
+  if(b){show(b.dataset.sv);return}
+  var x=V.filter(function(y){return y.v===cur})[0];
+  if(x&&x.hid){if(t.closest('.scrim,.x,#dX,[aria-label="닫기"]')||/^(닫기|취소|✕|×)$/.test((t.closest('button')||{textContent:''}).textContent.trim()))show(x.back);return}
+  var c=t.closest('.chip,.seg button');if(c){[].forEach.call(c.parentNode.children,function(y){if(y.matches('.chip,button'))y.classList.toggle('on',y===c)});return}
+  if(t.closest('tbody tr')&&V.some(function(y){return y.v==='dw'}))show('dw')});
+document.addEventListener('submit',function(e){e.preventDefault()});
+addEventListener('message',function(e){var d=e.data;if(!d||!d.isite)return;if(d.isite==='menuAsk')menu();if(d.isite==='go')show(d.view)});
+addEventListener('resize',hub);hub();show(V[0].v);
+</script></body></html>
