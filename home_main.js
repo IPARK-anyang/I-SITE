@@ -57,7 +57,7 @@ function digest(){
  INF={ppl:{n,u:'명',h:'출역',c:wait?late:'',by:ppl},
   pour:{n:pl.length,u:'곳',h:'콘크리트 타설',c:pl.length?pl.slice(0,3).join(', ')+(pl.length>3?' 외 '+(pl.length-3)+'곳':''):'금일 타설 없음',by:pour,go:['타설현황 열기','#pour']},
   hoist:{n:hn,u:'건',h:'호이스트 예약',c:hn?'':'금일 예약 없음',by:{},go:['예약현황 열기','#hoist']},
-  def:{n:dn,u:'건',h:'미조치 불량',c:dn?'':'미조치 불량 없음',by:def,go:['3D 공정 열기','#progress']},
+  def:{n:dn,u:'건',h:'미조치 불량',c:dn?'':'미조치 불량 없음',by:def,go:['3D 공정 현황 열기','#progress']},
   vul:{n:vn,u:'명',h:'취약근로자 출역',c:V?'':late,by:vb}};
  UNDER=Object.values(INF).some(i=>Object.values(i.by).flat().some(x=>x.fs.some(f=>f<0)));}
 /* ---------- 그리기 ---------- */
