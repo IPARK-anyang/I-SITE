@@ -43,27 +43,27 @@ const all=by=>Object.values(by).reduce((s,L)=>s+sum(L),0);
 function digest(){
  const w=J.work||{},rows=w.rows||[],at=r=>(r.locs||[]).map(loc).filter(Boolean).map(p=>[p[0],p[1]==null?[]:[p[1]]]);
  const ppl=share(rows.map(r=>({t:r.work||r.trade,n:r.n||0,at:at(r)}))),n=w.att!=null?w.att:rows.length?rows.reduce((s,r)=>s+(r.n||0),0):null;
- const wait=n==null,un=wait?0:n-all(ppl);
+ const wait=n==null;
  const pour={},seen={},pl=[];rows.filter(r=>/타설|콘크리트|레미콘/.test([r.work,r.trade,r.unit||''].join(' '))).forEach(r=>(r.locs||[]).map(loc).filter(Boolean).forEach(p=>{const k=p.join('|');if(seen[k])return;seen[k]=1;const nm=p[0]+'동'+(p[1]==null?'':' '+fls([p[1]]));pl.push(nm);(pour[p[0]]=pour[p[0]]||[]).push({t:'',fs:p[1]==null?[]:[p[1]],n:1})}));
  const def={},dk={};(J.defects||[]).forEach(x=>{const[id,f]=String(x.k).split('|');if(!DM[id])return;const k=id+'|'+f;if(!dk[k]){dk[k]={t:'',fs:[+f],n:0};(def[id]=def[id]||[]).push(dk[k])}dk[k].n++});
- const V=Array.isArray(w.vul)?w.vul:null,vb=V?share(V.map(g=>({t:g.t,org:g.org,n:g.n,at:(g.at||[]).filter(a=>DM[a[0]])}))):{},vn=V?V.reduce((s,g)=>s+g.n,0):null,vu=V?vn-all(vb):0;
+ const V=Array.isArray(w.vul)?w.vul:null,vb=V?share(V.map(g=>({t:g.t,org:g.org,n:g.n,at:(g.at||[]).filter(a=>DM[a[0]])}))):{},vn=V?V.reduce((s,g)=>s+g.n,0):null;
  const dn=(J.defects||[]).length,hn=J.hoist||0,late='아직 집계 전이에요';
- INF={ppl:{n,u:'명',h:'오늘 출역',c:wait?late:un>0?'위치 미정 '+un+'명':'',by:ppl},
+ INF={ppl:{n,u:'명',h:'오늘 출역',c:wait?late:'',by:ppl},
   pour:{n:pl.length,u:'곳',h:'콘크리트 타설',c:pl.length?pl.slice(0,3).join(', ')+(pl.length>3?' 외 '+(pl.length-3)+'곳':''):'오늘 타설이 없어요',by:pour,go:['타설현황 열기','#pour']},
   hoist:{n:hn,u:'건',h:'호이스트 예약',c:hn?'':'오늘 예약이 없어요',by:{},go:['예약 열기','#hoist']},
   def:{n:dn,u:'건',h:'미조치 불량',c:dn?'':'미조치 불량이 없어요',by:def,go:['3D 공정 열기','#progress']},
-  vul:{n:vn,u:'명',h:'오늘 나온 취약근로자',c:V?vu>0?'위치 미정 '+vu+'명':'':late,by:vb}};
+  vul:{n:vn,u:'명',h:'오늘 나온 취약근로자',c:V?'':late,by:vb}};
  UNDER=Object.values(INF).some(i=>Object.values(i.by).flat().some(x=>x.fs.some(f=>f<0)));}
 /* ---------- 그리기 ---------- */
 const tags=$('#hxTg');let TG=[];
 function build(){
  G.children.slice().forEach(m=>{G.remove(m);if(m.isInstancedMesh)m.dispose();m.material.dispose()});face=[];
- const V=mode==='vul',I=INF[mode]||{by:{}},data=I.by,hue=V?C.vul:C.main,see=mode==='ppl',F={};Object.keys(data).forEach(id=>F[id]=new Set(data[id].flatMap(x=>x.fs)));
+ const V=mode==='vul',I=INF[mode]||{by:{}},data=I.by,hue=V?C.vul:C.main,F={};Object.keys(data).forEach(id=>F[id]=new Set(data[id].flatMap(x=>x.fs)));
  const under=UNDER;
  plate.material.color.set(under?'#C4D7D4':C.ground);plate.material.transparent=under;plate.material.opacity=under?.36:1;plate.material.depthWrite=!under;plate.material.needsUpdate=true;ghost.material.color.set(C.slab);ghost.material.opacity=.15;
- let a=0,b=0;const base=new T.Color(C.tower),sl=new T.Color(C.slab),hc=new T.Color(hue),gr=new T.Color(C.ground),k=new T.Color();
- inst.forEach(o=>{const g=F[o.id]&&F[o.id].has(o.f),dim=sel&&sel!==o.id;if(o.f<0&&!under)return;k.copy(o.vd?sl:base);if(g)k.copy(hc);if(dim)k.lerp(gr,.75);
-  mx(o,g?.5:0,FH-(o.vd?0:.25));if(g||!see&&o.f>0){solid.setMatrixAt(a,M4);solid.setColorAt(a++,k)}else ghost.setMatrixAt(b++,M4)});
+ let a=0,b=0;const hc=new T.Color(hue),gr=new T.Color(C.ground),k=new T.Color();
+ inst.forEach(o=>{const g=F[o.id]&&F[o.id].has(o.f),dim=sel&&sel!==o.id;if(o.f<0&&!under)return;k.copy(hc);if(dim)k.lerp(gr,.75);
+  mx(o,g?.5:0,FH-(o.vd?0:.25));if(g){solid.setMatrixAt(a,M4);solid.setColorAt(a++,k)}else ghost.setMatrixAt(b++,M4)});
  solid.count=a;ghost.count=b;solid.instanceMatrix.needsUpdate=ghost.instanceMatrix.needsUpdate=true;if(solid.instanceColor)solid.instanceColor.needsUpdate=true;
  const act=Object.keys(data).filter(id=>sum(data[id])&&(!sel||sel===id));if(V&&act.length)crowd(act.map(id=>[...midRoof(DM[id]),1.15]),hue,'#FFFFFF');
  tags.innerHTML='<svg>'+Object.keys(DM).map(()=>'<line/>').join('')+'</svg>';const ln=tags.querySelectorAll('line');
@@ -73,7 +73,7 @@ function build(){
 const day=()=>{const d=new Date();return d.getMonth()+1+'월 '+d.getDate()+'일 '+'일월화수목금토'[d.getDay()]+'요일'};let WT='',WN='';
 function top(){$('#hxWx').innerHTML='<i style="font-style:normal">'+day()+(WT?' · ':'')+'</i>'+WT+WN;const m=$('#hxBig .wm');if(m)m.innerHTML=day()+(WT?' · ':'')+WT+WN}
 function left(){const b=$('#hxBig'),I=INF[mode],ok=state==='ok';b.classList.toggle('v',ok&&mode==='vul');b.classList.toggle('s',!!(ok&&sel));let h='<p class="wm"></p>';
- if(ok&&sel){const L=I.by[sel]||[],m={};L.forEach(x=>{const k=[fls(x.fs.slice()),esc(x.t)].filter(Boolean).join(' ')||'위치 미정';m[k]=(m[k]||0)+x.n});
+ if(ok&&sel){const L=I.by[sel]||[],m={};L.forEach(x=>{const k=[fls(x.fs.slice()),esc(x.t)].filter(Boolean).join(' ')||'–';m[k]=(m[k]||0)+x.n});
   h+=`<div class="n">${sum(L)}<small>${I.u}</small></div><h1>${sel}동 ${mode==='vul'?'취약근로자':I.h}</h1>`+(L.length?`<ul>${Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([k,n])=>`<li><span>${k}</span>${mode==='pour'?'':`<b>${n}${I.u}</b>`}</li>`).join('')}</ul>`:'')+`<div class="bt"><button type="button" data-all>전체 동 보기</button>${mode==='vul'&&L.length?'<button type="button" data-list>명단 보기</button>':''}</div>`}
  else if(ok){h+=`<div class="n">${I.n==null?'–':I.n.toLocaleString()+`<small>${I.u}</small>`}</div><h1>${I.h}</h1><p class="c">${I.c}</p>`+(mode==='vul'&&I.n?'<div class="bt"><button type="button" data-list>명단 보기</button></div>':I.go?`<div class="bt"><a href="${I.go[1]}">${I.go[0]}</a></div>`:'<div class="bt"></div>');const nt=J.conf&&J.conf.notice;if(nt)h+=`<p class="nt"><b>현장 공지</b>${esc(nt)}</p>`}
  else if(state==='load')h+='<h1>불러오는 중</h1>';else if(state==='login')h+='<h1>로그인하면 오늘 현황을 볼 수 있어요</h1><div class="bt"><a href="#progress">로그인</a></div>';else if(state==='err')h+='<h1>불러오지 못했어요</h1><div class="bt"><button type="button" data-re>다시 시도</button></div>';
@@ -83,10 +83,10 @@ const SC0=[-15,38,-2],SC=new T.Vector3(...SC0),to=new T.Vector3(...SC0);let ang=
 const pc=()=>innerWidth>820;
 /* 건물이 차지하는 자리를 재서 늘 가운데로. 회전·확대해도 따라감 (직접 옮긴 만큼은 그대로 둠) */
 const CN=[];Object.values(DM).forEach(d=>d.un.forEach(u=>{const c=Math.cos(u.r),s=Math.sin(u.r);[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([a,b])=>{const x=a*u.w/2,z=b*u.d/2;[u.top*FH+18,-BASE[d.id]*FH].forEach(y=>CN.push([u.x+x*c+z*s,y,u.z-x*s+z*c]))})}));
-const area=(w,h)=>pc()?[Math.min(w*.27,330),34,w-24,h-20]:[10,28,w-10,h-56];
+const area=(w,h)=>pc()?[Math.min(Math.max(w*.27,260),520),34,w-24,h-20]:[10,28,w-10,h-56];
 function span(a,e,r,h){const ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),k=h/2/Math.tan(cam.fov*Math.PI/360),b=[1e9,1e9,-1e9,-1e9];CN.forEach(p=>{const x=p[0]-SC0[0],y=p[1]-SC0[1],z=p[2]-SC0[2],q=Math.max(30,r-(x*ca*ce+y*se+z*sa*ce)),X=k*(x*sa-z*ca)/q,Y=-k*(y*ce-(x*ca+z*sa)*se)/q;b[0]=Math.min(b[0],X);b[1]=Math.min(b[1],Y);b[2]=Math.max(b[2],X);b[3]=Math.max(b[3],Y)});return b}
 let CX=0;
-function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;rn.setSize(w,h,false);cam.aspect=w/h;const A=area(w,h);let lo=200,hi=4000;for(let i=0;i<24;i++){const m=(lo+hi)/2,b=span(-.75,.5,m,h);if(b[2]-b[0]<=A[2]-A[0]&&b[3]-b[1]<=A[3]-A[1])hi=m;else lo=m}rad=hi;const b=span(-.75,.5,rad,h);CX=Math.max(w/2,A[0]+(b[2]-b[0])/2);cam.far=hi*3+500;dirty=3}
+function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;rn.setSize(w,h,false);cam.aspect=w/h;const A=area(w,h);let lo=200,hi=4000;for(let i=0;i<24;i++){const m=(lo+hi)/2,b=span(-.75,.5,m,h);if(b[2]-b[0]<=A[2]-A[0]&&b[3]-b[1]<=A[3]-A[1])hi=m;else lo=m}rad=hi;const b=span(-.75,.5,rad,h);CX=(A[0]+A[2])/2;cam.far=hi*3+500;dirty=3}
 function center(){const w=host.clientWidth,h=host.clientHeight,A=area(w,h),b=span(ang,el,rad*zf,h);cam.setViewOffset(w,h,w/2+(b[0]+b[2])/2-CX,h/2+(b[1]+b[3])/2-(A[1]+A[3])/2,w,h)}
 new ResizeObserver(size).observe(host);
 const cv=rn.domElement,zc=v=>Math.min(1.6,Math.max(.3,v)),hyp=()=>{const[a,b]=[...PT.values()];return[Math.hypot(a[0]-b[0],a[1]-b[1]),(a[0]+b[0])/2,(a[1]+b[1])/2]};
@@ -130,7 +130,7 @@ function win(h,b){M.innerHTML=`<div class="in" role="dialog" aria-modal="true" a
 M.addEventListener('click',e=>{if(e.target===M)shut()});addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 const firm=o=>esc(String(o||'').replace(/\(주\)|㈜|주식회사/g,'').trim()),job=t=>esc(t).replace(/시스템(?=서포트)/,'시스템<wbr>').replace(/-/,'-<wbr>');
 function list(){const L=sel?(INF.vul.by[sel]||[]).map(g=>({...g,at:[[sel,g.fs]]})):J.work.vul;
- win((sel?sel+'동 ':'')+'취약근로자 '+(sel?sum(L):INF.vul.n)+'명','<div class="sc"><table><thead><tr><th>직종</th><th>회사</th><th>위치</th><th>인원</th></tr></thead><tbody>'+L.map(g=>`<tr><td>${job(g.t)}</td><td>${firm(g.org)}</td><td>${(g.at||[]).length?g.at.map(a=>`<i>${esc(a[0])}동</i> <i>${fls((a[1]||[]).slice())}</i>`).join('<br>'):'위치 미정'}</td><td>${g.n}명</td></tr>`).join('')+'</tbody></table></div><a class="go" href="#health">근로자 건강관리 열기</a>');
+ win((sel?sel+'동 ':'')+'취약근로자 '+(sel?sum(L):INF.vul.n)+'명','<div class="sc"><table><thead><tr><th>직종</th><th>회사</th><th>위치</th><th>인원</th></tr></thead><tbody>'+L.map(g=>`<tr><td>${job(g.t)}</td><td>${firm(g.org)}</td><td>${(g.at||[]).length?g.at.map(a=>`<i>${esc(a[0])}동</i> <i>${fls((a[1]||[]).slice())}</i>`).join('<br>'):'–'}</td><td>${g.n}명</td></tr>`).join('')+'</tbody></table></div><a class="go" href="#health">근로자 건강관리 열기</a>');
  M.querySelector('.go').onclick=shut;M.querySelectorAll('td').forEach(d=>{for(let f=13;f>10&&d.scrollWidth>d.clientWidth;)d.style.fontSize=--f+'px'})}
 function setup(){const c=J.conf||{};win('홈 설정','<label>현장 공지<textarea rows="2" maxlength="80" placeholder="현장 공지 입력"></textarea></label><p class="er"></p><button type="button" class="go">저장</button>');const x=M.querySelector('textarea'),b=M.querySelector('.go'),er=M.querySelector('.er');x.value=c.notice||'';x.focus();
  b.onclick=async()=>{b.disabled=true;er.textContent='';try{const j=await post({action:'homeSet',token:tok(),end:c.end||'',safe:c.safe||'',notice:x.value});if(!j.ok)throw new Error(j.error||'');put(j);shut()}catch(e){er.textContent=e.message||'저장하지 못했어요'}finally{b.disabled=false}}}
