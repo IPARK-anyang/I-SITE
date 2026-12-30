@@ -54,11 +54,11 @@ function digest(){
  const def={},dk={};(J.defects||[]).forEach(x=>{const[id,f]=String(x.k).split('|');if(!DM[id])return;const k=id+'|'+f;if(!dk[k]){dk[k]={t:'',fs:[+f],n:0};(def[id]=def[id]||[]).push(dk[k])}dk[k].n++});
  const V=Array.isArray(w.vul)?w.vul:null,vb=V?share(V.map(g=>({t:g.t,org:g.org,n:g.n,at:(g.at||[]).filter(a=>DM[a[0]])}))):{},vn=V?V.reduce((s,g)=>s+g.n,0):null;
  const dn=(J.defects||[]).length,hn=J.hoist||0,late='금일 집계 전';
- INF={ppl:{n,u:'명',h:'금일 출역',c:wait?late:'',by:ppl},
-  pour:{n:pl.length,u:'곳',h:'금일 콘크리트 타설',c:pl.length?pl.slice(0,3).join(', ')+(pl.length>3?' 외 '+(pl.length-3)+'곳':''):'금일 타설 없음',by:pour,go:['타설현황 열기','#pour']},
-  hoist:{n:hn,u:'건',h:'금일 호이스트 예약',c:hn?'':'금일 예약 없음',by:{},go:['예약현황 열기','#hoist']},
+ INF={ppl:{n,u:'명',h:'출역',c:wait?late:'',by:ppl},
+  pour:{n:pl.length,u:'곳',h:'콘크리트 타설',c:pl.length?pl.slice(0,3).join(', ')+(pl.length>3?' 외 '+(pl.length-3)+'곳':''):'금일 타설 없음',by:pour,go:['타설현황 열기','#pour']},
+  hoist:{n:hn,u:'건',h:'호이스트 예약',c:hn?'':'금일 예약 없음',by:{},go:['예약현황 열기','#hoist']},
   def:{n:dn,u:'건',h:'미조치 불량',c:dn?'':'미조치 불량 없음',by:def,go:['3D 공정 열기','#progress']},
-  vul:{n:vn,u:'명',h:'금일 취약근로자 출역',c:V?'':late,by:vb}};
+  vul:{n:vn,u:'명',h:'취약근로자 출역',c:V?'':late,by:vb}};
  UNDER=Object.values(INF).some(i=>Object.values(i.by).flat().some(x=>x.fs.some(f=>f<0)));}
 /* ---------- 그리기 ---------- */
 const tags=$('#hxTg');let TG=[];
@@ -81,8 +81,8 @@ function top(){$('#hxWx').innerHTML='<i style="font-style:normal">'+day()+(WT?' 
 function left(){const b=$('#hxBig'),I=INF[mode],ok=state==='ok';b.classList.toggle('v',ok&&mode==='vul');b.classList.toggle('s',!!(ok&&sel));let h='<p class="wm"></p>';
  if(ok&&sel){const L=I.by[sel]||[],m={};L.forEach(x=>{const k=[fls(x.fs.slice()),esc(x.t)].filter(Boolean).join(' ')||'–';m[k]=(m[k]||0)+x.n});
   h+=`<div class="n">${sum(L)}<small>${I.u}</small></div><h1>${sel}동 ${mode==='vul'?'취약근로자':I.h}</h1>`+(L.length?`<ul>${Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([k,n])=>`<li><span>${k}</span>${mode==='pour'?'':`<b>${n}${I.u}</b>`}</li>`).join('')}</ul>`:'')+`<div class="bt"><button type="button" data-all>전체 동 보기</button>${mode==='vul'&&L.length?'<button type="button" data-list>명단 보기</button>':''}</div>`}
- else if(ok){h+=`<div class="n">${I.n==null?'–':I.n.toLocaleString()+`<small>${I.u}</small>`}</div><h1>${I.h}</h1><p class="c">${I.c}</p>`+(mode==='vul'&&I.n?'<div class="bt"><button type="button" data-list>명단 보기</button></div>':I.go?`<div class="bt"><a href="${I.go[1]}">${I.go[0]}</a></div>`:'<div class="bt"></div>');const nt=J.conf&&J.conf.notice;if(nt)h+=`<p class="nt"><b>현장 공지</b>${esc(nt)}</p>`}
- else if(state==='load')h+='<h1>불러오는 중</h1>';else if(state==='login')h+='<h1>로그인 후 금일 현황 확인</h1><div class="bt"><a href="#progress">로그인</a></div>';else if(state==='err')h+='<h1>불러오기 실패</h1><div class="bt"><button type="button" data-re>다시 시도</button></div>';
+ else if(ok){h+=`<div class="n">${I.n==null?'–':I.n.toLocaleString()+`<small>${I.u}</small>`}</div><h1>${I.h}</h1>`+(mode==='vul'&&I.n?'<div class="bt"><button type="button" data-list>명단 보기</button></div>':I.go?`<div class="bt"><a href="${I.go[1]}">${I.go[0]}</a></div>`:'<div class="bt"></div>');const nt=J.conf&&J.conf.notice;if(nt)h+=`<p class="nt"><b>현장 공지</b>${esc(nt)}</p>`}
+ else if(state==='load')h+='<span class="isite-ld hx-ld">불러오는 중</span>';else if(state==='login')h+='<h1>로그인 후 현황 확인</h1><div class="bt"><a href="#progress">로그인</a></div>';else if(state==='err')h+='<h1>불러오기 실패</h1><div class="bt"><button type="button" data-re>다시 시도</button></div>';
  b.innerHTML=h;top();$('#hxPick').innerHTML=ok?Object.keys(MODE).map(k=>`<button type="button" data-m="${k}" class="${k===mode?'on':''}">${MODE[k]}</button>`).join(''):''}
 /* ---------- 움직이기 ---------- */
 const SC0=[-15,38,-2],SC=new T.Vector3(...SC0),to=new T.Vector3(...SC0);let ang=-.75,el=.5,zf=1,aG=ang,eG=el,zG=1,rad=600,dirty=3,PT=new Map(),dr=null,moved=0;
