@@ -1,4 +1,5 @@
 
+@media(min-width:821px){html.B body:not(.in-app) .nav .dl{display:none!important}}
 @media(min-width:821px){
 /* 2 이 부서만 */
 .S2 .L-x{}
