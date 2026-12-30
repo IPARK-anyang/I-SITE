@@ -6,7 +6,7 @@ const API='https://script.google.com/macros/s/AKfycbx0d1rZZiEHLFc05T1YC1nVt3gAEJ
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const C={bg:'#EEF4F3',ink:'#12201F',sub:'#4C5F5E',main:'#0B6B6B',tower:'#C6DAD8',slab:'#8AA3A1',ground:'#DBE7E5',vul:'#D9481F'};
 const DEPT=[['health','보건'],['safe','안전'],['quality','품질'],['gongmu','공무'],['build','건축'],['cash','출납'],['manage','관리'],['partner','협력회사']];
-const progs=n=>{const g=GROUPS.find(x=>x.name===n),a=g?g.ids.slice():[];if(n==='건축')a.push('progress');return a};
+const progs=n=>{const g=GROUPS.find(x=>x.name===n);return g?g.ids:[]};
 /* ---------- 3D : 동 배치 ---------- */
 const BASE={101:3,102:3,103:3,104:3,201:4,202:4,203:4,204:4};   /* 지하 층수 */
 const R=(a,b,c,d,u,x)=>({cx:(a+c)/2,cy:(b+d)/2,w:c-a,d:d-b,rot:0,u,x:x||((c-a)>=(d-b)?'w':'d')}),RR=(cx,cy,w,d,rot,u)=>({cx,cy,w,d,rot,u,x:'w'}),RV=(...a)=>Object.assign(R(...a),{rev:1}),U=(top,bot,skip)=>({top,bot,skip:skip||[]}),S5=[18,19];
@@ -53,7 +53,7 @@ function digest(){
   hoist:{n:hn,u:'건',h:'호이스트 예약',c:hn?'':'오늘 예약이 없어요',by:{},go:['예약 열기','#hoist']},
   def:{n:dn,u:'건',h:'미조치 불량',c:dn?'':'미조치 불량이 없어요',by:def,go:['3D 공정 열기','#progress']},
   vul:{n:vn,u:'명',h:'오늘 나온 취약근로자',c:V?vu>0?'위치 미정 '+vu+'명':'':late,by:vb}};
- UNDER=Object.values(INF).some(i=>Object.values(i.by).flat().some(x=>x.fs.some(f=>f<0)));const y=UNDER?31:38;if(SC0[1]!==y){SC0[1]=y;to.y=SC.y=y;size()}}
+ UNDER=Object.values(INF).some(i=>Object.values(i.by).flat().some(x=>x.fs.some(f=>f<0)));}
 /* ---------- 그리기 ---------- */
 const tags=$('#hxTg');let TG=[];
 function build(){
@@ -75,13 +75,19 @@ function top(){$('#hxWx').innerHTML='<i style="font-style:normal">'+day()+(WT?' 
 function left(){const b=$('#hxBig'),I=INF[mode],ok=state==='ok';b.classList.toggle('v',ok&&mode==='vul');b.classList.toggle('s',!!(ok&&sel));let h='<p class="wm"></p>';
  if(ok&&sel){const L=I.by[sel]||[],m={};L.forEach(x=>{const k=[fls(x.fs.slice()),esc(x.t)].filter(Boolean).join(' ')||'위치 미정';m[k]=(m[k]||0)+x.n});
   h+=`<div class="n">${sum(L)}<small>${I.u}</small></div><h1>${sel}동 ${mode==='vul'?'취약근로자':I.h}</h1>`+(L.length?`<ul>${Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([k,n])=>`<li><span>${k}</span>${mode==='pour'?'':`<b>${n}${I.u}</b>`}</li>`).join('')}</ul>`:'')+`<div class="bt"><button type="button" data-all>전체 동 보기</button>${mode==='vul'&&L.length?'<button type="button" data-list>명단 보기</button>':''}</div>`}
- else if(ok){h+=`<div class="n">${I.n==null?'–':I.n.toLocaleString()+`<small>${I.u}</small>`}</div><h1>${I.h}</h1><p class="c">${I.c}</p>`+(mode==='vul'&&I.n?'<div class="bt"><button type="button" data-list>명단 보기</button></div>':I.go?`<div class="bt"><a href="${I.go[1]}">${I.go[0]}</a></div>`:'');const nt=J.conf&&J.conf.notice;if(nt&&mode==='ppl')h+=`<p class="nt"><b>현장 공지</b>${esc(nt)}</p>`}
+ else if(ok){h+=`<div class="n">${I.n==null?'–':I.n.toLocaleString()+`<small>${I.u}</small>`}</div><h1>${I.h}</h1><p class="c">${I.c}</p>`+(mode==='vul'&&I.n?'<div class="bt"><button type="button" data-list>명단 보기</button></div>':I.go?`<div class="bt"><a href="${I.go[1]}">${I.go[0]}</a></div>`:'<div class="bt"></div>');const nt=J.conf&&J.conf.notice;if(nt)h+=`<p class="nt"><b>현장 공지</b>${esc(nt)}</p>`}
  else if(state==='load')h+='<h1>불러오는 중</h1>';else if(state==='login')h+='<h1>로그인하면 오늘 현황을 볼 수 있어요</h1><div class="bt"><a href="#progress">로그인</a></div>';else if(state==='err')h+='<h1>불러오지 못했어요</h1><div class="bt"><button type="button" data-re>다시 시도</button></div>';
  b.innerHTML=h;top();$('#hxPick').innerHTML=ok?Object.keys(MODE).map(k=>`<button type="button" data-m="${k}" class="${k===mode?'on':''}">${MODE[k]}</button>`).join(''):''}
 /* ---------- 움직이기 ---------- */
 const SC0=[-15,38,-2],SC=new T.Vector3(...SC0),to=new T.Vector3(...SC0);let ang=-.75,el=.5,zf=1,aG=ang,eG=el,zG=1,rad=600,dirty=3,PT=new Map(),dr=null,moved=0;
 const pc=()=>innerWidth>820;
-function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;rn.setSize(w,h,false);cam.aspect=w/h;const L=pc()?Math.min(w*.27,330):0,fw=w-L-(pc()?24:8),fh=h-(pc()?72:44);rad=(UNDER?1.06:1)*Math.max(107*h/(fh*.249)/(pc()?1.1:1),124*h/(fw*.249)/(pc()?1.28:1.12));cam.setViewOffset(w,h,-(L/2),pc()?2:-12,w,h);cam.updateProjectionMatrix();dirty=3}
+/* 건물이 차지하는 자리를 재서 늘 가운데로. 회전·확대해도 따라감 (직접 옮긴 만큼은 그대로 둠) */
+const CN=[];Object.values(DM).forEach(d=>d.un.forEach(u=>{const c=Math.cos(u.r),s=Math.sin(u.r);[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([a,b])=>{const x=a*u.w/2,z=b*u.d/2;[u.top*FH+18,-BASE[d.id]*FH].forEach(y=>CN.push([u.x+x*c+z*s,y,u.z-x*s+z*c]))})}));
+const area=(w,h)=>pc()?[Math.min(w*.27,330),34,w-24,h-20]:[10,28,w-10,h-56];
+function span(a,e,r,h){const ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),k=h/2/Math.tan(cam.fov*Math.PI/360),b=[1e9,1e9,-1e9,-1e9];CN.forEach(p=>{const x=p[0]-SC0[0],y=p[1]-SC0[1],z=p[2]-SC0[2],q=Math.max(30,r-(x*ca*ce+y*se+z*sa*ce)),X=k*(x*sa-z*ca)/q,Y=-k*(y*ce-(x*ca+z*sa)*se)/q;b[0]=Math.min(b[0],X);b[1]=Math.min(b[1],Y);b[2]=Math.max(b[2],X);b[3]=Math.max(b[3],Y)});return b}
+let CX=0;
+function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;rn.setSize(w,h,false);cam.aspect=w/h;const A=area(w,h);let lo=200,hi=4000;for(let i=0;i<24;i++){const m=(lo+hi)/2,b=span(-.75,.5,m,h);if(b[2]-b[0]<=A[2]-A[0]&&b[3]-b[1]<=A[3]-A[1])hi=m;else lo=m}rad=hi;const b=span(-.75,.5,rad,h);CX=Math.max(w/2,A[0]+(b[2]-b[0])/2);cam.far=hi*3+500;dirty=3}
+function center(){const w=host.clientWidth,h=host.clientHeight,A=area(w,h),b=span(ang,el,rad*zf,h);cam.setViewOffset(w,h,w/2+(b[0]+b[2])/2-CX,h/2+(b[1]+b[3])/2-(A[1]+A[3])/2,w,h)}
 new ResizeObserver(size).observe(host);
 const cv=rn.domElement,zc=v=>Math.min(1.6,Math.max(.3,v)),hyp=()=>{const[a,b]=[...PT.values()];return[Math.hypot(a[0]-b[0],a[1]-b[1]),(a[0]+b[0])/2,(a[1]+b[1])/2]};
 function pan(dx,dy){const k=rad*zf*.5/host.clientHeight;to.x+=(-Math.sin(ang)*dx-Math.cos(ang)*dy)*k;to.z+=(Math.cos(ang)*dx-Math.sin(ang)*dy)*k;to.x=Math.max(-110,Math.min(90,to.x));to.z=Math.max(-70,Math.min(70,to.z));dirty=3}
@@ -95,7 +101,7 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 function pickDong(id){sel=id&&id!==sel&&state==='ok'?id:null;build()}
 const V3=new T.Vector3();function proj(x,y,z){V3.set(x,y,z).project(cam);return[(V3.x+1)/2*host.clientWidth,(1-V3.y)/2*host.clientHeight]}
 function frame(){const mv=Math.abs(aG-ang)+Math.abs(eG-el)+Math.abs(zG-zf)+SC.distanceTo(to)*.05>.0008;if(!mv&&dirty<=0)return;dirty--;ang+=(aG-ang)*.2;el+=(eG-el)*.2;zf+=(zG-zf)*.2;SC.lerp(to,.2);
- const r=rad*zf;cam.position.set(SC.x+Math.cos(ang)*Math.cos(el)*r,SC.y+Math.sin(el)*r,SC.z+Math.sin(ang)*Math.cos(el)*r);cam.lookAt(SC);cam.updateMatrixWorld();
+ const r=rad*zf;center();cam.position.set(SC.x+Math.cos(ang)*Math.cos(el)*r,SC.y+Math.sin(el)*r,SC.z+Math.sin(ang)*Math.cos(el)*r);cam.lookAt(SC);cam.updateMatrixWorld();
  const dx=Math.cos(ang),dz=Math.sin(ang),yaw=Math.atan2(dx,dz);face.forEach(f=>f(yaw,dx,dz));rn.render(sc,cam);
  const hr=host.getBoundingClientRect(),nr=pc()?[...document.querySelectorAll('#hxBig .n,#hxBig h1,#hxBig .c,#hxBig .nt,#hxBig ul,#hxBig .bt')].map(e=>e.getBoundingClientRect()):[],W0=host.clientWidth,L=TG.map(t=>{if(!t.w){t.w=t.e.offsetWidth;t.h=t.e.offsetHeight}const[x,y]=proj(t.x,t.y,t.z);return{t,ax:x,ay:y,x:Math.min(W0-4-t.w,Math.max(4,x-t.w/2)),y:y-t.h-6}}).sort((a,b)=>b.y-a.y);
  L.forEach((a,i)=>{for(let k=0;k<6;k++){let hit=0;for(let j=0;j<i;j++){const b=L[j];if(a.x<b.x+b.t.w+4&&a.x+a.t.w+4>b.x&&a.y<b.y+b.t.h+3&&a.y+a.t.h+3>b.y){a.y=b.y-a.t.h-4;hit=1}}if(!hit)break}
@@ -141,5 +147,5 @@ const MQ=matchMedia('(max-width:820px)'),ut=()=>{(MQ.matches?$('#hxHome'):$('#hx
 build();size();page();load();wx();wrn();document.fonts&&document.fonts.ready.then(()=>{TG.forEach(t=>t.w=0);size()});
 addEventListener('hashchange',()=>{page();if(homeOn()&&Date.now()-last>60000)load()});addEventListener('storage',e=>{if(e.key==='build.token')load()});
 setInterval(()=>{if(homeOn())load()},5*60000);setInterval(()=>{if(homeOn())wx()},15*60000);setInterval(()=>{if(homeOn())wrn()},5*60000);
-window.HX={frame,put,off,list,get s(){return{mode,sel,state,INF}}};
+window.HX={frame,span:()=>{const w=host.clientWidth,h=host.clientHeight,b=span(ang,el,rad*zf,h),v=cam.view;return[b[0]+w/2-v.offsetX,b[2]+w/2-v.offsetX,b[1]+h/2-v.offsetY,b[3]+h/2-v.offsetY,w,h].map(Math.round)},put,off,list,get s(){return{mode,sel,state,INF}}};
 }
