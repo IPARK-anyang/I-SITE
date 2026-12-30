@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-:root{--bg:#F5F6F8;--card:#fff;--text:#111418;--sub:#5B6472;--faint:#8A929E;--line:#E6E8EC;--line2:#D5D9E0;--hover:#F1F3F6;--acc:#1E3A5F;--acc-soft:#E8EDF3;--warn:#B54708;--warn-soft:#FEF0C7}
+:root{--bg:#F2F7F9;--card:#fff;--text:#111418;--sub:#5B6472;--faint:#8A929E;--line:#E6E8EC;--line2:#D5D9E0;--hover:#F1F3F6;--acc:#1F4654;--acc-soft:#E3EEF2;--warn:#B54708;--warn-soft:#FEF0C7}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
@@ -20,13 +20,13 @@ h1{font-size:19px;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
 .lead{margin:0 0 16px;font-size:13.5px;color:var(--sub);line-height:1.55}
 .box{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .box h3{margin:0 0 10px;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px}
-.box h3 .no{width:22px;height:22px;border-radius:7px;background:var(--text);color:#fff;font-size:12px;display:grid;place-items:center}
+.box h3 .no{width:22px;height:22px;border-radius:7px;background:var(--acc);color:#fff;font-size:12px;display:grid;place-items:center}
 .drop{border:2px dashed var(--line2);border-radius:12px;padding:18px 10px;text-align:center;font-size:13px;color:var(--sub);cursor:pointer;line-height:1.6}
 .drop b{display:block;color:var(--text);font-size:14px}
 .drop.on{border-color:var(--acc);background:var(--acc-soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line2);background:#fff;font-size:13.5px;font-weight:600;white-space:nowrap}
 .btn:hover{background:var(--hover)}
-.btn.p{background:var(--text);border-color:var(--text);color:#fff}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.a{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.block{width:100%}
 .btn:disabled{opacity:.45;cursor:default}
@@ -36,7 +36,7 @@ h1{font-size:19px;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
 .st.err{color:#B42318}
 .cats{display:flex;flex-direction:column;gap:6px}
 .cat{display:grid;grid-template-columns:16px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:600}
-.cat.on{border-color:var(--text);box-shadow:0 0 0 1px var(--text) inset}
+.cat.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
 .cat .dot{width:14px;height:14px;border-radius:50%}
 .cat .n{font-weight:800;font-size:15px;min-width:26px;text-align:center}
 .cat .x{border:0;background:none;color:var(--faint);font-size:15px;padding:0 2px}
@@ -57,7 +57,7 @@ input[type=text],input[type=number]{width:100%;height:36px;border:1px solid var(
 .bar .pg{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
 .mode{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
 .mode button{border:0;background:#fff;height:34px;padding:0 12px;font-size:13px;font-weight:600;white-space:nowrap}
-.mode button.on{background:var(--text);color:#fff}
+.mode button.on{background:var(--acc);color:#fff}
 .stage-wrap{flex:1;position:relative;overflow:hidden;background:#E9ECF0;touch-action:none;cursor:crosshair}
 .stage-wrap.pan{cursor:grab}
 .stage{position:absolute;left:0;top:0;transform-origin:0 0}
