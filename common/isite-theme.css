@@ -72,6 +72,7 @@ td{border-bottom-color:rgba(15,23,42,.05)}
 }
 
 /* ===== 흰색·라벤더 카드 모양 (2026-12-30) ===== */
+@media screen{
 /* 프로그램 화면을 홈과 같은 모양으로 (청록 바탕 · 큰 숫자 · 밑줄 탭 · 얇은 선) */
 html:root{--bg:#FBF8F6;--soft:#FBF8F6;--hover:#ECF0FA;--line:#E3E7EF;--line2:#8EA2CA;--text:#27314A;--sub:#5B6275;--faint:#656C7E;--mute:#656C7E;--red:#C0402F;--orange:#C0402F;--navy:#4F6BAA;--navySoft:#ECF0FA;--navy-soft:#ECF0FA;--acc:#4F6BAA;--acc-soft:#ECF0FA;--acct:#ECF0FA;--desk:#FBF8F6}
 @media screen{
@@ -223,3 +224,4 @@ html:has(#cGap),html:has(#kCheck),html:has(#gapBody){--id:block;--ix:85.7143%;--
 html:has(#dPick),html:has(#cUnit){--id:block;--ix:57.1429%;--ip:84px;--iq:68px;--ipm:68px;--iqm:56px}
 html:has(#orgs){--id:block;--ix:100.0000%;--ip:84px;--iq:68px;--ipm:68px;--iqm:56px}
 html.hubnav:has(#lbImg) .top h1{display:block!important}
+}
