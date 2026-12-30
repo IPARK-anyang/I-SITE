@@ -95,7 +95,7 @@ html body .cards .card>:not(.num):not(.lab){order:2;color:#5B6275}
 html body .cards .card .dot{display:none}
 html body .cards .card:has(.dot.r) .num{color:#C0402F}
 /* 상자 · 표 */
-html body :is(.box,.card:not(.cards>.card)){border:0;border-radius:4px;box-shadow:none}
+html body :is(.box,.card:not(.cards>.card):not(:where(.front,.back))){border:0;border-radius:4px;box-shadow:none}
 html body .box-h{padding:16px 20px;border-bottom:1px solid #E3E7EF}
 html body .box-h h2{font-size:18px;font-weight:700;letter-spacing:-.02em}
 html body .box-h .meta{color:#5B6275}
@@ -167,7 +167,7 @@ html body .cards{gap:16px}
 html body .cards .card{padding:20px 22px 18px;border:0!important;border-radius:var(--r);background:var(--paper);box-shadow:var(--sh)}
 html body .cards .card.on{box-shadow:var(--sh),inset 0 0 0 2px #4F6BAA}
 html body .cards .card .num{font-size:44px}
-html body :is(.box,.card:not(.cards>.card)){border-radius:var(--r);background:var(--paper);box-shadow:var(--sh)}
+html body :is(.box,.card:not(.cards>.card):not(:where(.front,.back))){border-radius:var(--r);background:var(--paper);box-shadow:var(--sh)}
 html body .box-h{padding:18px 22px}
 html body .btn{border-radius:var(--rb);background:#ECF0FA;color:#405584}
 html body .btn:is(.primary,.pri,.p,.navy,.black,.yel){color:#fff}
