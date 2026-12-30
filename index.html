@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* 속도: 홈 3D 자료를 화면 그리기 전에 미리 부탁해 둠 */(function(){try{var k=localStorage.getItem('build.token');if(k)window.__hmPre={k:k,p:fetch('https://script.google.com/macros/s/AKfycbx0d1rZZiEHLFc05T1YC1nVt3gAEJ3eFDjJKP4n9ufYfgINZP8nyUi7BGvyQgu-sjgwhA/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'home',token:k})}).then(function(r){return r.json()})};if(window.__hmPre)window.__hmPre.p.catch(function(){})}catch(e){}})()</script>
-<script>document.documentElement.classList.add(/^#(?!home$|dept-)./.test(location.hash)||/[?&]app=/.test(location.search)?'L':'B')</script>
+<script>document.documentElement.classList.add('B','T')</script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"><link rel="modulepreload" href="home_main.js?v=6"><link rel="preload" as="image" href="home_ic.webp?v=2"><link rel="stylesheet" href="home_main.css?v=5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>스마트 현장관리 · 안양역 센트럴 아이파크 수자인</title>
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --bg:#F5F6F8;--card:#fff;--text:#111418;--sub:#5B6472;--faint:#8A929E;
+  --bg:#FBF8F6;--card:#fff;--text:#111418;--sub:#5B6472;--faint:#8A929E;
   --line:#E6E8EC;--line2:#D5D9E0;--hover:#F1F3F6;--side:232px;
 }
 *{box-sizing:border-box}
@@ -700,12 +700,20 @@ addEventListener('hashchange',function(){at();setTimeout(at,0)});at()})()</scrip
 .L .nav .dg,.L .nav a[data-id=home],.L .nav a[data-id=home]:hover{margin:0 0 10px!important}
 .L .nav .dl{padding:0 0 14px 32px}.L .nav .dl .sub button{min-height:44px!important}.L .nav .dl>a,.L .nav .dl>a:hover{margin:0 0 6px!important}
 /* 부서 안 프로그램: 머리줄 아래 한 줄 */
+.T .nav .dl.on{display:none;padding:0}
+.T body.in-app .nav .dl.on{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 8px;position:fixed;top:64px;left:var(--tl,0);right:0;padding:8px 32px;background:var(--pg);z-index:11}
+.T .nav .dl>a,.T .nav .dl>a:hover{margin:0!important;padding:0 18px!important;border-radius:999px!important;background:var(--paper);white-space:nowrap}
+.T .nav .dl>a.on{background:#4F6BAA!important}
+.T .nav .dl .sub{order:2;width:100%;display:none;margin:0!important;padding:0!important;border:0!important}.T .nav .dl .sub.on{display:flex!important;flex-direction:row;flex-wrap:wrap;gap:0 24px}
+.T .nav .dl .sub button{width:auto!important;min-height:44px!important;padding:0 4px!important;min-width:44px;justify-content:center;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent!important}.T .nav .dl .sub button.on{border-bottom-color:#4F6BAA!important}.T .nav .dl .sub small{display:none}
+.T body.in-app .app{padding-top:var(--th,124px)!important}
+.T .side-foot{display:none!important}
+.T .nav .dg:has(+.dl.on){background:#ECF0FA!important;color:#405584!important}
 /* 아래 메뉴 */
 .B body .main{margin-left:0!important}
 .B body .side,.B body:not(.in-app) .side,.B body.in-app .side{top:auto!important;bottom:0;left:0;right:0;width:auto;height:92px;overflow:visible}
 .B .nav{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;max-width:1240px;width:100%;margin:0 auto;padding:8px 16px!important;overflow:visible!important;height:92px;flex:none!important}
 .B .nav .dg,.B .nav a[data-id=home],.B .nav a[data-id=home]:hover{flex-direction:column;justify-content:center;gap:0;height:76px!important;padding:0!important;font-size:14px!important}
-.B .nav .dl{display:none!important}
 .B .hx{padding-bottom:92px}.B body.in-app .app{padding-bottom:92px}
 /* 위 메뉴 */
 /* 얇은 왼쪽 메뉴 */
@@ -717,7 +725,7 @@ html .hx .big:not(.v) .n{color:#27314A!important}
 .nav a[data-id=home] .ic{background:var(--h2) 0 0/200% 100% no-repeat!important}
 #fb a>svg{padding:0!important;background:var(--h2) 0 0/200% 100% no-repeat}#fb a:last-child>svg{background-position:100% 0}
 :root{--h2:url(home_ic2.webp?v=2)}</style><script>(function(){var R=document.documentElement,v=3,W=matchMedia('(min-width:821px)');
-function cls(){var app=document.body.classList.contains('in-app'),c={1:'L',2:'B T',3:app?'L':'B T',4:'U T',5:'N T'}[v];['L','B','T','U','N'].forEach(function(k){R.classList.toggle(k,(' '+c+' ').indexOf(' '+k+' ')>=0)});
+function cls(){var app=document.body.classList.contains('in-app'),c={1:'L',2:'B T',3:'B T',4:'U T',5:'N T'}[v];['L','B','T','U','N'].forEach(function(k){R.classList.toggle(k,(' '+c+' ').indexOf(' '+k+' ')>=0)});
  var d=document.querySelector('.T body.in-app .nav .dl.on')||document.querySelector('html.T .in-app .nav .dl.on');if(d&&W.matches)R.style.setProperty('--th',64+d.offsetHeight+'px')}
 new MutationObserver(cls).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});addEventListener('hashchange',function(){setTimeout(cls,0);setTimeout(cls,400)});addEventListener('resize',cls);cls()})()</script></body>
 </html>
